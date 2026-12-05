@@ -22,7 +22,7 @@ These estimates are planning assumptions, not prices, commitments or labor value
 
 ## Test without building a participant database
 
-1. Days 1–30: a volunteer editor and an access reviewer try the exercise offline and using keyboard-only reading. Check headings, units and answer order. Supply an answer-key-free copy for any evaluated run. Do not recruit yet.
+1. Days 1–30: a volunteer editor and an access reviewer try the exercise offline and using keyboard-only reading. Check headings, units and answer order. For an approved evaluation, give learners only the [Case A sheet](learner-case-a.md) before the explanation. Give them the separate [Case B sheet](learner-case-b.md) afterwards. Keep this answer key with the evaluator. Do not recruit yet.
 2. Days 31–60, **only after an approved evaluation plan**: invite optional anonymous responses. Give Case A before its solution and Case B afterwards. Score each response 0–3: one point each for a scoped subtotal, unknown fit, and a specific missing measurement or condition. Use counts by score and stage only. No names, handles, free-text publication or linked individual records.
 3. Days 61–90: report the number completing each case and the fraction scoring 3/3. **Baseline:** unmeasured until Case A. **Proposed target:** at least 75% of Case B respondents score 3/3, with at least eight responses at each stage. If either denominator is smaller, report insufficient evidence. Unpaired responses cannot establish individual improvement or causation.
 
