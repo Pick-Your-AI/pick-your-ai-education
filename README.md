@@ -23,3 +23,5 @@
 </div>
 
 ---
+
+[First education pilot: options and worked exercise](pilots/ces-2027/first-education-pilot.md)
