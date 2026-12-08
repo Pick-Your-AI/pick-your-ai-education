@@ -23,3 +23,11 @@
 </div>
 
 ---
+
+## Education foundation
+
+See the [source index](INDEX.md), [draft glossary](GLOSSARY.md),
+[roadmap](ROADMAP.md), and [agent-reading contract](docs/agent-reading.md).
+The [agent entry point](llms.txt) links local documentation and shared definitions.
+These documents propose vocabulary and review steps; pilot selection remains
+under [issue #2](https://github.com/Pick-Your-AI/pick-your-ai-education/issues/2).

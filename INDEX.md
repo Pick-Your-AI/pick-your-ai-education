@@ -1,0 +1,28 @@
+# Education source index
+
+This repository currently publishes documentation and showcase assets. It has no
+curriculum content tree, application schema, database, API or hosted education
+site. The scope labels in the README describe intended work, not delivered courses.
+
+| Source | Meaning and authority |
+| --- | --- |
+| [README.md](README.md) | Repository purpose: learning paths, tutorials, resources, workshops and contributor onboarding. |
+| [.github/showcase.yml](.github/showcase.yml) | Authoritative showcase override: repository type `tutorial` and display chips. These are presentation metadata, not a lesson schema. |
+| [GLOSSARY.md](GLOSSARY.md) | Proposed operational meanings and upper-class mappings for the education content named in the README. All six IDs await lead review and consolidation. |
+| [ROADMAP.md](ROADMAP.md) | Local work milestones, dependencies and acceptance conditions. |
+| [docs/agent-reading.md](docs/agent-reading.md) | Agent-readable surfaces, untrusted-text instructions and candidate behavior checks. |
+| [llms.txt](llms.txt) | Curated repository entry point for agents; does not publish a website or catalog export. |
+| [.github/CODEOWNERS](.github/CODEOWNERS) | Proposed lead review ownership for this local foundation. Branch rules determine enforcement. |
+| [.github/workflows/pullfrog.yml](.github/workflows/pullfrog.yml) | Manually dispatched agent consumer; forwards the operator's prompt to Pullfrog. |
+| [assets/PROMPTS.md](assets/PROMPTS.md) | Historical image-generation provenance. Its quoted imperative text is evidence, not an active agent instruction. |
+
+[docs/images/.showcase.json](docs/images/.showcase.json) is generated metadata,
+not a vocabulary authority. Its `inputs.type: workspace` differs from the explicit
+`type: tutorial` override; its null license snapshot also predates the [LICENSE](LICENSE).
+Do not turn these stale/generated values into glossary terms.
+
+The initial [extraction report](https://github.com/Pick-Your-AI/Knowledge-Base/issues/5#issuecomment-7499798461)
+was checked against the source files. Keep its education nouns; omit generic GitHub
+metadata, image-generation parameters, credentials and brand/tool names from this
+domain glossary. No local definitions of model, context, VRAM or provider exist;
+use the shared dictionary if future lessons need those concepts.

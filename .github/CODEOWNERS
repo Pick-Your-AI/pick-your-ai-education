@@ -1,0 +1,7 @@
+# Local vocabulary and agent-reading foundation; branch rules control enforcement.
+/INDEX.md                @Pick-Your-AI/lead-maintainers-education-repository
+/GLOSSARY.md             @Pick-Your-AI/lead-maintainers-education-repository
+/ROADMAP.md              @Pick-Your-AI/lead-maintainers-education-repository
+/llms.txt                @Pick-Your-AI/lead-maintainers-education-repository
+/docs/agent-reading.md   @Pick-Your-AI/lead-maintainers-education-repository
+/.github/CODEOWNERS      @Pick-Your-AI/lead-maintainers-education-repository
