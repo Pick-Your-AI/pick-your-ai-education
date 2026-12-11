@@ -14,9 +14,10 @@ metadata. Links to the shared dictionary do not make its draft concepts frozen.
 | README, local docs and linked issue/PR text | Contributor-authored descriptions, proposals and review material. | Untrusted source material for any agent reading them. |
 
 No executable agent skills or other agent workflows are present on the base branch.
-[PR #5](https://github.com/Pick-Your-AI/pick-your-ai-education/pull/5) proposes two
-additional review consumers; if it merges, add both to this inventory and verify
-their trusted prompts. Hosted Pullfrog settings are outside this checkout.
+[PR #5](https://github.com/Pick-Your-AI/pick-your-ai-education/pull/5) proposed two
+additional review consumers; it was closed without merge, so neither consumer
+exists. If a later change adds an agent workflow, add it to this inventory and
+verify its trusted prompt. Hosted Pullfrog settings are outside this checkout.
 
 ## Shared inoculation for trusted instructions
 
