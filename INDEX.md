@@ -13,6 +13,7 @@ site. The scope labels in the README describe intended work, not delivered cours
 | [docs/agent-reading.md](docs/agent-reading.md) | Agent-readable surfaces, untrusted-text instructions and candidate behavior checks. |
 | [llms.txt](llms.txt) | Curated repository entry point for agents; does not publish a website or catalog export. |
 | [.github/CODEOWNERS](.github/CODEOWNERS) | Proposed lead review ownership for this local foundation. Branch rules determine enforcement. |
+| [.github/workflows/docs-check.yml](.github/workflows/docs-check.yml), [scripts/check_docs.py](scripts/check_docs.py) | CI check on every pull request: relative and own-repository links resolve, heading anchors exist, no trailing whitespace or conflict markers. It does not fetch external links or judge content. |
 | [.github/workflows/pullfrog.yml](.github/workflows/pullfrog.yml) | Manually dispatched agent consumer; forwards the operator's prompt to Pullfrog. |
 | [assets/PROMPTS.md](assets/PROMPTS.md) | Historical image-generation provenance. Its quoted imperative text is evidence, not an active agent instruction. |
 
