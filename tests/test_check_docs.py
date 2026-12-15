@@ -313,6 +313,27 @@ class CheckDocsTests(unittest.TestCase):
             "README.md:10: missing link target: deep-missing.md",
         ])
 
+    def test_blockquote_lazy_continuation_preserves_multiline_inline_code(self):
+        readme = "> Install with `brew\ninstall` it, see [docs](missing.md), then run `check`.\n"
+
+        tmp_bad, root_bad = make_repo({"README.md": readme})
+        self.addCleanup(tmp_bad.cleanup)
+        out_bad, err_bad = io.StringIO(), io.StringIO()
+        with contextlib.redirect_stdout(out_bad), contextlib.redirect_stderr(err_bad):
+            rc_bad = check_docs.main(["--root", str(root_bad), "--repo", REPO])
+        self.assertEqual(rc_bad, 1)
+        self.assertEqual(out_bad.getvalue().splitlines(), ["README.md:2: missing link target: missing.md"])
+        self.assertEqual(err_bad.getvalue().strip(), "1 problem(s)")
+
+        tmp_ok, root_ok = make_repo({"README.md": readme, "missing.md": "# Docs\n"})
+        self.addCleanup(tmp_ok.cleanup)
+        out_ok, err_ok = io.StringIO(), io.StringIO()
+        with contextlib.redirect_stdout(out_ok), contextlib.redirect_stderr(err_ok):
+            rc_ok = check_docs.main(["--root", str(root_ok), "--repo", REPO])
+        self.assertEqual(rc_ok, 0)
+        self.assertEqual(out_ok.getvalue(), "")
+        self.assertEqual(err_ok.getvalue().strip(), "0 problem(s)")
+
 
 if __name__ == "__main__":
     unittest.main()

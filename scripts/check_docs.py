@@ -290,7 +290,7 @@ def strip_inline_code_and_comments(
             prev_quote_depth = quote_depth
             continue
         gap = prev_number is not None and number != prev_number + 1
-        quote_changed = prev_quote_depth is not None and quote_depth != prev_quote_depth
+        quote_entered = prev_quote_depth is not None and quote_depth > prev_quote_depth
         is_standalone = bool(
             HEADING.match(inner)
             or SETEXT.match(inner)
@@ -300,7 +300,7 @@ def strip_inline_code_and_comments(
         is_block_start = bool(
             LIST_LINE.match(inner) or REF_DEF.match(inner) or REF_DEF_HEADER.match(inner)
         )
-        if para and (gap or quote_changed or is_standalone or is_block_start):
+        if para and (gap or quote_entered or is_standalone or is_block_start):
             stripped, in_comment = _strip_paragraph(
                 para, in_comment=in_comment, strip_code=strip_code
             )
