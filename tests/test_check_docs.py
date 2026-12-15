@@ -1,4 +1,6 @@
 """Tests for scripts/check_docs.py. Run: python -m unittest discover -s tests"""
+import contextlib
+import io
 import subprocess
 import sys
 import tempfile
@@ -99,6 +101,117 @@ class CheckDocsTests(unittest.TestCase):
     def test_link_outside_repository_fails(self):
         errors = self.run_check({"README.md": "[up](../outside.md)\n"})
         self.assertEqual(errors, ["README.md:1: link leaves the repository: ../outside.md"])
+
+    def test_nested_badge_and_reference_links_are_checked(self):
+        errors = self.run_check({
+            "README.md": (
+                "[![ok](badge.svg)](docs/guide.md)\n"
+                "[![bad](badge.svg)](docs/missing.md)\n"
+                "See [ref ok][good] and [ref bad][bad].\n\n"
+                "[good]: docs/guide.md#guide\n"
+                "[bad]: docs/nope.md\n"
+            ),
+            "badge.svg": "<svg/>\n",
+            "docs/guide.md": "# Guide\n",
+        })
+        self.assertEqual(errors, [
+            "README.md:2: missing link target: docs/missing.md",
+            "README.md:6: missing link target: docs/nope.md",
+        ])
+
+    def test_blockquote_list_and_setext_headings_generate_anchors(self):
+        errors = self.run_check({
+            "README.md": (
+                "[q](g.md#quoted) [l](g.md#listed) "
+                "[s1](g.md#setext-one) [s2](g.md#setext-two)\n"
+            ),
+            "g.md": (
+                "> ## Quoted\n\n"
+                "- # Listed\n\n"
+                "Setext One\n"
+                "=====\n\n"
+                "Setext Two\n"
+                "-----\n\n"
+                "---\n"
+            ),
+        })
+        self.assertEqual(errors, [])
+
+    def test_fences_match_character_and_length(self):
+        errors = self.run_check({
+            "README.md": (
+                "````markdown\n"
+                "```\n"
+                "[nested](nope.md)\n"
+                "```\n"
+                "~~~\n"
+                "[tilde](nope.md)\n"
+                "~~~~\n"
+                "````\n"
+                "[after](missing.md)\n"
+            ),
+        })
+        self.assertEqual(errors, ["README.md:9: missing link target: missing.md"])
+
+    def test_non_ascii_tracked_filenames_are_checked(self):
+        tmp, root = make_repo({
+            "README.md": "[café](docs/caf%C3%A9.md#caf%C3%A9)\n",
+            "docs/café.md": "# Café\n\n[broken](missing.md)\n",
+        })
+        self.addCleanup(tmp.cleanup)
+        subprocess.run(
+            ["git", "-C", str(root), "config", "core.quotepath", "true"],
+            check=True,
+        )
+        self.assertEqual(
+            check_docs.check(root, REPO),
+            ["docs/café.md:3: missing link target: missing.md"],
+        )
+
+    def test_multi_backtick_inline_code_and_html_comments_are_ignored(self):
+        errors = self.run_check({
+            "README.md": (
+                "`` `[x](nope.md)` `` and ```[y](nope.md)```\n"
+                "<!-- [comment](old.md) -->\n"
+                "<!--\n[multiline](old.md)\n<a id=\"hidden\"></a>\n-->\n"
+                "[missing hidden](#hidden)\n"
+            ),
+        })
+        self.assertEqual(errors, ["README.md:7: missing heading anchor: #hidden"])
+
+    def test_unreadable_and_missing_tracked_files_report_cleanly(self):
+        tmp, root = make_repo({
+            "README.md": "[binary](docs/bin.md)\n",
+            "docs/missing.md": "# Gone\n",
+            "docs/bin.md": "# Binary\n",
+        })
+        self.addCleanup(tmp.cleanup)
+        (root / "docs/missing.md").unlink()
+        (root / "docs/bin.md").write_bytes(b"\xff\xfe\x00\x80")
+        errors = check_docs.check(root, REPO)
+        self.assertEqual(errors, [
+            "docs/bin.md: unreadable file",
+            "docs/missing.md: unreadable file",
+        ])
+
+    def test_main_cli_exit_codes_and_output(self):
+        tmp_ok, root_ok = make_repo({"README.md": "# OK\n"})
+        self.addCleanup(tmp_ok.cleanup)
+        out_ok, err_ok = io.StringIO(), io.StringIO()
+        with contextlib.redirect_stdout(out_ok), contextlib.redirect_stderr(err_ok):
+            rc_ok = check_docs.main(["--root", str(root_ok), "--repo", REPO])
+        self.assertEqual(rc_ok, 0)
+        self.assertEqual(out_ok.getvalue(), "")
+        self.assertEqual(err_ok.getvalue().strip(), "0 problem(s)")
+
+        tmp_bad, root_bad = make_repo({"README.md": "[bad](nope.md)\n"})
+        self.addCleanup(tmp_bad.cleanup)
+        out_bad, err_bad = io.StringIO(), io.StringIO()
+        with contextlib.redirect_stdout(out_bad), contextlib.redirect_stderr(err_bad):
+            rc_bad = check_docs.main(["--root", str(root_bad), "--repo", REPO])
+        self.assertEqual(rc_bad, 1)
+        self.assertIn("README.md:1: missing link target: nope.md", out_bad.getvalue())
+        self.assertEqual(err_bad.getvalue().strip(), "1 problem(s)")
 
 
 if __name__ == "__main__":
