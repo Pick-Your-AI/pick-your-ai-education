@@ -254,6 +254,65 @@ class CheckDocsTests(unittest.TestCase):
             "README.md:14: missing link target: missing-3.md",
         ])
 
+    def test_lazy_list_continuation_preserves_item_for_indented_followup(self):
+        errors = self.run_check({
+            "README.md": (
+                "- Install the package.\n"
+                "Then run the installer.\n\n"
+                "    - On macOS use [Homebrew](missing-bullet.md).\n\n"
+                "1. Install the package.\n"
+                "Then run the installer.\n\n"
+                "    After that, verify with [the checker](missing-ordered.md).\n"
+            ),
+        })
+        self.assertEqual(errors, [
+            "README.md:4: missing link target: missing-bullet.md",
+            "README.md:9: missing link target: missing-ordered.md",
+        ])
+
+    def test_inline_code_span_stops_at_markdown_block_boundaries(self):
+        errors = self.run_check({
+            "README.md": (
+                "Unclosed `\n"
+                "# Heading\n"
+                "[example](missing-heading.md) `\n\n"
+                "Unclosed `\n"
+                "- [item](missing-list.md) `\n\n"
+                "Unclosed `\n"
+                "---\n"
+                "[after-hr](missing-hr.md) `\n\n"
+                "Unclosed `\n"
+                "> [quoted](missing-quote.md) `\n"
+            ),
+        })
+        self.assertEqual(errors, [
+            "README.md:3: missing link target: missing-heading.md",
+            "README.md:6: missing link target: missing-list.md",
+            "README.md:10: missing link target: missing-hr.md",
+            "README.md:13: missing link target: missing-quote.md",
+        ])
+
+    def test_multiline_reference_definitions_are_checked(self):
+        errors = self.run_check({
+            "README.md": (
+                "Read [ok], [spaced], [learn], and [deep].\n\n"
+                "[ok]:\n"
+                "  docs/guide.md#guide\n"
+                "[spaced]:\n"
+                "  <docs/my guide.md>\n"
+                "[learn]:\n"
+                "  missing.md\n"
+                "[deep]:\n"
+                "    deep-missing.md\n"
+            ),
+            "docs/guide.md": "# Guide\n",
+            "docs/my guide.md": "# My Guide\n",
+        })
+        self.assertEqual(errors, [
+            "README.md:8: missing link target: missing.md",
+            "README.md:10: missing link target: deep-missing.md",
+        ])
+
 
 if __name__ == "__main__":
     unittest.main()

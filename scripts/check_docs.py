@@ -26,6 +26,10 @@ INLINE_DEST = re.compile(
 REF_DEF = re.compile(
     r"^ {0,3}\[([^\]]+)\]:\s*(?:<([^<>\n]+)>|(\S+))(?:\s+(?:\"[^\"]*\"|'[^']*'|\([^)]*\)))?\s*$"
 )
+REF_DEF_HEADER = re.compile(r"^ {0,3}\[([^\]]+)\]:\s*$")
+REF_DEF_DEST = re.compile(
+    r"^\s*(?:<([^<>\n]+)>|(\S+))(?:\s+(?:\"[^\"]*\"|'[^']*'|\([^)]*\)))?\s*$"
+)
 HREF = re.compile(r"""(?:href|src)=["']([^"']+)["']""")
 HTML_ANCHOR = re.compile(r"""<a\s+(?:name|id)=["']([^"']+)["']""")
 SKIP = re.compile(r"^(?:[a-z][a-z0-9+.-]*:|//)", re.I)
@@ -33,8 +37,19 @@ LINE_ANCHOR = re.compile(r"^L\d+(?:C\d+)?(?:-L\d+(?:C\d+)?)?$")
 CONTAINER_PREFIX = re.compile(r"^(?:\s*(?:>\s*|[-+*]\s+|\d+[.)]\s+))+")
 HEADING = re.compile(r"^ {0,3}(#{1,6})\s+(.*?)\s*#*\s*$")
 SETEXT = re.compile(r"^ {0,3}(?:=+|-+)\s*$")
+THEMATIC_BREAK = re.compile(r"^ {0,3}(?:(?:\*[ \t]*){3,}|(?:-[ \t]*){3,}|(?:_[ \t]*){3,})$")
+HTML_BLOCK_START = re.compile(
+    r"^ {0,3}<(?:!--|\?|![A-Z]|!\[CDATA\[|/?(?:address|article|aside|base|basefont|blockquote|body|"
+    r"caption|center|col|colgroup|dd|details|dialog|dir|div|dl|dt|fieldset|figcaption|figure|footer|"
+    r"form|frame|frameset|h[1-6]|head|header|hr|html|iframe|legend|li|link|main|menu|menuitem|nav|"
+    r"noframes|ol|optgroup|option|p|param|search|section|summary|table|tbody|td|tfoot|th|thead|"
+    r"title|tr|track|ul)(?:[\s/>]|$))",
+    re.I,
+)
 FENCE = re.compile(r"^\s*(`{3,}|~{3,})(.*)$")
 LIST_MARKER = re.compile(r"^([-+*]|\d{1,9}[.)])([ \t]+|$)")
+LIST_LINE = re.compile(r"^\s*(?:[-+*]|\d{1,9}[.)])(?:[ \t]+|$)")
+QUOTE_PREFIX = re.compile(r"^ {0,3}>[ \t]?(.*)$")
 CONFLICT = re.compile(r"^(?:<{7}|>{7})(?: |$)")
 
 
@@ -72,12 +87,37 @@ def _leading_indent(line: str) -> tuple[int, int]:
     return cols, len(line)
 
 
+def _opens_fence(line: str) -> tuple[str, int] | None:
+    m = FENCE.match(line)
+    if not m:
+        return None
+    marker, rest = m.group(1), m.group(2)
+    # CommonMark forbids backticks in the info string of a backtick fence.
+    if marker[0] == "`" and "`" in rest:
+        return None
+    return marker[0], len(marker)
+
+
+def _interrupts_paragraph(line: str, cols: int, content: str) -> bool:
+    if cols <= 3 and (
+        _opens_fence(line) is not None
+        or HEADING.match(line)
+        or SETEXT.match(line)
+        or THEMATIC_BREAK.match(line)
+        or HTML_BLOCK_START.match(line)
+        or content.startswith(">")
+    ):
+        return True
+    return cols <= 3 and bool(LIST_MARKER.match(content))
+
+
 def unfenced_lines(text: str) -> Iterator[tuple[int, str]]:
     """Yield (1-based line number, line) outside fenced and indented code blocks."""
     fence_char = ""
     fence_len = 0
     in_indented_code = False
     allow_indented_code = True
+    in_paragraph = False
     list_stack: list[tuple[int, int]] = []
     for number, line in enumerate(text.splitlines(), 1):
         if fence_char:
@@ -85,35 +125,39 @@ def unfenced_lines(text: str) -> Iterator[tuple[int, str]]:
                 fence_char = ""
                 fence_len = 0
                 allow_indented_code = True
+                in_paragraph = False
             continue
         cols, idx = _leading_indent(line)
         if idx == len(line):
             allow_indented_code = True
+            in_paragraph = False
             if not in_indented_code:
                 yield number, line
             continue
-        while list_stack and cols < list_stack[-1][1]:
-            list_stack.pop()
+        content = line[idx:]
         active_list_indent = list_stack[-1][1] if list_stack else 0
+        if cols < active_list_indent:
+            if not (in_paragraph and not _interrupts_paragraph(line, cols, content)):
+                while list_stack and cols < list_stack[-1][1]:
+                    list_stack.pop()
+                active_list_indent = list_stack[-1][1] if list_stack else 0
         if cols >= active_list_indent + 4:
             if in_indented_code or allow_indented_code:
                 in_indented_code = True
                 allow_indented_code = False
+                in_paragraph = False
                 continue
         else:
             in_indented_code = False
-            m = FENCE.match(line)
-            if m:
-                marker, rest = m.group(1), m.group(2)
-                # CommonMark forbids backticks in the info string of a backtick fence.
-                if not (marker[0] == "`" and "`" in rest):
-                    fence_char = marker[0]
-                    fence_len = len(marker)
-                    allow_indented_code = False
-                    continue
-        content = line[idx:]
-        lm = LIST_MARKER.match(content)
-        if lm:
+            opened = _opens_fence(line)
+            if opened is not None:
+                fence_char, fence_len = opened
+                allow_indented_code = False
+                in_paragraph = False
+                continue
+        if cols < active_list_indent + 4 and LIST_MARKER.match(content):
+            lm = LIST_MARKER.match(content)
+            assert lm is not None
             marker, spaces = lm.group(1), lm.group(2)
             after_marker_cols = cols + len(marker)
             end_cols = after_marker_cols
@@ -126,8 +170,23 @@ def unfenced_lines(text: str) -> Iterator[tuple[int, str]]:
             )
             list_stack.append((cols, content_indent))
             allow_indented_code = False
+            in_paragraph = not is_empty_item
+        elif cols < active_list_indent + 4 and HEADING.match(content):
+            allow_indented_code = True
+            in_paragraph = False
+        elif cols < active_list_indent + 4 and (
+            THEMATIC_BREAK.match(content) or SETEXT.match(content)
+        ):
+            allow_indented_code = True
+            in_paragraph = False
+        elif cols < active_list_indent + 4 and (
+            HTML_BLOCK_START.match(content) or content.startswith(">")
+        ):
+            allow_indented_code = False
+            in_paragraph = False
         else:
-            allow_indented_code = bool(HEADING.match(content))
+            allow_indented_code = False
+            in_paragraph = True
         yield number, line
 
 
@@ -184,27 +243,80 @@ def _strip_paragraph(
     return [(num, stripped_lines[k]) for k, (num, _) in enumerate(para)], in_comment
 
 
+def _strip_quote_prefix(line: str) -> tuple[int, str]:
+    depth = 0
+    rest = line
+    while True:
+        m = QUOTE_PREFIX.match(rest)
+        if not m:
+            return depth, rest
+        depth += 1
+        rest = m.group(1)
+
+
 def strip_inline_code_and_comments(
     lines: Iterable[tuple[int, str]], *, strip_code: bool = True
 ) -> Iterator[tuple[int, str]]:
-    """Strip HTML comments and inline code spans (supporting multiline paragraph spans)."""
+    """Strip HTML comments and inline code spans (bounded by paragraphs and blocks)."""
     in_comment = False
     para: list[tuple[int, str]] = []
     prev_number: int | None = None
+    prev_quote_depth: int | None = None
     for number, line in lines:
-        if not line.strip() or (prev_number is not None and number != prev_number + 1):
+        if not line.strip():
             if para:
                 stripped, in_comment = _strip_paragraph(
                     para, in_comment=in_comment, strip_code=strip_code
                 )
                 yield from stripped
                 para = []
-            if not line.strip():
-                yield number, ""
-                prev_number = number
-                continue
+            yield number, ""
+            prev_number = number
+            prev_quote_depth = None
+            continue
+        quote_depth, inner = _strip_quote_prefix(line)
+        if not inner.strip():
+            if para:
+                stripped, in_comment = _strip_paragraph(
+                    para, in_comment=in_comment, strip_code=strip_code
+                )
+                yield from stripped
+                para = []
+            stripped, in_comment = _strip_paragraph(
+                [(number, line)], in_comment=in_comment, strip_code=strip_code
+            )
+            yield from stripped
+            prev_number = number
+            prev_quote_depth = quote_depth
+            continue
+        gap = prev_number is not None and number != prev_number + 1
+        quote_changed = prev_quote_depth is not None and quote_depth != prev_quote_depth
+        is_standalone = bool(
+            HEADING.match(inner)
+            or SETEXT.match(inner)
+            or THEMATIC_BREAK.match(inner)
+            or HTML_BLOCK_START.match(inner)
+        )
+        is_block_start = bool(
+            LIST_LINE.match(inner) or REF_DEF.match(inner) or REF_DEF_HEADER.match(inner)
+        )
+        if para and (gap or quote_changed or is_standalone or is_block_start):
+            stripped, in_comment = _strip_paragraph(
+                para, in_comment=in_comment, strip_code=strip_code
+            )
+            yield from stripped
+            para = []
+        if is_standalone:
+            stripped, in_comment = _strip_paragraph(
+                [(number, line)], in_comment=in_comment, strip_code=strip_code
+            )
+            yield from stripped
+            prev_number = number
+            prev_quote_depth = quote_depth
+            continue
         para.append((number, line))
         prev_number = number
+        prev_quote_depth = quote_depth
     if para:
         stripped, _ = _strip_paragraph(para, in_comment=in_comment, strip_code=strip_code)
         yield from stripped
@@ -263,7 +375,12 @@ def anchors_from_text(text: str) -> set[str]:
             record(prev[1])
             prev = None
             continue
-        if candidate.strip() and not REF_DEF.match(candidate) and not HTML_ANCHOR.search(candidate):
+        if (
+            candidate.strip()
+            and not REF_DEF.match(candidate)
+            and not REF_DEF_HEADER.match(candidate)
+            and not HTML_ANCHOR.search(candidate)
+        ):
             prev = (number, candidate.strip())
         else:
             prev = None
@@ -279,15 +396,37 @@ def anchors(path: Path) -> set[str] | None:
 
 
 def link_targets(text: str) -> Iterator[tuple[int, str]]:
+    pending_ref = False
+    prev_number: int | None = None
     for number, stripped in strip_inline_code_and_comments(unfenced_lines(text), strip_code=True):
+        if pending_ref:
+            pending_ref = False
+            if (
+                prev_number is not None
+                and number == prev_number + 1
+                and stripped.strip()
+                and not REF_DEF.match(stripped)
+                and not REF_DEF_HEADER.match(stripped)
+            ):
+                dest = REF_DEF_DEST.match(stripped)
+                if dest:
+                    yield number, dest.group(1) or dest.group(2)
+                    prev_number = number
+                    continue
         ref = REF_DEF.match(stripped)
         if ref:
             yield number, ref.group(2) or ref.group(3)
+            prev_number = number
+            continue
+        if REF_DEF_HEADER.match(stripped):
+            pending_ref = True
+            prev_number = number
             continue
         for url in _iter_inline_links(stripped):
             yield number, url
         for m in HREF.finditer(stripped):
             yield number, m.group(1)
+        prev_number = number
 
 
 def check(root: Path, repo: str) -> list[str]:
