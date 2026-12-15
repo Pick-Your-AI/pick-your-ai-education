@@ -1,8 +1,8 @@
 # Education source index
 
-This repository currently publishes documentation and showcase assets. It has no
-curriculum content tree, application schema, database, API or hosted education
-site. The scope labels in the README describe intended work, not delivered courses.
+This repository currently publishes documentation, showcase assets and one
+pilot proposal. It has no curriculum content tree, application schema, database,
+API or hosted education site. The scope labels in the README describe intended work, not delivered courses.
 
 | Source | Meaning and authority |
 | --- | --- |
@@ -14,6 +14,8 @@ site. The scope labels in the README describe intended work, not delivered cours
 | [llms.txt](llms.txt) | Curated repository entry point for agents; does not publish a website or catalog export. |
 | [.github/CODEOWNERS](.github/CODEOWNERS) | Proposed lead review ownership for this local foundation. Branch rules determine enforcement. |
 | [.github/workflows/pullfrog.yml](.github/workflows/pullfrog.yml) | Manually dispatched agent consumer; forwards the operator's prompt to Pullfrog. |
+| [pilots/ces-2027/first-education-pilot.md](pilots/ces-2027/first-education-pilot.md) | Proposed first-pilot options and a worked self-check exercise for [issue #2](https://github.com/Pick-Your-AI/pick-your-ai-education/issues/2). A proposal, not an approved pilot. |
+| [pilots/ces-2027/learner-case-a.md](pilots/ces-2027/learner-case-a.md), [learner-case-b.md](pilots/ces-2027/learner-case-b.md) | Fictional learner exercise cases used by the pilot memo. Not verified catalog records. |
 | [assets/PROMPTS.md](assets/PROMPTS.md) | Historical image-generation provenance. Its quoted imperative text is evidence, not an active agent instruction. |
 
 [docs/images/.showcase.json](docs/images/.showcase.json) is generated metadata,
