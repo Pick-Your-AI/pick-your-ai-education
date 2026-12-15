@@ -213,6 +213,47 @@ class CheckDocsTests(unittest.TestCase):
         self.assertIn("README.md:1: missing link target: nope.md", out_bad.getvalue())
         self.assertEqual(err_bad.getvalue().strip(), "1 problem(s)")
 
+    def test_indented_code_blocks_are_ignored_while_list_continuations_are_checked(self):
+        errors = self.run_check({
+            "README.md": (
+                "    [start-of-file](nope.md)\n\n"
+                "Intro paragraph.\n\n"
+                "    [four-spaces](nope.md)\n\n"
+                "    [still-code](nope.md)\n\n"
+                "\t[tab-indented](nope.md)\n\n"
+                "- list item\n\n"
+                "    [list-continuation](missing-in-list.md)\n\n"
+                "Paragraph without blank line\n"
+                "    [para-continuation](missing-in-para.md)\n"
+            ),
+        })
+        self.assertEqual(errors, [
+            "README.md:13: missing link target: missing-in-list.md",
+            "README.md:16: missing link target: missing-in-para.md",
+        ])
+
+    def test_multiline_inline_code_spans_and_unclosed_backtick_isolation(self):
+        errors = self.run_check({
+            "README.md": (
+                "See `literal multiline\n"
+                "[ignored](nope.md)\n"
+                "span` and ``nested `tick`\n"
+                "[also-ignored](nope.md)`` plus [caught-same-para](missing-1.md).\n\n"
+                "Unclosed `backtick in paragraph one.\n\n"
+                "Paragraph two still checked `and` [caught-next-para](missing-2.md).\n\n"
+                "Unclosed `before fence\n"
+                "```\n"
+                "[fenced](nope.md)\n"
+                "```\n"
+                "After fence `closed` [caught-after-fence](missing-3.md).\n"
+            ),
+        })
+        self.assertEqual(errors, [
+            "README.md:4: missing link target: missing-1.md",
+            "README.md:8: missing link target: missing-2.md",
+            "README.md:14: missing link target: missing-3.md",
+        ])
+
 
 if __name__ == "__main__":
     unittest.main()

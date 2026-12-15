@@ -34,6 +34,7 @@ CONTAINER_PREFIX = re.compile(r"^(?:\s*(?:>\s*|[-+*]\s+|\d+[.)]\s+))+")
 HEADING = re.compile(r"^ {0,3}(#{1,6})\s+(.*?)\s*#*\s*$")
 SETEXT = re.compile(r"^ {0,3}(?:=+|-+)\s*$")
 FENCE = re.compile(r"^\s*(`{3,}|~{3,})(.*)$")
+LIST_MARKER = re.compile(r"^([-+*]|\d{1,9}[.)])([ \t]+|$)")
 CONFLICT = re.compile(r"^(?:<{7}|>{7})(?: |$)")
 
 
@@ -57,71 +58,156 @@ def slug(text: str) -> str:
     return text.replace(" ", "-")
 
 
+def _advance_cols(cols: int, ch: str) -> int:
+    return cols + (4 - (cols % 4)) if ch == "\t" else cols + 1
+
+
+def _leading_indent(line: str) -> tuple[int, int]:
+    cols = 0
+    for idx, ch in enumerate(line):
+        if ch in (" ", "\t"):
+            cols = _advance_cols(cols, ch)
+        else:
+            return cols, idx
+    return cols, len(line)
+
+
 def unfenced_lines(text: str) -> Iterator[tuple[int, str]]:
-    """Yield (1-based line number, line) outside fenced code blocks."""
+    """Yield (1-based line number, line) outside fenced and indented code blocks."""
     fence_char = ""
     fence_len = 0
+    in_indented_code = False
+    allow_indented_code = True
+    list_stack: list[tuple[int, int]] = []
     for number, line in enumerate(text.splitlines(), 1):
         if fence_char:
             if re.match(rf"^\s*{re.escape(fence_char)}{{{fence_len},}}\s*$", line):
                 fence_char = ""
                 fence_len = 0
+                allow_indented_code = True
             continue
-        m = FENCE.match(line)
-        if m:
-            marker, rest = m.group(1), m.group(2)
-            # CommonMark forbids backticks in the info string of a backtick fence.
-            if not (marker[0] == "`" and "`" in rest):
-                fence_char = marker[0]
-                fence_len = len(marker)
+        cols, idx = _leading_indent(line)
+        if idx == len(line):
+            allow_indented_code = True
+            if not in_indented_code:
+                yield number, line
+            continue
+        while list_stack and cols < list_stack[-1][1]:
+            list_stack.pop()
+        active_list_indent = list_stack[-1][1] if list_stack else 0
+        if cols >= active_list_indent + 4:
+            if in_indented_code or allow_indented_code:
+                in_indented_code = True
+                allow_indented_code = False
                 continue
+        else:
+            in_indented_code = False
+            m = FENCE.match(line)
+            if m:
+                marker, rest = m.group(1), m.group(2)
+                # CommonMark forbids backticks in the info string of a backtick fence.
+                if not (marker[0] == "`" and "`" in rest):
+                    fence_char = marker[0]
+                    fence_len = len(marker)
+                    allow_indented_code = False
+                    continue
+        content = line[idx:]
+        lm = LIST_MARKER.match(content)
+        if lm:
+            marker, spaces = lm.group(1), lm.group(2)
+            after_marker_cols = cols + len(marker)
+            end_cols = after_marker_cols
+            for ch in spaces:
+                end_cols = _advance_cols(end_cols, ch)
+            space_width = end_cols - after_marker_cols
+            is_empty_item = idx + len(marker) + len(spaces) == len(line)
+            content_indent = after_marker_cols + (
+                1 if is_empty_item or space_width >= 5 else space_width
+            )
+            list_stack.append((cols, content_indent))
+            allow_indented_code = False
+        else:
+            allow_indented_code = bool(HEADING.match(content))
         yield number, line
+
+
+def _strip_paragraph(
+    para: list[tuple[int, str]], *, in_comment: bool, strip_code: bool
+) -> tuple[list[tuple[int, str]], bool]:
+    text = "\n".join(line for _, line in para)
+    out: list[str] = []
+    i = 0
+    n = len(text)
+    while i < n:
+        if in_comment:
+            end = text.find("-->", i)
+            if end == -1:
+                out.append("\n" * text[i:].count("\n"))
+                i = n
+            else:
+                out.append("\n" * text[i : end + 3].count("\n"))
+                i = end + 3
+                in_comment = False
+            continue
+        if text.startswith("<!--", i):
+            end = text.find("-->", i + 4)
+            if end == -1:
+                in_comment = True
+                out.append("\n" * text[i:].count("\n"))
+                i = n
+            else:
+                out.append("\n" * text[i : end + 3].count("\n"))
+                i = end + 3
+            continue
+        if text[i] == "\\" and i + 1 < n and text[i + 1] != "\n":
+            out.append(text[i : i + 2])
+            i += 2
+            continue
+        if text[i] == "`":
+            j = i
+            while j < n and text[j] == "`":
+                j += 1
+            tick_len = j - i
+            close = re.search(rf"(?<!`)`{{{tick_len}}}(?!`)", text[j:])
+            if close is not None:
+                span_end = j + close.end()
+                span = text[i:span_end]
+                out.append(span if not strip_code else "\n" * span.count("\n"))
+                i = span_end
+                continue
+            out.append(text[i:j])
+            i = j
+            continue
+        out.append(text[i])
+        i += 1
+    stripped_lines = "".join(out).split("\n")
+    return [(num, stripped_lines[k]) for k, (num, _) in enumerate(para)], in_comment
 
 
 def strip_inline_code_and_comments(
     lines: Iterable[tuple[int, str]], *, strip_code: bool = True
 ) -> Iterator[tuple[int, str]]:
-    """Strip HTML comments (and optionally inline code spans) from unfenced lines."""
+    """Strip HTML comments and inline code spans (supporting multiline paragraph spans)."""
     in_comment = False
+    para: list[tuple[int, str]] = []
+    prev_number: int | None = None
     for number, line in lines:
-        out: list[str] = []
-        i = 0
-        n = len(line)
-        while i < n:
-            if in_comment:
-                end = line.find("-->", i)
-                if end == -1:
-                    i = n
-                else:
-                    i = end + 3
-                    in_comment = False
+        if not line.strip() or (prev_number is not None and number != prev_number + 1):
+            if para:
+                stripped, in_comment = _strip_paragraph(
+                    para, in_comment=in_comment, strip_code=strip_code
+                )
+                yield from stripped
+                para = []
+            if not line.strip():
+                yield number, ""
+                prev_number = number
                 continue
-            if line.startswith("<!--", i):
-                end = line.find("-->", i + 4)
-                if end == -1:
-                    in_comment = True
-                    i = n
-                else:
-                    i = end + 3
-                continue
-            if line[i] == "`":
-                j = i
-                while j < n and line[j] == "`":
-                    j += 1
-                tick_len = j - i
-                close = re.search(rf"(?<!`)`{{{tick_len}}}(?!`)", line[j:])
-                if close is not None:
-                    span_end = j + close.end()
-                    if not strip_code:
-                        out.append(line[i:span_end])
-                    i = span_end
-                    continue
-                out.append(line[i:j])
-                i = j
-                continue
-            out.append(line[i])
-            i += 1
-        yield number, "".join(out)
+        para.append((number, line))
+        prev_number = number
+    if para:
+        stripped, _ = _strip_paragraph(para, in_comment=in_comment, strip_code=strip_code)
+        yield from stripped
 
 
 def _iter_inline_links(line: str) -> Iterator[str]:
