@@ -1,0 +1,1649 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>STORY MODE — GPT-6.3 Astra video curriculum</title>
+<style>
+@page { size: A4; margin: 0; }
+:root {
+  --paper: #F8F5EC;
+  --paper-2: #F1EBDD;
+  --ink: #0E171A;
+  --ink-2: #1F2B2E;
+  --muted: #657176;
+  --line: #D8D1C2;
+  --line-2: #E8E2D4;
+  --accent: #E5542D;
+  --accent-2: #0F7B76;
+  --gold: #D8A93D;
+  --dark: #0D1619;
+  --dark-2: #142326;
+  --white: #FFFDF7;
+  --panel: #FFFCF4;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; background: #d9d4c7; }
+body { font-family: "Segoe UI", Arial, sans-serif; color: var(--ink); -webkit-font-smoothing: antialiased; }
+.page {
+  width: 210mm; height: 297mm; background: var(--paper); position: relative;
+  padding: 16mm 16mm 14mm 16mm; margin: 0 auto; overflow: hidden;
+  page-break-after: always; break-after: page;
+}
+.page:last-child { page-break-after: auto; break-after: auto; }
+.page.dark { background: var(--dark); color: var(--white); }
+.page.dark .kicker, .page.dark .page-foot, .page.dark .page-num { color: rgba(255,253,247,.65); }
+.page.dark .page-num { color: var(--gold); }
+.page.dark .rule { border-color: rgba(255,253,247,.25); }
+.page-head { display: flex; justify-content: space-between; align-items: baseline; border-bottom: .6pt solid var(--line); padding-bottom: 2.2mm; margin-bottom: 5.5mm; }
+.kicker { font-size: 7pt; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); font-weight: 700; }
+.kicker b { color: var(--accent); font-weight: 700; }
+.page-head .right { font-size: 6.8pt; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.page-foot { position: absolute; left: 16mm; right: 16mm; bottom: 7.5mm; display: flex; justify-content: space-between; align-items: baseline; border-top: .5pt solid var(--line); padding-top: 2mm; font-size: 6.6pt; letter-spacing: .13em; text-transform: uppercase; color: var(--muted); }
+.page-foot .mid { color: var(--accent); font-weight: 700; }
+.page-num { color: var(--accent); font-weight: 700; letter-spacing: .06em; }
+h1, h2, h3, h4 { font-family: Georgia, "Times New Roman", serif; font-weight: 400; margin: 0; line-height: 1.02; }
+h1 { font-size: 31pt; letter-spacing: -0.015em; }
+h2 { font-size: 22pt; letter-spacing: -0.01em; margin-bottom: 3mm; }
+h3 { font-size: 13.5pt; margin-bottom: 1.5mm; }
+h4 { font-size: 10.5pt; margin-bottom: 1mm; }
+p { font-size: 9.3pt; line-height: 1.44; margin: 0 0 2.7mm 0; }
+.lede { font-size: 11pt; line-height: 1.42; color: var(--ink-2); }
+.small { font-size: 8pt; line-height: 1.38; color: var(--muted); }
+.tiny { font-size: 7pt; line-height: 1.35; color: var(--muted); }
+.strong { font-weight: 700; }
+.accent { color: var(--accent); }
+.teal { color: var(--accent-2); }
+.mono { font-family: Consolas, "SFMono-Regular", monospace; }
+hr.rule { border: 0; border-top: .6pt solid var(--line); margin: 4mm 0; }
+ul, ol { margin: 0 0 2.8mm 0; padding-left: 4.5mm; }
+li { font-size: 9pt; line-height: 1.4; margin-bottom: 1.1mm; }
+ul.tight li, ol.tight li { margin-bottom: .5mm; }
+a { color: var(--accent-2); text-decoration: none; }
+.table { width: 100%; border-collapse: collapse; margin: 2mm 0 3.5mm 0; }
+.table th { font-size: 6.8pt; letter-spacing: .1em; text-transform: uppercase; text-align: left; color: var(--muted); font-weight: 700; border-bottom: 1pt solid var(--ink); padding: 1.4mm 2mm; vertical-align: bottom; }
+.table td { font-size: 8.1pt; line-height: 1.32; padding: 2mm 2mm; border-bottom: .5pt solid var(--line); vertical-align: top; }
+.table tr:last-child td { border-bottom: none; }
+.table.tight td { padding: 1.5mm 2mm; }
+.table.tight th { padding: 1.1mm 2mm; }
+.table.zebra tbody tr:nth-child(even) td { background: rgba(255,255,255,.45); }
+.table td:first-child, .table th:first-child { padding-left: 0; }
+.table td:last-child, .table th:last-child { padding-right: 0; }
+.callout { border-left: 2.4pt solid var(--accent); background: rgba(255,253,247,.62); padding: 3.2mm 4mm 2.4mm 4mm; margin: 3mm 0 4mm 0; }
+.callout .label { font-size: 6.6pt; letter-spacing: .14em; text-transform: uppercase; font-weight: 700; color: var(--accent); margin-bottom: 1.2mm; }
+.callout.teal { border-left-color: var(--accent-2); }
+.callout.teal .label { color: var(--accent-2); }
+.callout.dark { border-left-color: var(--ink); background: var(--ink); color: var(--white); }
+.callout.dark .label { color: var(--gold); }
+.callout.dark p, .callout.dark li { color: rgba(255,253,247,.9); }
+.callout.flat { background: transparent; }
+.callout p:last-child, .callout ul:last-child { margin-bottom: 0; }
+.card { background: var(--panel); border: .5pt solid var(--line); padding: 3.6mm 4mm; }
+.card .kicker { margin-bottom: 2mm; }
+.card h3 { margin-bottom: 1.2mm; }
+.card p:last-child { margin-bottom: 0; }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 4mm; }
+.grid3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 3.5mm; }
+.grid2.wide-left { grid-template-columns: 1.35fr 1fr; }
+.grid2.wide-right { grid-template-columns: 1fr 1.35fr; }
+.stack > * + * { margin-top: 3.5mm; }
+.mt0 { margin-top: 0; } .mb0 { margin-bottom: 0; }
+.mt2 { margin-top: 2mm; } .mt3 { margin-top: 3mm; } .mt4 { margin-top: 4mm; } .mt5 { margin-top: 5mm; } .mt6 { margin-top: 6mm; }
+.mb2 { margin-bottom: 2mm; } .mb3 { margin-bottom: 3mm; } .mb4 { margin-bottom: 4mm; } .mb5 { margin-bottom: 5mm; } .mb6 { margin-bottom: 6mm; }
+code { font-family: Consolas, "SFMono-Regular", monospace; font-size: 8pt; background: var(--paper-2); padding: 0 .8mm; border-radius: .6mm; }
+pre { font-family: Consolas, "SFMono-Regular", monospace; font-size: 7.35pt; line-height: 1.36; background: #102023; color: #EDE7D7; padding: 3.4mm 4mm; margin: 2mm 0 3.5mm 0; overflow: hidden; white-space: pre-wrap; border-radius: .8mm; }
+pre.prompt { font-size: 7.15pt; line-height: 1.38; padding: 3.4mm 4mm; }
+pre .c { color: #9BB3B3; }
+pre .k { color: #F0B35A; }
+pre .s { color: #A8D5A2; }
+.pill { display: inline-block; font-size: 6.4pt; letter-spacing: .1em; text-transform: uppercase; font-weight: 700; border: .6pt solid currentColor; padding: .7mm 1.6mm; margin: 0 1mm 1mm 0; color: var(--muted); }
+.pill.a { color: var(--accent); } .pill.t { color: var(--accent-2); }
+.cover { background: var(--dark); color: var(--white); padding: 17mm 17mm 14mm 17mm; }
+.cover .topline { display: flex; justify-content: space-between; align-items: baseline; font-size: 6.8pt; letter-spacing: .16em; text-transform: uppercase; color: rgba(255,253,247,.6); }
+.cover .topline b { color: var(--gold); font-weight: 700; }
+.cover .hero { margin-top: 27mm; }
+.cover .pre { font-size: 8pt; letter-spacing: .22em; text-transform: uppercase; color: var(--gold); font-weight: 700; margin-bottom: 4mm; }
+.cover h1 { font-size: 79pt; line-height: .84; letter-spacing: -0.035em; color: var(--white); }
+.cover h1 em { font-style: italic; color: var(--gold); }
+.cover .sub { font-size: 18pt; line-height: 1.1; font-family: Georgia, "Times New Roman", serif; color: rgba(255,253,247,.92); margin-top: 5mm; max-width: 150mm; }
+.cover .desc { font-size: 9.4pt; line-height: 1.5; color: rgba(255,253,247,.7); max-width: 126mm; margin-top: 6mm; }
+.cover .filmstrip { margin-top: 12mm; display: grid; grid-template-columns: repeat(3, 1fr); gap: 2mm; }
+.cover .inside { margin-top: 5mm; display: flex; justify-content: space-between; gap: 4mm; font-size: 6.5pt; letter-spacing: .12em; text-transform: uppercase; color: rgba(255,253,247,.5); border-top: .5pt solid rgba(255,253,247,.18); padding-top: 2.5mm; }
+.cover .inside b { color: var(--gold); }
+.cover .frame { height: 26mm; border: .7pt solid rgba(255,253,247,.35); padding: 2mm; position: relative; background: rgba(255,253,247,.03); }
+.cover .frame::before { content: ""; position: absolute; left: 2mm; top: 2mm; width: 4mm; height: 1.2mm; background: var(--accent); }
+.cover .frame .n { position: absolute; right: 2mm; bottom: 1.6mm; font-size: 6pt; letter-spacing: .12em; color: rgba(255,253,247,.55); }
+.cover .frame .t { position: absolute; left: 2mm; bottom: 2mm; font-size: 7pt; letter-spacing: .14em; text-transform: uppercase; color: rgba(255,253,247,.8); }
+.cover .bottom { position: absolute; left: 17mm; right: 17mm; bottom: 13mm; display: flex; justify-content: space-between; align-items: flex-end; gap: 8mm; border-top: .5pt solid rgba(255,253,247,.25); padding-top: 3mm; }
+.cover .bottom .meta { font-size: 7pt; line-height: 1.5; letter-spacing: .08em; text-transform: uppercase; color: rgba(255,253,247,.55); }
+.cover .bottom .meta b { color: var(--white); font-weight: 700; }
+.cover .stamp { border: .7pt solid rgba(255,253,247,.35); padding: 2mm 3mm; font-size: 6.4pt; line-height: 1.4; letter-spacing: .1em; text-transform: uppercase; color: rgba(255,253,247,.65); text-align: right; }
+.toc { margin-top: 2mm; }
+.toc-row { display: flex; align-items: baseline; gap: 2mm; font-size: 9pt; line-height: 1.35; padding: 1.5mm 0; border-bottom: .4pt solid var(--line-2); }
+.toc-row .n { width: 10mm; color: var(--accent); font-weight: 700; font-size: 7.4pt; letter-spacing: .06em; flex: 0 0 10mm; white-space: nowrap; }
+.toc-row .t { flex: 1; }
+.toc-row .p { color: var(--muted); font-size: 7.6pt; }
+.toc-part { margin-top: 4mm; font-size: 6.8pt; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); font-weight: 700; }
+.toc-part:first-child { margin-top: 0; }
+.pipeline { display: grid; grid-template-columns: repeat(5, 1fr); gap: 1.6mm; margin: 2mm 0 2.5mm 0; }
+.stage { border-top: 2.2pt solid var(--accent); background: var(--panel); padding: 1.8mm 2mm 1.6mm 2mm; min-height: 22.5mm; position: relative; }
+.stage.plan { border-top-color: var(--accent-2); }
+.stage.post { border-top-color: var(--ink); }
+.stage .s { font-size: 6pt; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); font-weight: 700; }
+.stage .n { font-family: Georgia, serif; font-size: 10pt; margin-top: .8mm; }
+.stage .o { font-size: 6.1pt; line-height: 1.25; color: var(--muted); margin-top: 1mm; }
+.legend { display: flex; gap: 5mm; font-size: 6.6pt; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-top: 1mm; }
+.legend span::before { content: ""; display: inline-block; width: 2.4mm; height: 1pt; vertical-align: middle; margin-right: 1.4mm; background: var(--accent-2); }
+.legend span.b::before { background: var(--accent); }
+.legend span.c::before { background: var(--ink); }
+.week { display: grid; grid-template-columns: 19mm 1fr; gap: 4mm; border-top: 2pt solid var(--accent); padding-top: 3mm; margin-bottom: 7mm; }
+.week .num { font-family: Georgia, serif; font-size: 34pt; line-height: .85; color: var(--accent); }
+.week .num small { display: block; font-family: "Segoe UI", Arial, sans-serif; font-size: 6.4pt; line-height: 1.3; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin-top: 2mm; }
+.week h3 { font-size: 15pt; margin: 0 0 1.2mm 0; }
+.week .thesis { font-size: 8.4pt; line-height: 1.38; color: var(--ink-2); margin-bottom: 2mm; }
+.week .meta { display: grid; grid-template-columns: 1fr 1fr; gap: 2mm 4mm; }
+.week .meta .lab { font-size: 7.4pt; line-height: 1.34; }
+.week .meta .lab b { font-size: 6.4pt; letter-spacing: .1em; text-transform: uppercase; color: var(--accent); display: block; margin-bottom: .6mm; }
+.week .lessons { font-size: 7.9pt; line-height: 1.35; margin: 0 0 2mm 0; padding-left: 3.8mm; }
+.week .lessons li { font-size: 7.9pt; line-height: 1.35; margin-bottom: .5mm; }
+.week .gate { font-size: 7.4pt; line-height: 1.34; border-left: 1.6pt solid var(--accent-2); padding-left: 2.2mm; margin-top: 1.6mm; }
+.gatebox { background: var(--paper-2); padding: 2.4mm 3mm; margin-top: 2mm; font-size: 7.6pt; line-height: 1.36; }
+.gatebox b { font-size: 6.3pt; letter-spacing: .12em; text-transform: uppercase; color: var(--accent-2); display: block; margin-bottom: .7mm; }
+.cap-card { border: .5pt solid var(--line); background: var(--panel); padding: 3.4mm 3.6mm; }
+.cap-card .tag { font-size: 6.2pt; letter-spacing: .13em; text-transform: uppercase; color: var(--accent); font-weight: 700; margin-bottom: 1.5mm; }
+.cap-card h4 { font-size: 11.5pt; margin-bottom: 1mm; }
+.cap-card p { font-size: 7.7pt; line-height: 1.34; margin-bottom: 1.2mm; }
+.cap-card .why { font-size: 6.9pt; color: var(--muted); line-height: 1.3; }
+.quote { font-family: Georgia, serif; font-size: 15pt; line-height: 1.24; color: var(--ink); margin: 4mm 0; }
+.quote em { color: var(--accent); }
+.checks { list-style: none; padding-left: 0; }
+.checks li { position: relative; padding-left: 5mm; font-size: 8.6pt; line-height: 1.36; margin-bottom: 1.2mm; }
+.checks li::before { content: ""; position: absolute; left: 0; top: .9mm; width: 2.3mm; height: 2.3mm; border: .7pt solid var(--accent-2); }
+.checks li.x::before { border-color: var(--accent); }
+.checks li.x::after { content: ""; position: absolute; left: .4mm; top: 1.8mm; width: 2.2mm; height: .8pt; background: var(--accent); transform: rotate(-45deg); }
+.stat { font-family: Georgia, serif; font-size: 22pt; line-height: .9; color: var(--accent); white-space: nowrap; }
+.stat-label { font-size: 6.4pt; letter-spacing: .11em; text-transform: uppercase; color: var(--muted); margin-top: 1.2mm; }
+.rule-list { counter-reset: rule; }
+.rule-list .r { display: grid; grid-template-columns: 8mm 1fr; gap: 2.5mm; padding: 2.2mm 0; border-bottom: .4pt solid rgba(255,253,247,.2); }
+.rule-list .r .n { color: var(--gold); font-family: Georgia, serif; font-size: 13pt; line-height: 1; }
+.rule-list .r .t { font-size: 9.2pt; line-height: 1.3; color: rgba(255,253,247,.9); }
+.rule-list .r .t b { color: var(--white); }
+.back { background: var(--dark); color: var(--white); }
+.back h2 { color: var(--white); }
+.back .kicker { color: var(--gold); }
+.back .small { color: rgba(255,253,247,.6); }
+.back .rule-list .r { border-color: rgba(255,253,247,.18); }
+.footnote { font-size: 6.4pt; line-height: 1.35; color: var(--muted); margin-top: 2mm; }
+ul.plain { list-style: none; padding-left: 0; }
+ul.plain li { padding-left: 0; }
+.two-col { columns: 2; column-gap: 7mm; }
+.two-col p, .two-col li { break-inside: avoid; }
+.kv { display: grid; grid-template-columns: 30mm 1fr; gap: 1.2mm 3mm; font-size: 8.3pt; line-height: 1.36; }
+.kv dt { color: var(--muted); font-size: 6.5pt; letter-spacing: .1em; text-transform: uppercase; font-weight: 700; padding-top: .7mm; }
+.kv dd { margin: 0; }
+.big-number { font-family: Georgia, serif; font-size: 54pt; line-height: .8; color: var(--accent); letter-spacing: -.03em; }
+.source-list { columns: 2; column-gap: 7mm; }
+.source { break-inside: avoid; margin-bottom: 2.2mm; }
+.source .id { font-size: 6.2pt; color: var(--accent); font-weight: 700; margin-right: 1mm; }
+.source .cite { font-size: 7.1pt; line-height: 1.33; color: var(--ink-2); }
+.source .url { display: block; font-family: Consolas, monospace; font-size: 6.2pt; color: var(--muted); word-break: break-all; margin-top: .4mm; }
+.preview-note { background: #111; color: #eee; padding: 4px 8px; font: 11px Consolas; }
+.timeline { display: grid; grid-template-columns: repeat(6, 1fr); gap: 0; margin: 1mm 0 4mm 0; border-top: 1.2pt solid var(--ink); }
+.timeline .t { padding: 2mm 2mm 0 0; border-right: .5pt solid var(--line); margin-right: 2mm; }
+.timeline .t:last-child { border-right: none; margin-right: 0; padding-right: 0; }
+.timeline .d { font-size: 6.3pt; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); font-weight: 700; }
+.timeline .e { font-size: 7.1pt; line-height: 1.3; color: var(--ink-2); margin-top: .8mm; }
+.timeline .e b { display: block; font-size: 7.5pt; color: var(--ink); }
+.surface-note { font-size: 6.9pt; line-height: 1.38; color: var(--muted); border-top: .5pt solid var(--line); padding-top: 2mm; margin-top: 3mm; }
+.quote-box { font-family: Georgia, "Times New Roman", serif; font-size: 16pt; line-height: 1.22; color: var(--ink); margin: 3mm 0 3mm 0; }
+.quote-box em { color: var(--accent); }
+.rubric td, .rubric th { font-size: 7.15pt; line-height: 1.28; padding: 1.7mm 1.7mm; }
+.rubric th { font-size: 6.2pt; }
+.rubric td:first-child { font-weight: 700; color: var(--ink); }
+.lvl { font-size: 6.2pt; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); display: block; margin-bottom: .5mm; }
+.week .lessons b { color: var(--ink); }
+.week .course-tag { font-size: 6pt; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin-top: 1.6mm; line-height: 1.35; }
+.minihead { font-size: 6.4pt; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); font-weight: 700; margin: 0 0 1.2mm 0; }
+.minihead.t { color: var(--accent-2); }
+.split-rule { display: grid; grid-template-columns: 1fr 1fr; gap: 5mm; }
+.quote-source { font-size: 7pt; color: var(--muted); letter-spacing: .04em; margin-top: -1mm; }
+.wide-prompt pre { font-size: 6.9pt; line-height: 1.32; }
+.doc-list { margin: 0 0 2mm 0; padding-left: 4.2mm; }
+.doc-list li { font-size: 7.8pt; line-height: 1.36; margin-bottom: 1mm; }
+.tagline { font-size: 7.4pt; line-height: 1.36; color: var(--muted); }
+.kbd { font-family: Consolas, monospace; font-size: 7.2pt; background: var(--paper-2); padding: .4mm .8mm; }
+.pipeline-table td { font-size: 7.35pt; line-height: 1.25; padding: 1.2mm 1.6mm; }
+.pipeline-table th { font-size: 6.1pt; padding: .9mm 1.6mm; }
+.pipeline-table td:first-child, .pipeline-table th:first-child { padding-left: 0; }
+</style>
+</head><body>
+
+<section class="page cover" id="p01">
+  <div class="topline"><span>An 8-week curriculum &amp; studio playbook</span><span><b>V1.0</b> · 18 Dec 2026</span></div>
+  <div class="hero">
+    <div class="pre">Where story becomes a pipeline</div>
+    <h1>STORY<br><em>MODE</em></h1>
+    <div class="sub">Directing GPT-6.3 Astra from storyboard to final cut</div>
+    <div class="desc">A practical curriculum for creators, editors, marketers and educators: what Astra really does, where it excels, how to run it efficiently, and how to produce a film through story, characters, shots, audio, cameo, effects and the cut.</div>
+    <div class="filmstrip">
+      <div class="frame"><div class="t">Story</div><div class="n">01 / SCRIPT</div></div>
+      <div class="frame"><div class="t">Board</div><div class="n">02 / SHOTS</div></div>
+      <div class="frame"><div class="t">Cut</div><div class="n">03 / SOUND</div></div>
+    </div>
+    <div class="inside"><span><b>Inside</b> · 10-stage pipeline</span><span>8-week course</span><span>capstone rubric</span><span>dated evidence pack</span></div>
+  </div>
+  <div class="bottom">
+    <div class="meta"><b>Not a video model.</b><br>A production system you direct.<br><br>Built from OpenAI docs,<br>reported tests and studio practice.</div>
+    <div class="stamp">Independent curriculum<br>Not affiliated with OpenAI<br>Verify tools before each cohort</div>
+  </div>
+</section>
+<section class="page " id="p02">
+<div class="page-head"><div class="kicker"><b>Read this first</b> · Orientation</div><div class="right">Orientation · 02</div></div>
+<h1>The 30-second answer</h1>
+
+
+<div class="grid2 wide-left">
+  <div>
+    <p class="lede">GPT-6.3 Astra is not a camera. It is a reasoning model that plans, writes and runs code, builds editable 3D worlds, calls tools, and <em>watches and listens to what it makes</em>.</p>
+    <p>That makes it excellent at the parts of video production that are <b>engineered</b>—story structure, storyboards, world-building, titles, data motion, and review. It cannot generate photoreal footage, clone a voice, or press a “Cameo” button. Those jobs belong to external models, real footage, or a careful consent process.</p>
+    <div class="callout">
+      <div class="label">The correction that saves the course</div>
+      <p><b>“Story mode” and “Cameo” are not native Astra features.</b> They are the names of a production pipeline you build. The features people remember—Storyboards, Cameo, Remix, Blend—belonged to Sora, which OpenAI discontinued in 2026. As of 18 December 2026, no Astra Story mode or Cameo is documented.</p>
+    </div>
+    <p>The curriculum therefore teaches the <b>pipeline and the judgment</b>: story → board → cast → previz → shoot → sound → cameo/likeness → edit → deliver. Astra is the showrunner, technical director and reviewer; other tools are the camera, the actors and the mixer. If those tools change, the skills remain.</p>
+    <div class="grid3 mt4">
+      <div><div class="stat">3</div><div class="stat-label">engines: code, external models, real footage</div></div>
+      <div><div class="stat">10</div><div class="stat-label">pipeline stages from brief to archive</div></div>
+      <div><div class="stat">8</div><div class="stat-label">weeks from first audit to final film</div></div>
+    </div>
+    <div class="card mt5">
+      <div class="kicker">Before you begin</div>
+      <ul class="tight">
+        <li><b>Access:</b> ChatGPT Plus/Pro/Business or Codex, or API access with a hard cap.</li>
+        <li><b>Execution surface:</b> Blender 4.2+ and FFmpeg on a lab/cloud machine, or a render buddy.</li>
+        <li><b>A story:</b> one 60–90s idea and one cleared reference that you can defend.</li>
+      </ul>
+    </div>
+    <div class="card mt3">
+      <div class="kicker">First 90 minutes</div>
+      <ol class="tight">
+        <li>Open ChatGPT <b>Work</b> or <b>Codex</b>; select <b>GPT-6.3 Astra</b>. For a long build in Codex, turn on Persistent mode (∞); in Work, state the outcome, constraints and finish line.</li>
+        <li>Attach two or three references and paste the <b>T1 Producer prompt</b> (p. 19). Ask for a plan, route and budget—not pixels.</li>
+        <li>Approve the plan; build the board; run one 8-second board-to-shot test. Review it with your own eyes and with <span class="mono">video_read</span>.</li>
+      </ol>
+    </div>
+  </div>
+  <div>
+    <div class="toc">
+      <div class="toc-part">Part I · The terrain</div>
+      <div class="toc-row"><span class="n">03</span><span class="t">Where Astra actually excels</span><span class="p">capabilities &amp; limits</span></div>
+      <div class="toc-row"><span class="n">04</span><span class="t">What changed since 6.2—and since Sora</span><span class="p">model delta</span></div>
+      <div class="toc-part">Part II · The pipeline</div>
+      <div class="toc-row"><span class="n">05</span><span class="t">Story Mode: the 10-stage pipeline</span><span class="p">map &amp; gates</span></div>
+      <div class="toc-row"><span class="n">06</span><span class="t">Story &amp; storyboard</span><span class="p">S1–S3</span></div>
+      <div class="toc-row"><span class="n">07</span><span class="t">Characters, look-dev &amp; consent</span><span class="p">S4–S5</span></div>
+      <div class="toc-row"><span class="n">08</span><span class="t">Shoot &amp; sound</span><span class="p">S6–S7</span></div>
+      <div class="toc-row"><span class="n">09</span><span class="t">Cameo, effects &amp; the cut</span><span class="p">S8–S9</span></div>
+      <div class="toc-row"><span class="n">10</span><span class="t">QC, delivery &amp; do-not-ship</span><span class="p">S10</span></div>
+      <div class="toc-part">Part III · The craft</div>
+      <div class="toc-row"><span class="n">11</span><span class="t">The efficiency playbook</span><span class="p">tokens, time, credits</span></div>
+      <div class="toc-part">Part IV · The curriculum</div>
+      <div class="toc-row"><span class="n">12</span><span class="t">Curriculum at a glance</span><span class="p">8 weeks + intensive</span></div>
+      <div class="toc-row"><span class="n">13–16</span><span class="t">Weekly modules 1–8</span><span class="p">lessons, labs, gates</span></div>
+      <div class="toc-row"><span class="n">17–18</span><span class="t">Capstone, rubric &amp; quality bar</span><span class="p">assessment</span></div>
+      <div class="toc-part">Appendices</div>
+      <div class="toc-row"><span class="n">19–20</span><span class="t">Prompts that hold the pipeline</span><span class="p">copy/paste</span></div>
+      <div class="toc-row"><span class="n">21</span><span class="t">Contracts &amp; evidence</span><span class="p">shot list, bible, release</span></div>
+      <div class="toc-row"><span class="n">22</span><span class="t">The delivery kit</span><span class="p">QA, archive, budget</span></div>
+      <div class="toc-row"><span class="n">23</span><span class="t">Sources &amp; method</span><span class="p">evidence</span></div>
+      <div class="toc-row"><span class="n">24</span><span class="t">The 12 rules</span><span class="p">classroom poster</span></div>
+    </div>
+    <div class="callout teal mt4">
+      <div class="label">How to read this</div>
+      <p><b>Part I</b> tells you what the tool can and cannot do. <b>Part II</b> is the production playbook. <b>Part III</b> is how to keep it lean. <b>Part IV</b> is the course, ready to teach. The appendices are the working documents. Every page can be used on its own; the sources are dated.</p>
+    </div>
+    <p class="footnote">Source labels: <b>O</b> official OpenAI documentation; <b>R</b> reporting or named creator; <b>C</b> community guidance; <b>V</b> vendor material. A dated evidence pack lives in <span class="mono">research/evidence.md</span>; this handbook is a synthesis, not a substitute for checking current terms.</p>
+  </div>
+</div>
+
+<div class="page-foot"><span>GPT-6.3 Astra · Story Mode</span><span class="mid"></span><span class="page-num">02</span></div>
+</section><section class="page " id="p03">
+<div class="page-head"><div class="kicker">Part I · The terrain</div><div class="right">Capabilities · 03</div></div>
+<h1>Where Astra actually excels</h1>
+
+
+<div class="grid2 wide-left">
+  <div>
+    <p class="lede">Astra is strongest when the work is a <b>system</b>: a story that can be mapped, a world that can be coded, a cut that can be tested, and a film that can be watched and heard. The magic is not one prompt. It is the loop.</p>
+    <h3 class="mt4">The job description</h3>
+    <table class="table tight zebra">
+      <thead><tr><th style="width:27%">Strength</th><th>Why it wins</th><th style="width:23%">Best-fit work</th></tr></thead>
+      <tbody>
+        <tr><td><b>Editable 3D worlds</b></td><td>Blender/Cycles or Three.js; exact cameras, physical scale, reusable scenes; a new angle is a re-render, not a re-roll.</td><td>Architecture, product films, dioramas, tech explainers, stylised worlds.</td></tr>
+        <tr><td><b>Motion graphics &amp; data</b></td><td>Text, charts, lower thirds and transitions rendered in code; exact typography; repeatable; no garbled generated lettering.</td><td>Brand-safe titles, explainers, data stories, social graphics.</td></tr>
+        <tr><td><b>Storyboards &amp; previz</b></td><td>Script → beats → panels → animatic; 6.3 is claimed to follow storyboards more closely and give finer pacing/shot control.</td><td>Pitch boards, animatics, look-dev, commercial previz.</td></tr>
+        <tr><td><b>Editing &amp; recut</b></td><td>Reads footage and audio; finds moments; proposes a rough cut; assembles with FFmpeg, EDL/OTIO or an editor.</td><td>Trailers, interviews, social cutdowns, versioning.</td></tr>
+        <tr><td><b>Review &amp; QC</b></td><td>Native audio/video understanding; timecoded notes; continuity, sync and “does the narration match the step?” review.</td><td>Final QC, version comparison, accessibility checks.</td></tr>
+        <tr><td><b>Orchestration</b></td><td>Writes prompt packs, routes shots, quotes and caps external models, logs what made what.</td><td>Hybrid productions; vendor and budget management.</td></tr>
+        <tr><td><b>Long-running iteration</b></td><td>Persistent mode can work for hours (API beta up to 24h), inspect a render, adjust and try again.</td><td>Lighting passes, world-building, multi-shot assembly.</td></tr>
+        <tr><td><b>Hybrid direction</b></td><td>Generated stills or plates + custom animation; real footage + code VFX; one scene, many formats.</td><td>When no single engine is enough.</td></tr>
+      </tbody>
+    </table>
+    <div class="surface-note"><b>Surface note.</b> Native audio/video review is a <b>ChatGPT Work/Codex</b> and API (<span class="mono">video_read</span>) capability—not a Chat feature. Image creation is a hosted <span class="mono">image_generation</span> tool using OpenAI image models; it is not Astra’s output modality. The model’s direct output is text.</div>
+  </div>
+  <div>
+    <div class="card">
+      <div class="kicker">What it will not do</div>
+      <ul class="checks">
+        <li class="x">Emit an MP4, image or voice as native model output. There is no <span class="mono">v1/videos</span> endpoint for this model.</li>
+        <li class="x">Offer a built-in <b>Story mode</b>, <b>Storyboards</b> button or <b>Cameo</b> feature.</li>
+        <li class="x">Deliver a photoreal human performance or actor likeness through code.</li>
+        <li class="x">Clone a voice or generate speech. Audio output is external; the model can only hear.</li>
+        <li class="x">Replace a frame-accurate NLE, colourist and mixer. It can write the edit; humans finish the craft.</li>
+        <li class="x">Certify a design as safe, legal or buildable. Its 3D checks are not engineering certification.</li>
+      </ul>
+    </div>
+    <div class="callout mt4">
+      <div class="label">The routing rule</div>
+      <p class="quote-box" style="font-size:14pt">If it must survive another camera angle, <em>code it</em>. If it must look like a real person, <em>shoot it or buy it</em>. If it must feel right, <em>cut it</em>.</p>
+    </div>
+    <div class="callout teal">
+      <div class="label">Read the claim correctly</div>
+      <p>OpenAI lists video and animation among “where it shines”: movement more natural, scenes closer to the storyboard, finer pacing and shot detail. Those claims are qualitative; the docs we reviewed publish no video benchmark. Treat them as a direction to test in your own genre, not a guarantee.</p>
+    </div>
+    <p class="footnote">Sources: OpenAI, “GPT-6.3 Astra” (11 Dec 2026); GPT-6.3 model page; “Architectural visualization with Astra” (Astra-era case study, not 6.3-specific). Full citations p. 23.</p>
+  </div>
+</div>
+<div class="callout teal mt4">
+  <div class="label">Proof of method — the Solace case study</div>
+  <p>OpenAI’s undated Solace project (an <b>Astra-era</b> build, not a 6.3 benchmark) is the clearest public example of the loop: Astra worked in Blender via <span class="mono">bpy</span>, drew a floor plan first, kept backups, ran previews headless, inspected renders, and refined a 30-second 1080p camera tour of 900 frames. It then assembled storyboards from the renders and exported the house to Unreal Engine 5. The same project also shows the honest limits: the concept plan still needed professional review, and geometry checks were not construction certification.</p>
+</div>
+
+<div class="page-foot"><span>GPT-6.3 Astra · Story Mode</span><span class="mid"></span><span class="page-num">03</span></div>
+</section><section class="page " id="p04">
+<div class="page-head"><div class="kicker">Part I · The terrain</div><div class="right">Model delta · 04</div></div>
+<h1>What changed since 6.2—and since Sora</h1>
+
+
+<p class="lede">6.3 is not a new video model. It is the first Astra that can <b>watch and listen</b> to its own output and stay with a task for hours. That changes the workflow; it does not add a camera.</p>
+<div class="timeline">
+  <div class="t"><div class="d">24 Mar 2026</div><div class="e"><b>Sora notice</b>Deprecation announced</div></div>
+  <div class="t"><div class="d">26 Apr 2026</div><div class="e"><b>Sora app</b>Web/app ends</div></div>
+  <div class="t"><div class="d">3 Sep 2026</div><div class="e"><b>GPT-6 Astra</b>Computer use, no A/V</div></div>
+  <div class="t"><div class="d">24 Sep 2026</div><div class="e"><b>Sora API</b>Ends; no replacement</div></div>
+  <div class="t"><div class="d">17 Nov 2026</div><div class="e"><b>GPT-6.2 Astra</b>Text + image in</div></div>
+  <div class="t"><div class="d">11 Dec 2026</div><div class="e"><b>GPT-6.3 Astra</b>Native A/V review, persistent mode</div></div>
+</div>
+<table class="table tight zebra">
+  <thead><tr><th style="width:17%">Model / tool</th><th style="width:20%">Input → output</th><th style="width:23%">Video &amp; audio</th><th style="width:16%">Price / status</th><th>Best for</th></tr></thead>
+  <tbody>
+    <tr><td><b>GPT-6.3 Astra</b></td><td>Text, image, audio → text</td><td>Reads video with <span class="mono">video_read</span>; hears audio; no pixel/speech output</td><td>$8 / $40 per 1M tokens; active</td><td>End-to-end production, code-rendered worlds, review, orchestration</td></tr>
+    <tr><td><b>GPT-6.2 Astra</b></td><td>Text, image → text</td><td>No audio/video input; no <span class="mono">video_read</span>; no persistent mode</td><td>$8 / $40; active</td><td>Prior coding/research workflows; rare fast-mode reasons</td></tr>
+    <tr><td><b>GPT-6 Astra</b></td><td>Text, image → text</td><td>No native audio/video; computer use</td><td>$10 / $50; active</td><td>General computer use; legacy workflows</td></tr>
+    <tr><td><b>Sora 2 / Sora app</b></td><td>Text/image → video with synced audio</td><td>Native video/audio; storyboards, cameos, remix</td><td>Retired 26 Apr / 24 Sep 2026</td><td>Direct generative footage; the features people miss</td></tr>
+    <tr><td><b>Dedicated video models</b> (e.g. Veo 3.1, Seedance 2.0/2.5, Kling 4.0, Wan 3.0 Prime, MiniMax H3—verify)</td><td>Text/image/reference → video clips</td><td>Direct pixels; some with audio</td><td>Per clip/second; outside OpenAI API</td><td>Photoreal b-roll, people, organic motion, one-off vistas</td></tr>
+    <tr><td><b>Traditional NLE</b></td><td>Footage/audio → edited film</td><td>No generation; precise edit, colour, mix</td><td>Software / subscription</td><td>Frame-accurate finishing; collaboration</td></tr>
+  </tbody>
+</table>
+<div class="grid2 mt3">
+  <div>
+    <div class="minihead">Five shifts that matter</div>
+    <ol class="tight">
+      <li><b>From prompt-to-pixel lottery to a code-driven world.</b> Editable assets, exact cameras, re-shootable scenes. No single “best take” to gamble on.</li>
+      <li><b>From text-only feedback to native audio/video review.</b> 6.3 is the only Astra in the Responses API with <span class="mono">video_read</span> and audio understanding. It can judge motion, tone, sync and “does this cut work?”</li>
+      <li><b>From a short session to persistent work.</b> Up to 24h in the API beta and an ∞ mode in Codex; iteration can happen without a new prompt. Budget it.</li>
+      <li><b>From Sora’s buttons to a pipeline.</b> Storyboards, Cameo, Remix, Blend and Loop were Sora-era features. There is no one-to-one replacement; you build the pipeline with tools.</li>
+      <li><b>From model quality to system quality.</b> Routing, gates, licences and cost logs now matter as much as the base model.</li>
+    </ol>
+  </div>
+  <div>
+    <div class="callout flat" style="background:var(--paper-2); border-left-color:var(--ink)">
+      <div class="label" style="color:var(--ink)">Do not claim</div>
+      <ul class="tight" style="margin-bottom:0">
+        <li>“Astra generated this video.” It planned, coded, directed and/or reviewed; pixels came from tools or footage.</li>
+        <li>“Astra has Story mode / Cameo.” No such feature is documented as of 18 Dec 2026.</li>
+        <li>“Astra replaced Sora.” OpenAI lists no one-to-one replacement.</li>
+        <li>“53-minute video, one shot.” The reported case was a 53-minute <i>build</i>; the output was a short. Don’t generalize it.</li>
+        <li>“The Solace case study proves 6.3.” It is an Astra-era project, not a 6.3 benchmark.</li>
+        <li>“3× usage on every plan.” Plus/Pro/Business Standard and Premium only; not Enterprise/Edu/API.</li>
+        <li>“6.2/6.0 can’t make video.” They can code-render; they lack 6.3’s native review and persistent mode.</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="page-foot"><span>GPT-6.3 Astra · Story Mode</span><span class="mid"></span><span class="page-num">04</span></div>
+</section><section class="page " id="p05">
+<div class="page-head"><div class="kicker">Part II · The pipeline</div><div class="right">Pipeline · 05</div></div>
+<h1>Story Mode: the 10-stage pipeline</h1>
+
+
+<p class="lede">Story Mode is the production framework this curriculum builds. It turns the requested arc—story → storyboard → characters → full video → audio → cameo → effects → cut—into ten stages with named artifacts and stop rules.</p>
+<div class="pipeline">
+  <div class="stage plan"><div class="s">S1</div><div class="n">Greenlight</div><div class="o">Brief, route, budget, red lines</div></div>
+  <div class="stage plan"><div class="s">S2</div><div class="n">Story</div><div class="o">Beats, script, VO timing</div></div>
+  <div class="stage plan"><div class="s">S3</div><div class="n">Storyboard</div><div class="o">Panels, shots.json, coverage</div></div>
+  <div class="stage plan"><div class="s">S4</div><div class="n">Cast</div><div class="o">Bible, refs, consent, 3D lock</div></div>
+  <div class="stage plan"><div class="s">S5</div><div class="n">Previz</div><div class="o">Animatic, look-dev stills</div></div>
+  <div class="stage"><div class="s">S6</div><div class="n">Shoot</div><div class="o">Code, external, or hybrid masters</div></div>
+  <div class="stage"><div class="s">S7</div><div class="n">Sound</div><div class="o">VO, music, SFX, mix, captions</div></div>
+  <div class="stage"><div class="s">S8</div><div class="n">Cameo</div><div class="o">Consented likeness pass, label</div></div>
+  <div class="stage post"><div class="s">S9</div><div class="n">Edit</div><div class="o">Cut, effects, titles, versions</div></div>
+  <div class="stage post"><div class="s">S10</div><div class="n">Deliver</div><div class="o">QC, masters, archive, receipts</div></div>
+</div>
+<div class="legend"><span>Plan: S1–S5</span><span class="b">Produce: S6–S8</span><span class="c">Finish: S9–S10</span></div>
+<table class="table tight pipeline-table" style="margin-top:2mm">
+  <thead><tr><th style="width:13%">Stage</th><th style="width:31%">What “done” looks like</th><th style="width:33%">Astra’s job</th><th>Gate</th></tr></thead>
+  <tbody>
+    <tr><td><b>S1 Greenlight</b></td><td>One-page brief: logline, audience, platform, runtime, route, budget, red lines.</td><td>Probe the brief; propose 2–3 concepts; choose a route; estimate tokens, compute, credits.</td><td>A stranger can repeat the concept; route and budget approved.</td></tr>
+    <tr><td><b>S2 Story</b></td><td><span class="mono">beats.json</span>, script, VO timing sheet.</td><td>Write the beat sheet and script; mark unfilmable beats and photoreal-human needs; time the VO.</td><td>Story works as text; timings fit the target.</td></tr>
+    <tr><td><b>S3 Storyboard</b></td><td><span class="mono">shots.json</span>, panels, contact sheet.</td><td>Convert beats to shots; write a panel prompt per shot; check coverage and duration.</td><td>Every beat has a shot; runtime within ±10%; each shot routed.</td></tr>
+    <tr><td><b>S4 Cast</b></td><td>Character bible, reference pack, releases, 3D assets.</td><td>Write the bible; generate turnarounds; run a consistency test; build or lock the 3D asset.</td><td>Three renders match; a real likeness has a signed release.</td></tr>
+    <tr><td><b>S5 Previz</b></td><td>Animatic, 2–3 look stills, notes, updated shot list.</td><td>Author animatic code/cameras; render 720p; collect notes; produce stills for look approval.</td><td>Timing and coverage work; look approved on stills.</td></tr>
+    <tr><td><b>S6 Shoot</b></td><td>Per-shot masters; manifest with route, seed, model, version, credit cost.</td><td>Write prompts; drive code renders; call external models; review each output; log alternatives.</td><td>Action and camera match the panel; identity holds; artifacts acceptable; retries ≤3.</td></tr>
+    <tr><td><b>S7 Sound</b></td><td>VO, music and SFX stems; mix; cue sheet; captions.</td><td>Write VO direction and cue sheet; run TTS or record; align; mix; review with audio understanding.</td><td>Intelligible; music under voice; no clipping; licences/consents logged.</td></tr>
+    <tr><td><b>S8 Cameo</b></td><td>Consented insert, release file, disclosure text, alternate cut.</td><td>Plan the likeness pass; write identity-locked prompts or build avatar; check disclosure.</td><td>Release on file; consenter approves; label present; no public-figure impersonation.</td></tr>
+    <tr><td><b>S9 Edit</b></td><td>Picture lock, EDL/OTIO, title/caption files, version log.</td><td>Write the edit; deterministic titles, captions, transitions; assemble versions; review.</td><td>Text legible at phone size; cuts motivated; runtime within ±3%.</td></tr>
+    <tr><td><b>S10 Deliver</b></td><td>Masters, platform cuts, SRT/VTT, thumbnails, manifest, QC report.</td><td>Run deterministic checks and a targeted <span class="mono">video_read</span>; export; archive.</td><td>Checklist pass; coverage confirmed; rights and cost receipts filed.</td></tr>
+  </tbody>
+</table>
+<div class="callout teal" style="margin:2.5mm 0 1.5mm 0">
+  <div class="label">The three gates</div>
+  <p><b>Gate A — story &amp; board (after S3):</b> no expensive pixels until the board is signed. <b>Gate B — look &amp; animatic (after S5):</b> approve the look on stills, the timing on the animatic. <b>Gate C — finish &amp; QC (after S9):</b> watch, listen, check rights, then export.</p>
+</div>
+<p class="tiny" style="margin-bottom:0"><b>Who does what:</b> you direct and approve; Astra drafts, codes and reviews; external models deliver photoreal pixels; humans finish the colour, mix and final listen. The arc maps as S1–S2 story, S3 storyboard, S4 cast, S5–S6 full video, S7 audio, S8 cameo, S9 effects/cut, S10 delivery.</p>
+
+<div class="page-foot"><span>GPT-6.3 Astra · Story Mode</span><span class="mid"></span><span class="page-num">05</span></div>
+</section><section class="page " id="p06">
+<div class="page-head"><div class="kicker">Part II · The pipeline · S1–S3</div><div class="right">Story &amp; board · 06</div></div>
+<h1>Story & storyboard</h1>
+
+
+<p class="lede">The storyboard is the contract. Generate nothing expensive until it is signed—and make every panel answer a production question.</p>
+<div class="grid2 wide-left">
+  <div>
+    <div class="minihead">S1 · Greenlight</div>
+    <p>A one-page brief that a stranger can repeat. If you cannot say it in one sentence, you do not yet have a film.</p>
+    <dl class="kv">
+      <dt>Audience</dt><dd>Who is this for, and what should they feel or do?</dd>
+      <dt>Platform</dt><dd>16:9, 9:16, square; runtime; where it will autoplay.</dd>
+      <dt>Pitch</dt><dd>One sentence: a character, a want, an obstacle, a turn.</dd>
+      <dt>Must-hit</dt><dd>Three to five beats that cannot be cut.</dd>
+      <dt>Route</dt><dd>Code, external, hybrid, real footage—per scene.</dd>
+      <dt>Red lines</dt><dd>No-go topics, likeness, brand claims, budget.</dd>
+      <dt>Rights</dt><dd>What is cleared already; what must be licensed.</dd>
+      <dt>Budget</dt><dd>Tokens, compute, credits, human hours.</dd>
+    </dl>
+    <div class="minihead t mt4">S2 · Beat sheet</div>
+    <p><b>A beat is a change, not an action.</b> “She wants the letter” is a setup; “she burns it” is a beat. In 60–90 seconds you have room for roughly 8–12 beats, one every 4–8 seconds, not a feature film in miniature.</p>
+    <div class="grid3 mt3">
+      <div><div class="stat">60–90s</div><div class="stat-label">target runtime</div></div>
+      <div><div class="stat">8–12</div><div class="stat-label">beats / 8–12 panels</div></div>
+      <div><div class="stat">2.5–3.5</div><div class="stat-label">VO words per second</div></div>
+    </div>
+    <div class="callout mt4">
+      <div class="label">The first 3–5 seconds</div>
+      <p>Open on a question, a contradiction or a vivid image. Do not open on a logo, a slow pan, or “In today’s world…” The first shot must make the next five seconds feel necessary.</p>
+    </div>
+    <div class="quote-box" style="font-size:12.5pt">A 60-second film is about <em>1,440 frames</em>. A 90-second film is about <em>2,160</em>. Every frame is a decision you cannot make by accident.</div>
+    <p class="tiny">Plan the arc as: hook → setup → turn → consequence → landing. A “reveal” without a turn is just a twist; a “message” without a story is an advert.</p>
+    <div class="minihead t mt4">Producer prompt (T1, short)</div>
+    <pre>Producer hat. Brief: [one paragraph]. Audience [who], platform [where], runtime [sec], budget [cap], constraints [red lines]. Return: logline; three concepts; must-hit beats; consent flags; and a per-scene route (code / external / real / hybrid) with a cost driver. Flag any shot that needs a photoreal human or a real likeness. Generate nothing yet.</pre>
+  </div>
+  <div>
+    <div class="minihead">S3 · Storyboard &amp; shot list</div>
+    <p>Eight to twelve panels, each a production instruction. The board is not a mood board; it is the <b>spec</b> that code and outside models will be held to.</p>
+    <ul class="tight">
+      <li><b>One camera move and one action per shot.</b> Two moves produce mush on every engine.</li>
+      <li><b>Describe action in countable beats:</b> “the lamp flickers twice, then dies.”</li>
+      <li><b>Style up front:</b> format, lens, palette, light quality, references.</li>
+      <li><b>No generated text.</b> Image models garble lettering; keep titles, captions and legal text in code.</li>
+      <li><b>Panel types:</b> image generation, Blender stills, or hand sketches—all are valid. Three-dimensional stills double as previz.</li>
+    </ul>
+    <div class="minihead t mt3">The minimum shot</div>
+    <pre>{
+  "project": "Night Market",
+  "format": {"width": 1920, "height": 1080, "fps": 24},
+  "shots": [{
+    "shot_id": "S03_01",
+    "beat": "the empty stall",
+    "duration_sec": 4,
+    "action": "camera drifts past a closed stall; one lamp flickers",
+    "camera": {"framing": "wide", "movement": "slow dolly left", "lens_mm": 28},
+    "audio": {"vo": "Every night, the same light.", "sfx": ["lamp buzz", "traffic"]},
+    "route": "code_3d",
+    "acceptance": ["lamp flicker reads", "no camera clipping", "matches panel 3"]
+  }]
+}</pre>
+    <div class="minihead t mt2">Board prompt (T2, short)</div>
+    <p class="small">“Convert the approved beats into <span class="mono">shots.json</span> with framing, movement, lens, action, audio, route and an acceptance test. Total runtime ±5%. Every beat maps to at least one shot. Then write one 16:9 panel prompt per shot—subject, action, setting, camera, style refs, no legible text. List hard shots and a cheaper route for each.”</p>
+    <div class="gatebox">
+      <b>Gate A · after S3</b>
+      Every beat has a shot · runtime within ±10% · every panel names camera, action and duration · every shot routed and costed · clear hook, turn and landing · no unlicensed person or character · one panel animated for 8 seconds as a board-to-shot test.
+    </div>
+    <p class="tiny">The board is also the budget. Count external-credit shots, 3D builds and title cards. Scope creep shows up here first.</p>
+  </div>
+</div>
+
+<div class="page-foot"><span>GPT-6.3 Astra · Story Mode</span><span class="mid"></span><span class="page-num">06</span></div>
+</section><section class="page " id="p07">
+<div class="page-head"><div class="kicker">Part II · The pipeline · S4–S5</div><div class="right">Cast &amp; consent · 07</div></div>
+<h1>Characters, look-dev & consent</h1>
+
+
+<p class="lede">Consistency is a production system, not a prompt. A cameo is a consent process, not a button. Cast the film before you animate it.</p>
+<div class="grid2 wide-left">
+  <div>
+    <div class="minihead">S4 · Character bible</div>
+    <p>One canonical document and one reference pack. If it is not in the bible, it will drift; if it is not in the pack, the model will invent it.</p>
+    <ul class="tight">
+      <li><b>Identity:</b> name, role, age band, pronouns, species; want, fear, arc.</li>
+      <li><b>Look:</b> build, face, skin, eyes, hair, marks; three hex palette values.</li>
+      <li><b>Wardrobe A/B:</b> pieces, materials, wear; signature props.</li>
+      <li><b>Motion &amp; voice:</b> posture, walk, gestures, accent, pace; TTS ID or actor.</li>
+      <li><b>References:</b> front, three-quarter, side, back; expressions; hands; prop; palette; neutral light; no text.</li>
+      <li><b>Lock:</b> seed, model/version, approved hashes, prompt ref, 3D asset path.</li>
+      <li><b>Never change:</b> face shape, hair, eye colour, silhouette, palette.</li>
+      <li><b>Rights:</b> is this a real person? release file, scope, expiry, voice licence, disclosure.</li>
+    </ul>
+    <div class="callout teal">
+      <div class="label">The five-shot test</div>
+      <p>Generate the same character in five poses/angles. Compare face, hair, skin, costume, silhouette and palette. If it fails, fix the <b>bible or references</b>—not the prompt. A reusable 3D asset beats any seed; a seed is not a guarantee.</p>
+    </div>
+    <div class="minihead t mt3">S5 · Look-dev &amp; animatic</div>
+    <p>Plan the space before you model every object: floor plan or overhead sketch → blocked geometry → camera → light. Keep a backup before a major rebuild. Use previews as decisions, not as finished frames.</p>
+    <table class="table tight">
+      <thead><tr><th style="width:25%">Pass</th><th>Setting (community guidance)</th><th>Purpose</th></tr></thead>
+      <tbody>
+        <tr><td><b>Animatic</b></td><td>720p, 32 samples, temp VO, draft materials</td><td>Timing, coverage, camera path, no clipping</td></tr>
+        <tr><td><b>Look</b></td><td>2–3 stills, 1080p, 64–128 samples, AgX</td><td>Lighting, materials, continuity, identity</td></tr>
+        <tr><td><b>Final</b></td><td>1080p/4K, 128–256 samples, denoised</td><td>Only approved shots; no sequence re-render for a colour tweak</td></tr>
+      </tbody>
+    </table>
+    <div class="gatebox">
+      <b>Gate B · after S5</b>
+      Character recognisable across all three look stills · timing and coverage work in the animatic · no camera clipping · look approved on stills · real likeness has a signed scope · 3D backup and version saved.
+    </div>
+  </div>
+  <div>
+    <div class="minihead">Cameo &amp; likeness</div>
+    <p><b>There is no Astra Cameo.</b> The feature name belongs to the retired Sora app. In this course, a “cameo” is a documented likeness pass with consent, evidence and a label. The default is a synthetic cast.</p>
+    <div class="card mt2">
+      <div class="label" style="font-size:6.4pt;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:700;margin-bottom:1.2mm">Choose the route</div>
+      <ul class="tight">
+        <li><b>Fictional cast (default).</b> Build a character from references or a 3D asset. No real-person likeness.</li>
+        <li><b>Stylised avatar of a consenting person.</b> Build a clearly non-photoreal 3D/2D avatar; release signed; consenter reviews.</li>
+        <li><b>Photoreal likeness.</b> Use real footage or an external reference-based video model, with a written release and the consenter’s approval. Not something Astra’s code route can produce.</li>
+        <li><b>Public figure, celebrity, minor.</b> No public-figure impersonation; minors only with guardian consent and extra care. When in doubt, don’t.</li>
+      </ul>
+    </div>
+    <div class="minihead t mt3">The release is the feature</div>
+    <ul class="checks">
+      <li>Written consent: purpose, media, territory, term, editing, AI processing, publication.</li>
+      <li>The consenter reviews the final likeness and can approve or refuse it.</li>
+      <li>Voice is a <b>separate</b> release. Astra has no speech or voice-cloning endpoint; use an external TTS with consent.</li>
+      <li>No false endorsement, no intimate imagery, no deception about a real event or person.</li>
+      <li>AI disclosure on screen and in the description/platform labels; preserve provenance where provided.</li>
+      <li>Keep an alternate cut without the cameo; honour withdrawal where feasible.</li>
+      <li>Store releases and reference images securely; delete when the project ends.</li>
+    </ul>
+    <div class="callout" style="margin-top:2.5mm">
+      <div class="label">The “reasonable viewer” test</div>
+      <p>Would a reasonable viewer be misled about who is speaking, what happened, or whether this is real? If yes, stop. A label helps; it does not license deception.</p>
+    </div>
+    <p class="tiny">This is production policy, not legal advice. Right-of-publicity and synthetic-media rules vary by jurisdiction and platform; have counsel review a commercial release.</p>
+    <p class="tiny"><b>Why Astra helps:</b> 3D assets make identity exact; reference packs make 2D characters repeatable; 6.3 can watch the animatic and flag drift—6.2 could only judge stills. One reference authority, one look-lock, no reliance on memory across sessions.</p>
+  </div>
+</div>
+
+<div class="page-foot"><span>GPT-6.3 Astra · Story Mode</span><span class="mid"></span><span class="page-num">07</span></div>
+</section><section class="page " id="p08">
+<div class="page-head"><div class="kicker">Part II · The pipeline · S6–S7</div><div class="right">Shoot &amp; sound · 08</div></div>
+<h1>Shoot & sound</h1>
+
+
+<p class="lede">Pixels come from the engine that fits the shot; sound comes from the ear that fits the story. Astra directs both—and reviews both.</p>
+<div class="grid2 wide-left">
+  <div>
+    <div class="minihead">S6 · Choose the engine</div>
+    <table class="table tight zebra">
+      <thead><tr><th style="width:18%">Engine</th><th>Use it when</th><th style="width:29%">Cost / risk</th></tr></thead>
+      <tbody>
+        <tr><td><b>Code</b><br><span class="tiny">Blender/Cycles, Three.js, 2D/motion</span></td><td>The shot is a place or object that must stay consistent across angles; a camera move, diagram, title, data story or stylised world.</td><td>Compute and iteration tokens; modelling time; risk of “CG plastic” surfaces. No per-clip credit.</td></tr>
+        <tr><td><b>External</b><br><span class="tiny">image/video via MCP</span></td><td>Photoreal b-roll, people, crowds, organic motion, one-off vistas or textures.</td><td>Credits per image/clip/second; lower control; identity drift; vendor terms and availability. Third-party, not OpenAI-verified.</td></tr>
+        <tr><td><b>Hybrid</b></td><td>A generated still/plate is animated in code; a generated actor sits in a code-built set; real footage gets code VFX.</td><td>Two toolchains; continuity work; still often the best-looking and most controllable route.</td></tr>
+        <tr><td><b>Real footage</b></td><td>The actual person, product or event must be shown truthfully.</td><td>Shoot/release time; travel; music/voice rights. The most credible option for testimony.</td></tr>
+      </tbody>
+    </table>
+    <div class="callout">
+      <div class="label">Routing rule of thumb</div>
+      <p>If it must be re-shootable from another angle, <b>code it</b>. If it must contain a photoreal human, <b>buy it or shoot it</b>. If it is a one-off organic texture, <b>generate it and composite</b>. Astra’s code route cannot deliver photoreal actors; code-built humans read as CG—fine for stylised characters, wrong for testimony.</p>
+    </div>
+    <div class="minihead t mt4">Three passes, one final</div>
+    <p class="small">Pass 1: full animatic at 720p / 32 samples with temp audio. Pass 2: 2–3 look-dev stills per shot at 1080p / 64–128 samples. Pass 3: final only on approved shots at 1080p/4K, 128–256 samples, denoised. This is community guidance, not an OpenAI rule; the official Solace case study follows the same preview-first discipline.</p>
+    <div class="minihead t mt3">External prompt discipline</div>
+    <ul class="tight">
+      <li><b>One camera move, one action</b> per shot; describe action in countable beats.</li>
+      <li><b>Style up front</b>—format, lens, palette, light quality, references.</li>
+      <li><b>Anchor with an image</b> where the vendor supports it; use approved character refs and a style frame.</li>
+      <li><b>Quote first; cap retries at 3.</b> Generate 2–4 short takes, not one expensive 20-second hero.</li>
+      <li><b>Log</b> vendor, model, version, prompt hash, seed, licence and cost. Say “external,” not “from Astra.”</li>
+    </ul>
+  </div>
+  <div>
+    <div class="minihead">S7 · Sound</div>
+    <p><b>Astra hears; it does not speak.</b> Voice, music and effects come from external tools or licensed libraries. Astra writes the direction, aligns the cue sheet, and reviews the result.</p>
+    <div class="card">
+      <div class="kicker">Three lanes</div>
+      <ul class="tight">
+        <li><b>Voice:</b> record a human or use a licensed TTS/voice vendor. No real-voice cloning; no soundalike impersonation. For open-source scratch, Flite or Piper are workable; log the voice consent.</li>
+        <li><b>Music:</b> cleared library or code-driven synthesis (e.g. FluidSynth with a licensed soundfont). One bed; keep stems; avoid soundalike cues.</li>
+        <li><b>SFX / ambience:</b> licensed library, recorded room tone, or simple code synthesis. Room tone is what makes a cut feel real.</li>
+      </ul>
+    </div>
+    <div class="minihead t mt3">The audio chain</div>
+    <ol class="tight">
+      <li><b>Script for the ear.</b> Short sentences; pronounce names; mark pauses and emphasis.</li>
+      <li><b>Lock VO first.</b> Cut picture to the voice; build the animatic to the temp VO.</li>
+      <li><b>Cue sheet.</b> Timecode, voice line, music cue, SFX, source, licence ID.</li>
+      <li><b>Mix.</b> Voice leads; music ducks under; stems separate. Web target: −14 LUFS integrated, −1 dBTP; broadcast: −23 LUFS (verify platform).</li>
+      <li><b>Captions.</b> Draft with ASR/editor, then correct by ear; SRT/VTT and burned-in only where required.</li>
+      <li><b>Review.</b> Send audio or the cut to Astra for timestamped clarity, sync and pronunciation notes.</li>
+    </ol>
+    <div class="callout teal mt2">
+      <div class="label">What Astra can hear—and the limits</div>
+      <p>6.3 accepts audio directly and analyses speech, music, background sound, tone, overlapping speakers and audio-picture sync. Use it as a fast second pair of ears, not the final authority. In the API: 20 minutes and 100 MiB per recording, 64 MiB decoded per request, about 1,200 input tokens per minute. Review in 30-second chunks; confirm what was actually read.</p>
+    </div>
+    <p class="tiny">Do not clone or impersonate a voice; use unlicensed music or a soundalike; trust TTS with names unchecked; let music bury the voice; or claim full audio coverage when the tool returned only frames or a partial clip.</p>
+  </div>
+</div>
+
+<div class="page-foot"><span>GPT-6.3 Astra · Story Mode</span><span class="mid"></span><span class="page-num">08</span></div>
+</section><section class="page " id="p09">
+<div class="page-head"><div class="kicker">Part II · The pipeline · S8–S9</div><div class="right">Cameo, effects &amp; cut · 09</div></div>
+<h1>Cameo, effects & the cut</h1>
+
+
+<p class="lede">The cameo is a consent pass. The effects are a craft decision. The cut is where the film is actually made.</p>
+<div class="grid2 wide-left">
+  <div>
+    <div class="minihead">S8 · The cameo pass</div>
+    <p>There is no Cameo button. If the film has a real-person likeness, it has a pass—after sound, before picture lock—with four receipts.</p>
+    <div class="grid2 mt2">
+      <div class="card">
+        <div class="kicker">01 · Release</div>
+        <p class="small">Signed scope: purpose, media, territory, term, editing, AI processing, publication. Guardian consent for minors. No public figures.</p>
+      </div>
+      <div class="card">
+        <div class="kicker">02 · Lock</div>
+        <p class="small">Approved reference pack or 3D avatar. Identity locked; voice is a separate release. No voice cloning by Astra.</p>
+      </div>
+      <div class="card">
+        <div class="kicker">03 · Make</div>
+        <p class="small">Real footage, external reference-based video, or a clearly non-photoreal 3D/2D avatar. Composite; match light and grain.</p>
+      </div>
+      <div class="card">
+        <div class="kicker">04 · Approve</div>
+        <p class="small">The consenter reviews the insert. Add disclosure; keep an alternate cut without the cameo; honour withdrawal where feasible.</p>
+      </div>
+    </div>
+    <p class="tiny mt2">The insert should serve the story, not the ego. If the film works without it, you may not need it. If it does not work with it, you definitely don’t.</p>
+    <div class="minihead t mt4">S9 · Effects</div>
+    <p><b>Deterministic first.</b> Titles, lower thirds, captions, transitions, speed ramps, colour, compositing and VFX overlays are code: FFmpeg, Remotion, GLSL, Three.js or Blender’s compositor. They are repeatable, versionable, cheap and exact. Generative effects are for organic elements—smoke, fire, magic, morphs—not for text or legal disclosures.</p>
+    <ul class="tight">
+      <li><b>Keep all text in code.</b> Image/video models garble lettering; code gets it right and makes it editable.</li>
+      <li><b>One idea per effect.</b> No AI-looking transitions; no three filters fighting. Motion should mean something.</li>
+      <li><b>Track and match.</b> If an overlay does not stick to the object, cut the overlay—or the shot.</li>
+      <li><b>Brand safety.</b> Use licensed assets; keep fonts, LUTs and source in the package.</li>
+    </ul>
+  </div>
+  <div>
+    <div class="minihead">The cut</div>
+    <p><b>A cut is an argument.</b> It decides what to keep, what to lose, and what the audience feels in the gap between shots. Astra can find moments and assemble; you decide the argument.</p>
+    <div class="quote-box" style="font-size:12.5pt">Cut on the <em>idea</em>, not the frame count. The best transition is often a <em>cut</em>.</div>
+    <ol class="tight">
+      <li><b>Rough cut:</b> story first; temp audio; no polish. Get the order and length right.</li>
+      <li><b>Fine cut:</b> J/L cuts, cut on action, motivated transitions, hold or trim; open on the hook; land the ending.</li>
+      <li><b>Picture lock:</b> no more shot changes; only sound, colour, titles, captions.</li>
+      <li><b>Versions:</b> 16:9 master + 9:16 cutdown + optional 1:1; reframe deliberately, not by crop.</li>
+      <li><b>Archive:</b> EDL/OTIO, project, fonts, LUTs, captions, stems, source; never overwrite an approved cut.</li>
+    </ol>
+    <div class="callout">
+      <div class="label">What Astra adds to editing</div>
+      <p><b>Semantic rough cut:</b> read footage/transcripts, find the best moments, propose an order. <b>Mechanical assembly:</b> write the FFmpeg/EDL/JSON. <b>Review:</b> watch the actual cut with <span class="mono">video_read</span> and return timestamped fixes. The taste—and the final trim—stay human.</p>
+    </div>
+    <div class="gatebox">
+      <b>Gate C · after S9</b>
+      Picture lock · runtime within ±3% · all text legible at phone size and inside safe areas · cuts motivated · cameo release/approval/alternate cut · AI disclosure on screen and in description · captions accurate and synced · rights and licences logged · backup of project and final.
+    </div>
+    <div class="callout teal mt3">
+      <div class="label">Do not</div>
+      <p>Use effects to hide a weak story; add a cameo without a release; render text inside an image model; license music by vibes; treat the vertical cutdown as an afterthought. One external vendor, three effects, finish first.</p>
+    </div>
+  </div>
+</div>
+
+<div class="page-foot"><span>GPT-6.3 Astra · Story Mode</span><span class="mid"></span><span class="page-num">09</span></div>
+</section><section class="page " id="p10">
+<div class="page-head"><div class="kicker">Part II · The pipeline · S10</div><div class="right">Delivery &amp; QC · 10</div></div>
+<h1>QC, delivery & the do-not-ship list</h1>
+
+
+<p class="lede">A film is not finished when it plays. It is finished when it plays for someone who is not you, on a device you did not test, with rights you can prove.</p>
+<div class="grid2 wide-left">
+  <div>
+    <div class="minihead">Two-layer QC</div>
+    <div class="grid2 mt2">
+      <div class="card">
+        <div class="kicker">Deterministic checks</div>
+        <ul class="tight">
+          <li><span class="mono">ffprobe</span>: codec, resolution, fps, duration, audio channels/sample rate.</li>
+          <li>No black, frozen or repeated frames; no accidental gaps.</li>
+          <li>Loudness and true peak; no clipping; music under voice.</li>
+          <li>Caption timing, line length, reading speed, safe area, spelling.</li>
+          <li>Titles legible at phone size; contrast; no cut-off text.</li>
+          <li>File plays on a clean machine and on a phone.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="kicker">Native review</div>
+        <ul class="tight">
+          <li>Watch the cut with sound, not just the stills.</li>
+          <li>Ask targeted questions for time ranges: action vs panel, narration vs step, sync drift, artifacts, text errors.</li>
+          <li>Require timestamps and one proposed fix per issue.</li>
+          <li>Ask what was actually read. Missing frames/audio = coverage unknown.</li>
+          <li>Use it as a second pair of eyes and ears, not a certificate.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="callout mt3">
+      <div class="label">The reviewer’s limits</div>
+      <p>In ChatGPT, video understanding is a <b>Work/Codex</b> surface: MP4/WebM up to 512 MB; not in Temporary Chat or Lockdown; no EKM-encrypted files; the model may inspect only parts; timestamps and transcripts may err. In the API, <span class="mono">video_read</span> may return frames only, audio only, or partial coverage; audio is capped at 20 minutes / 100 MiB per recording and 64 MiB decoded per request. If the result or its output is missing, treat coverage as unknown.</p>
+    </div>
+    <div class="minihead t mt4">Delivery spec (starting point)</div>
+    <table class="table tight">
+      <thead><tr><th style="width:18%">Layer</th><th>Master</th></tr></thead>
+      <tbody>
+        <tr><td><b>Picture</b></td><td>1920×1080, 24 or 30 fps (match sources), H.264 MP4; 16:9 master + 1080×1920 9:16 cutdown; optional 1:1.</td></tr>
+        <tr><td><b>Audio</b></td><td>AAC stereo 48 kHz; online −14 LUFS integrated / −1 dBTP; broadcast −23 LUFS (verify platform).</td></tr>
+        <tr><td><b>Text</b></td><td>SRT/VTT sidecar; burned-in only where the platform needs it; title-safe and caption-safe.</td></tr>
+        <tr><td><b>Package</b></td><td>Final, stills, thumbnail, README, rights/consent log, cost ledger, source/project, prompts, EDL, hashes.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div>
+    <div class="minihead">The 10-point do-not-ship</div>
+    <ul class="checks">
+      <li class="x"><b>No story.</b> A mood reel, not a film. If the first five seconds don’t pose a question, re-cut before delivery.</li>
+      <li class="x"><b>Board and film disagree.</b> You cannot trace the film back to what you approved. Fix or document the change.</li>
+      <li class="x"><b>Visible artifacts.</b> Broken geometry, morphing, flicker, warped hands, eerie faces. If it distracts once, it distracts every time.</li>
+      <li class="x"><b>Audio clips or buries the voice.</b> Fix the mix; do not “turn it down in post” by re-rendering the picture.</li>
+      <li class="x"><b>Captions missing, wrong or late.</b> Auto-captions are a draft, never the final.</li>
+      <li class="x"><b>No release for a real face or voice.</b> If the consent file is not in the folder, the cameo is not cleared.</li>
+      <li class="x"><b>No AI disclosure.</b> Label synthetic/AI-assisted content on screen and in the description/platform settings.</li>
+      <li class="x"><b>Unlicensed music, footage or characters.</b> “Found online” is not a licence.</li>
+      <li class="x"><b>Wrong file.</b> Wrong aspect, resolution, fps, loudness or captions; unplayable on a clean device.</li>
+      <li class="x"><b>No receipts.</b> Cost, model, version, rights and approvals not logged. If you cannot prove it, you cannot ship it commercially.</li>
+    </ul>
+    <div class="callout teal mt3">
+      <div class="label">What goes in the package</div>
+      <p><b>Film:</b> 16:9 master, 9:16 cutdown, stills, thumbnail, captions. <b>Evidence:</b> script, beat sheet, board, shot list, character bible, prompts, source/project, render settings, EDL, cost ledger, licences, releases, disclosure text, README. A stranger should be able to rebuild the film and see what was generated, code-rendered or real.</p>
+    </div>
+    <div class="quote-box" style="font-size:13pt">Would I put my name on it? Would the person in it recognize the truth? If either answer is no, the film is not done.</div>
+    <p class="tiny">6.3 is the only Astra in the Responses API that can watch the actual cut and hear the mix. Use it to catch what the checklist cannot: a flat ending, a narration that describes the wrong step, a cut that lands before the beat. Older models could not do that review.</p>
+  </div>
+</div>
+
+<div class="page-foot"><span>GPT-6.3 Astra · Story Mode</span><span class="mid"></span><span class="page-num">10</span></div>
+</section><section class="page " id="p11">
+<div class="page-head"><div class="kicker">Part III · The craft</div><div class="right">Efficiency · 11</div></div>
+<h1>The efficiency playbook</h1>
+
+
+<p class="lede">Astra can spend three currencies at once: <b>tokens</b>, <b>compute</b> and <b>credits</b>. The efficient producer treats them as separate budgets—and never pays to render the same idea twice.</p>
+<div class="grid2 wide-left">
+  <div>
+    <div class="minihead">Three meters</div>
+    <div class="card">
+      <div class="kicker">01 · Tokens</div>
+      <p class="small"><b>$8 / 1M input · $40 / 1M output · $0.40 cached input.</b> Cache writes $10/M (30 min) or $20/M (12 h). Above 272k input, the whole request reprices to $16/$60 (cached $0.80). Batch is 50%; Fast is 2×; Ultrafast is not supported on 6.3. Example: 80k cached + 20k fresh input + 20k output ≈ <b>$0.99</b> before cache-write; fully uncached ≈ $1.60.</p>
+    </div>
+    <div class="card mt2">
+      <div class="kicker">02 · Compute</div>
+      <p class="small">Blender/Cycles and FFmpeg burn CPU/GPU time, electricity or cloud minutes. A 30-second 1080p Cycles tour can be 900 frames and run for hours; render only the shots and ranges that changed. The cheapest frame is the one you do not render.</p>
+    </div>
+    <div class="card mt2">
+      <div class="kicker">03 · Credits</div>
+      <p class="small">External image, video and voice models bill per image, clip, second or character. Quote before generating; generate exact durations; cap retries at three. Vendor example, Nov 2026 (a GPT-6 test, not a 6.3 benchmark): one 8-second 720p Seedance 2.0 clip was quoted at ≈15.17 credits, while a 10-second render cost 0.17. On an AI-clip-led film, credits dominate—not tokens.</p>
+    </div>
+    <div class="minihead t mt4">Use the right brain</div>
+    <table class="table tight">
+      <thead><tr><th style="width:25%">Tool</th><th>Best job</th></tr></thead>
+      <tbody>
+        <tr><td><b>GPT-6.3 Astra</b></td><td>Hardest end-to-end work: code, 3D, visual design, audio/video review, persistent builds.</td></tr>
+        <tr><td><b>GPT-6.2 Sol</b></td><td>Everyday coding, writing and multi-source planning; drafts and variants.</td></tr>
+        <tr><td><b>GPT-6.1 Terra</b></td><td>Fast visual understanding, documents, computer use; lighter reviews.</td></tr>
+        <tr><td><b>GPT-6 Luna</b></td><td>Focused, high-volume extraction, classification and transformation.</td></tr>
+        <tr><td><b>Image / video models</b></td><td>Pixels Astra cannot make: photoreal people, organic motion, one-off textures.</td></tr>
+        <tr><td><b>NLE / DAW</b></td><td>Frame-accurate trim, colour, final mix, collaboration. The last 10%.</td></tr>
+      </tbody>
+    </table>
+    <p class="tiny">3× included usage is Plus/Pro/Business Standard and Premium at Standard speed, versus 6.2; it does not apply to Enterprise/Edu/API. Credit rates are unchanged.</p>
+    <div class="quote-box" style="font-size:14pt; margin-top:8mm">The cheapest frame is the one you <em>don’t render</em>. The second cheapest is the one you <em>reuse</em>.</div>
+  </div>
+  <div>
+    <div class="minihead">The 12 efficiency rules</div>
+    <ol class="tight">
+      <li><b>Gate before generate.</b> No expensive pixels until story, board and look are approved.</li>
+      <li><b>Preview cheap; final once.</b> Animatic at 720p/32; stills at 64–128; final at 128–256. Render only what changed.</li>
+      <li><b>Reuse the world.</b> One scene, many cameras; one character, many shots; one LUT and title system.</li>
+      <li><b>Change one variable at a time.</b> If the camera, light, wardrobe and prompt all change, you learn nothing.</li>
+      <li><b>Keep the API request under 272k.</b> Stage contexts; summarize; do not carry the whole film in one conversation. Codex defaults to 272k (configurable to 872k); the API is 1.05M.</li>
+      <li><b>Cache the stable; batch the boring.</b> Put the bible, style, schema and tools first; the changing shot last. Batch non-urgent text at half price. Fast only when the deadline pays for it.</li>
+      <li><b>Route by job.</b> Astra for hard work and A/V review; lighter models for drafts; external models for pixels; NLE for the final 10%.</li>
+      <li><b>Quote external work first.</b> Cap retries at 3; generate exact durations; do not ask a 15-second model for a 20-second hero.</li>
+      <li><b>Persistent mode needs a finish line.</b> Use it for one long iterate-and-verify job with clear acceptance criteria and a budget. It can use substantially more tokens; the API beta is up to 24h, Codex ∞ is off by default.</li>
+      <li><b>Parallelize only separable work.</b> Codex Ultra uses subagents; ChatGPT’s top level is called Pro. Give each a context pack and disjoint writes. Do not combine persistent reasoning and multi-agent in one API request.</li>
+      <li><b>Target the review.</b> Send the segment you need, not the whole hour; confirm what was read; avoid repeated full-video reads.</li>
+      <li><b>Log cost per usable second.</b> Review spend at each gate. If a shot fails three times, change route, not prompt.</li>
+    </ol>
+    <div class="callout teal mt2">
+      <div class="label">Guardrails that hold</div>
+      <p>Film cap; stage cap; per-shot cap; retries ≤3; quote-first; 20% contingency; a written stop rule (“three failures or cost per finished second over X → change route”); log model, prompt hash, seed, credits and timestamp for every generation.</p>
+    </div>
+
+  </div>
+</div>
+
+<div class="page-foot"><span>GPT-6.3 Astra · Story Mode</span><span class="mid"></span><span class="page-num">11</span></div>
+</section><section class="page " id="p12">
+<div class="page-head"><div class="kicker">Part IV · The curriculum</div><div class="right">Curriculum map · 12</div></div>
+<h1>Curriculum at a glance</h1>
+
+
+<p class="lede">Eight weeks, one film. Students learn the pipeline by running it—not by watching someone click Generate.</p>
+<div class="grid3">
+  <div class="card">
+    <div class="kicker">Format</div>
+    <p class="small"><b>8 weeks</b> × 90-minute studio + 90-minute lab. About <b>6–7 hours/week</b> (≈48 hours). 12–20 students, one TA. Recorded; written lab cards. A <b>4-week intensive</b> variant is on p. 17.</p>
+  </div>
+  <div class="card">
+    <div class="kicker">Audience</div>
+    <p class="small">Creators, editors, marketers and educators in agencies, in-house teams, schools and nonprofits. No AI experience needed; editing literacy helps. A 60–90s idea by Week 2.</p>
+  </div>
+  <div class="card">
+    <div class="kicker">What you leave with</div>
+    <p class="small">A <b>60–90s film</b>, a <b>9:16 cutdown</b>, an editable production package, a cost ledger, and a <b>5-minute process defense</b>. Not a certificate in pressing “generate.”</p>
+  </div>
+</div>
+<div class="grid2 mt4">
+  <div>
+    <div class="minihead">Learning outcomes</div>
+    <ul class="tight">
+      <li>Explain what 6.3 Astra does and doesn’t do; route a shot to code, external, hybrid or real footage.</li>
+      <li>Run greenlight → cut with a named artifact at every gate.</li>
+      <li>Direct Astra efficiently: preview-first, context hygiene, caching, batch, persistent mode, subagents; report cost per usable second.</li>
+      <li>Produce and review code-rendered shots with Blender, Three.js and FFmpeg.</li>
+      <li>Govern external models, licences and fallbacks; log provenance.</li>
+      <li>Apply consent, disclosure and accessibility standards.</li>
+      <li>Deliver a film, a package and a 5-minute defense.</li>
+    </ul>
+  </div>
+  <div>
+    <div class="minihead t">Two tracks</div>
+    <p class="small"><b>Track A — No-code Operator:</b> directs Astra in plain language with templates and hosted tools; renders via a lab/cloud station or render buddy; edits in DaVinci Resolve or CapCut. Still produces one template-driven code-rendered shot.</p>
+    <p class="small"><b>Track B — Code-enabled Producer:</b> edits generated code; runs Blender headless and FFmpeg locally/cloud; uses API scripts, optional MCP, version control, render logs and cost telemetry.</p>
+    <p class="tiny">Both tracks share the modules, rubric and capstone length. A may pair with a B render buddy but must direct and assemble their own film.</p>
+  </div>
+</div>
+<table class="table tight zebra mt4">
+  <thead><tr><th style="width:6%">Wk</th><th style="width:21%">Module</th><th style="width:35%">Lab / studio</th><th>Deliverable &amp; gate</th></tr></thead>
+  <tbody>
+    <tr><td><b>1</b></td><td><b>Capability audit &amp; routing</b></td><td>Ask for a film; get a plan; test a 3-second coded title card; review sample video/audio; route three shots.</td><td>Audit/routing memo, budget, 10–15s coded clip.</td></tr>
+    <tr><td><b>2</b></td><td><b>Story mode &amp; storyboard</b></td><td>One-line brief → 3 treatments → beats → 8–12 panels → routed shot list; animate one panel for 8s.</td><td>Greenlight, board, shot list v1; Gate A.</td></tr>
+    <tr><td><b>3</b></td><td><b>Characters, look-dev &amp; consent</b></td><td>Character bible, 6–8 references, 3 look-dev stills, 5–10s animatic; likeness decision tree.</td><td>Bible, refs, stills, animatic, consent log; Gate B.</td></tr>
+    <tr><td><b>4</b></td><td><b>Code-rendered shots</b></td><td>15–20s of Blender/Three.js/FFmpeg shots: 720p preview, 1080p final for one; render log; patch and re-render.</td><td>Shots, source, preview/final, render log, postmortem.</td></tr>
+    <tr><td><b>5</b></td><td><b>External generative &amp; hybrid</b></td><td>2–4 external/hybrid shots (5–8s); vendor/cost/licence log; continuity check; hybrid comp.</td><td>Sequence, routing rationale, cost/licence log, continuity note.</td></tr>
+    <tr><td><b>6</b></td><td><b>Audio: voice, music, sound</b></td><td>VO + music + 3–5 SFX; stems, mix, SRT; Astra audio review; caption correction.</td><td>Stems, mix, SRT, rights/voice log, review notes.</td></tr>
+    <tr><td><b>7</b></td><td><b>Cameo pass, effects &amp; cut</b></td><td>Rough cut from M4–M6; cameo pass or synthetic cast; 3 effects; captions/disclosure; peer review.</td><td>60–90s rough cut v1, SRT, disclosure, peer notes; v2 due W8.</td></tr>
+    <tr><td><b>8</b></td><td><b>Persistent production &amp; capstone</b></td><td>Persistent job with stop condition/budget; final QA; package; peer defense rehearsal.</td><td>Film + package + 5-minute defense; package complete before defense.</td></tr>
+  </tbody>
+</table>
+
+<div class="page-foot"><span>GPT-6.3 Astra · Story Mode</span><span class="mid"></span><span class="page-num">12</span></div>
+</section><section class="page " id="p13">
+<div class="page-head"><div class="kicker">Part IV · The curriculum · Weeks 1–2</div><div class="right">Weeks 1–2 · 13</div></div>
+<h1>Weeks 1–2: See the machine, write the contract</h1>
+
+
+<p class="lede">Start by testing the tool’s edges, not its marketing. Then turn a one-line idea into a board you can defend.</p>
+<div class="week">
+  <div class="num">01<small>Week one</small></div>
+  <div>
+    <h3>Capability audit &amp; routing</h3>
+    <div class="thesis">Learn what Astra is by testing what it refuses—then route a 60–90s idea into code, external, hybrid and real shots.</div>
+    <ol class="lessons">
+      <li><b>What Astra is—and isn’t.</b> Text output; tool calls; 1.05M API context; native A/V review in Work/Codex/API; no video or speech endpoint; <span class="mono">image_generation</span> is a tool; no Story mode or Cameo; Sora is retired.</li>
+      <li><b>The delta and the routing.</b> 6.3 vs 6.2 vs 6.0 vs Sora 2; code vs external vs real footage; which engine fits which shot, and what each costs.</li>
+    </ol>
+    <div class="meta">
+      <div class="lab"><b>Demo · 20 min</b>Ask for a 10-second video: Astra declines and offers a plan. Code-render a 3-second title card; review supplied video and audio.</div>
+      <div class="lab"><b>Lab · 90 min</b>Test a 30-second idea; write the audit memo; route three shots; make a 10–15s coded title/colour card; set a budget.</div>
+      <div class="lab"><b>Deliverable</b>Audit/routing memo, tool and budget inventory, coded clip.</div>
+      <div class="lab"><b>Gate</b>Four capabilities, three limits, three routed shots, two dated sources, a budget, and a clip that plays.</div>
+    </div>
+    <div class="course-tag"><b>Tools:</b> ChatGPT/Codex/API; lab Blender + FFmpeg; sample media. <b>Why:</b> 6.3 is the first Astra with native A/V review; buy information with cheap tests before expensive renders. <b>Instructor:</b> the refusal is the lesson—don’t rescue it; no Sora hunting; show real latency and spend.</div>
+  </div>
+</div>
+<div class="week">
+  <div class="num">02<small>Week two</small></div>
+  <div>
+    <h3>Story mode &amp; storyboard</h3>
+    <div class="thesis">Turn a one-line idea into a signed contract: beats, panels, shot list, route and cost.</div>
+    <ol class="lessons">
+      <li><b>Greenlight.</b> Audience, platform, runtime, one-sentence pitch, must-hit beats, red lines, route, budget. A beat is a change, not an action.</li>
+      <li><b>Board and shot list.</b> 8–12 panels; camera, action, duration, audio, route, acceptance. One camera move and one action per shot. No generated text.</li>
+    </ol>
+    <div class="meta">
+      <div class="lab"><b>Demo · 20 min</b>One-line brief → three treatments → beat sheet → eight-panel board → routed shot list. The board becomes the contract.</div>
+      <div class="lab"><b>Lab · 90 min</b>Write the greenlight one-pager; build 8–12 panels and a shot list; animate one panel for 8 seconds as a board-to-shot test.</div>
+      <div class="lab"><b>Deliverable</b>Greenlight, board, shot list v1.</div>
+      <div class="lab"><b>Gate</b>Every panel names camera, action and duration; ≤12 panels; a clear turn; every shot routed and costed.</div>
+    </div>
+    <div class="course-tag"><b>Tools:</b> ChatGPT/Codex, <span class="mono">image_generation</span>, board template, Blender stills. <b>Why:</b> 6.3 is claimed to follow boards more closely; 1M context holds the bible; 6.2 could not review motion. <b>Instructor:</b> story before polish; ban copyrighted characters; timebox; repair one weak board live.</div>
+  </div>
+</div>
+<div class="grid2 mt4">
+  <div class="card">
+    <div class="kicker">Between sessions · 1–2</div>
+    <ul class="tight">
+      <li>Confirm ChatGPT/Codex/API access and a hard budget; test the render station and FFmpeg.</li>
+      <li>Collect three to five cleared visual references and one piece of sample footage.</li>
+      <li>Write three one-line concepts; choose one 60–90s idea. Bring a real audience, not “everyone.”</li>
+    </ul>
+  </div>
+  <div class="card">
+    <div class="kicker">Week 2 checkpoint</div>
+    <p class="small">A signed greenlight, 8–12 panels, a routed shot list and one 8-second board-to-shot test. <b>No final pixels before Gate A.</b> The cheapest place to change a film is on paper.</p>
+  </div>
+</div>
+
+<div class="page-foot"><span>GPT-6.3 Astra · Story Mode</span><span class="mid"></span><span class="page-num">13</span></div>
+</section><section class="page " id="p14">
+<div class="page-head"><div class="kicker">Part IV · The curriculum · Weeks 3–4</div><div class="right">Weeks 3–4 · 14</div></div>
+<h1>Weeks 3–4: Cast the film, build the world</h1>
+
+
+<p class="lede">Identity is a system; a world is an asset. This is the week students stop prompting and start producing.</p>
+<div class="week">
+  <div class="num">03<small>Week three</small></div>
+  <div>
+    <h3>Characters, look-dev &amp; consent</h3>
+    <div class="thesis">Build a character that survives the edit—and a consent record that survives scrutiny.</div>
+    <ol class="lessons">
+      <li><b>Bible, references, look-dev.</b> Character bible and reference pack; 6–8 images; three look-dev stills; 720p/32-sample animatic. Lock the look before final renders.</li>
+      <li><b>Consent-first likeness.</b> No native Cameo. Synthetic cast by default; a released real person only with scope, approval, disclosure and an alternate cut. Voice is separate; no cloning.</li>
+    </ol>
+    <div class="meta">
+      <div class="lab"><b>Demo · 20 min</b>One reference becomes a character sheet; show identity drift, then fix it with the bible and references across two look-dev passes. Walk the likeness decision tree.</div>
+      <div class="lab"><b>Lab · 90 min</b>Character bible; 6–8 reference images; three look-dev stills; 5–10s animatic; start the consent/licence log.</div>
+      <div class="lab"><b>Deliverable</b>Bible, references, three stills, 5–10s animatic, consent log, look-lock note.</div>
+      <div class="lab"><b>Gate</b>The character is recognisable across all three stills; any real likeness has a signed scope.</div>
+    </div>
+    <div class="course-tag"><b>Tools:</b> <span class="mono">image_generation</span>, Blender/Three.js, owned references, release forms, version control. <b>Why:</b> Astra iterates design and code; 6.3 can watch the animatic and flag drift—6.2 could only judge stills. <b>Instructor:</b> default to synthetic characters; no public figures or copyrighted characters; have a sample release; budget image generations and back up refs.</div>
+  </div>
+</div>
+<div class="week">
+  <div class="num">04<small>Week four</small></div>
+  <div>
+    <h3>Code-rendered shots</h3>
+    <div class="thesis">Direct Astra as technical director: plan, code, render, inspect, revise—and make the world reusable.</div>
+    <ol class="lessons">
+      <li><b>Astra as technical director.</b> Blender <span class="mono">bpy</span>, Three.js, FFmpeg; plan → code → render → inspect → revise. Best fits: titles, motion graphics, data/diagrams, procedural or stylised 3D, text-heavy brand sequences.</li>
+      <li><b>Render pipeline and review loop.</b> 720p/32-sample animatic → look stills → 1080p final; Cycles vs real-time; H.264/AAC; naming; send renders to Astra with <span class="mono">video_read</span> for timestamped fixes; re-render only what changed.</li>
+    </ol>
+    <div class="meta">
+      <div class="lab"><b>Demo · 20 min</b>A headless preview renders; Astra reviews it, names a timing and a lighting problem; the code is patched and only those frames re-render. Show render time and settings.</div>
+      <div class="lab"><b>Lab · 90 min</b>Produce 15–20s of code-rendered shot(s): 720p preview for all, 1080p final for one; source, render log and a five-line postmortem.</div>
+      <div class="lab"><b>Deliverable</b>Shots, source, preview and final, render log (settings, samples, minutes, cost), postmortem.</div>
+      <div class="lab"><b>Gate</b>The film matches the board, plays cleanly, and is reproducible from the log.</div>
+    </div>
+    <div class="course-tag"><b>Tools:</b> Blender headless, Three.js/Node, FFmpeg, Python, ChatGPT/Codex/API, Git. <b>Why:</b> OpenAI’s Solace case study (Astra-era) shows the loop: <span class="mono">bpy</span>, floor plan, backup, previews, a 30s/900-frame Cycles tour. <b>Instructor:</b> render time is the bottleneck—prebuild the lab scene, test it, schedule background renders, keep fallbacks; no mid-class installs.</div>
+  </div>
+</div>
+<div class="grid2 mt4">
+  <div class="card">
+    <div class="kicker">Between sessions · 3–4</div>
+    <ul class="tight">
+      <li>Back up the .blend and the reference pack; record seed/model/version for every approved asset.</li>
+      <li>Test a 720p preview on the actual lab or cloud machine; measure minutes per frame.</li>
+      <li>Get the release signed before any real likeness is generated; if no release, recast synthetic.</li>
+    </ul>
+  </div>
+  <div class="card">
+    <div class="kicker">Week 4 checkpoint</div>
+    <p class="small">Three stills that match; a 720p animatic that cuts; one 1080p code-rendered shot; a render log a stranger can reproduce; a backup. If a real face is in the cut, the release is in the folder.</p>
+  </div>
+</div>
+
+<div class="page-foot"><span>GPT-6.3 Astra · Story Mode</span><span class="mid"></span><span class="page-num">14</span></div>
+</section><section class="page " id="p15">
+<div class="page-head"><div class="kicker">Part IV · The curriculum · Weeks 5–6</div><div class="right">Weeks 5–6 · 15</div></div>
+<h1>Weeks 5–6: Shoot the impossible, hear the film</h1>
+
+
+<p class="lede">Not every shot should be coded. Learn to buy the pixels you cannot make—and to listen to the film before you cut it.</p>
+<div class="week">
+  <div class="num">05<small>Week five</small></div>
+  <div>
+    <h3>External generative shots &amp; hybrid pipelines</h3>
+    <div class="thesis">Route the shots that need a pixel model; combine generated and code-rendered elements without losing the thread.</div>
+    <ol class="lessons">
+      <li><b>Which shots need a pixel model.</b> Contemporary video generators (e.g. Veo 3.1, Seedance 2.0/2.5, Kling 4.0, Wan 3.0 Prime, MiniMax H3—verify before class) generate footage directly and suit photoreal or live-action-style shots. Access via MCP servers (Shotstack, Picsart), consumer web tools or cleared stock; separate terms, permissions and costs.</li>
+      <li><b>Prompt, reference and hybrid discipline.</b> Board + character references; vendor-specific prompts; 2–4 short takes; judge identity, motion and artifacts; expect 5–8s clips and stitch; composite code-rendered elements with generated footage; cameo feasibility via consented external avatar tools or a stylised character.</li>
+    </ol>
+    <div class="meta">
+      <div class="lab"><b>Demo · 20 min</b>Route three shots with the decision matrix; generate one external shot or play a fallback; Astra reviews it with <span class="mono">video_read</span>; show a code + generated hybrid comp and its provenance.</div>
+      <div class="lab"><b>Lab · 90 min</b>Generate or source 2–4 external/hybrid shots (5–8s); log vendor, model, date, prompt, seed, cost and licence; run a continuity check; build one hybrid comp.</div>
+      <div class="lab"><b>Deliverable</b>Three-shot external/hybrid sequence, routing rationale, vendor/cost/licence log, continuity note.</div>
+      <div class="lab"><b>Gate</b>Each shot states what is generated versus code; at least one hybrid; all terms checked.</div>
+    </div>
+    <div class="course-tag"><b>Tools:</b> approved external tools or class-pool MCP; <span class="mono">image_generation</span>; cleared library; editor. <b>Why:</b> 6.3 can review external clips with <span class="mono">video_read</span> and audio—6.2 could not. Generation remains third-party; Sora 2 was a different paradigm and is gone. <b>Instructor:</b> re-verify vendors 48 hours out; keep fallback clips; never require four subscriptions; use one pooled account; no photoreal real people without release; label “not from Astra.”</div>
+  </div>
+</div>
+<div class="week">
+  <div class="num">06<small>Week six</small></div>
+  <div>
+    <h3>Audio: voice, music, sound, listening</h3>
+    <div class="thesis">Astra can hear the film; it cannot speak it. Build the soundtrack with tools and use Astra as a second pair of ears.</div>
+    <ol class="lessons">
+      <li><b>Voice.</b> Write for the ear; TTS (licensed vendor or local open-source, as in community builds using Flite/Piper) or record a human; pace, pronunciation, performance; no cloning real voices; log voice consent and AI-voice disclosure.</li>
+      <li><b>Music, sound and the listening pass.</b> Cleared beds or local synthesis (e.g. FluidSynth), stems, room tone, transitions and emphasis; mix so voice leads; platform loudness; send audio directly to Astra—only 6.3 supports audio understanding in the Responses API—for timestamped clarity, timing and pronunciation notes; draft captions, then correct by ear.</li>
+    </ol>
+    <div class="meta">
+      <div class="lab"><b>Demo · 20 min</b>A 20-second VO is cut to music and three SFX, mixed and sent to Astra for a timestamped review; captions are generated, corrected and compared.</div>
+      <div class="lab"><b>Lab · 90 min</b>Build the audio pass for 30–40s of picture: VO, music, 3–5 SFX, stems, mix, SRT draft, licences and voice log.</div>
+      <div class="lab"><b>Deliverable</b>Stems, mix, SRT, rights/voice log, review notes.</div>
+      <div class="lab"><b>Gate</b>VO intelligible, music under voice, no clipping, captions corrected, every asset licensed.</div>
+    </div>
+    <div class="course-tag"><b>Tools:</b> TTS provider or Flite/Piper; cleared music/SFX; Audacity/editor; FFmpeg; Astra audio input. <b>Why:</b> audio understanding is new in 6.3; 6.2 and 6.0 could not hear. Use it as a fast second pair of ears, not the final authority—and remember Astra has no speech endpoint. <b>Instructor:</b> no cloning or impersonation; check every music licence; local TTS is the fallback; TTS mangles names—listen; have cleared music ready; protect ears and schedule review breaks.</div>
+  </div>
+</div>
+<div class="grid2 mt4">
+  <div class="card">
+    <div class="kicker">Between sessions · 5–6</div>
+    <ul class="tight">
+      <li>Get two written quotes for the external shots; pick the cheaper adequate route; book the class pool if needed.</li>
+      <li>Line up TTS or a human VO; clear the music and SFX before the mix, not after.</li>
+      <li>Write the cue sheet and listen to the rough mix on headphones and a phone.</li>
+    </ul>
+  </div>
+  <div class="card">
+    <div class="kicker">Week 6 checkpoint</div>
+    <p class="small">Two to four external/hybrid shots with a cost and licence log; separate stems; a mixed track; captions corrected by ear; an Astra review with timestamps. The film should sound like it exists before picture lock.</p>
+  </div>
+</div>
+
+<div class="page-foot"><span>GPT-6.3 Astra · Story Mode</span><span class="mid"></span><span class="page-num">15</span></div>
+</section><section class="page " id="p16">
+<div class="page-head"><div class="kicker">Part IV · The curriculum · Weeks 7–8</div><div class="right">Weeks 7–8 · 16</div></div>
+<h1>Weeks 7–8: Finish the cut, ship the package</h1>
+
+
+<p class="lede">The last two weeks are not about more shots. They are about decisions: what to keep, what to prove, and what to ship.</p>
+<div class="week">
+  <div class="num">07<small>Week seven</small></div>
+  <div>
+    <h3>Cameo pass, effects &amp; the cut</h3>
+    <div class="thesis">Integrate the consented likeness, make the effects serve the story, and cut the film you actually have.</div>
+    <ol class="lessons">
+      <li><b>The cameo/likeness pass.</b> Integrate the consented character—synthetic, illustrated, 3D proxy or released real person—into shots; check consistency; apply the “would a reasonable viewer be misled?” test; put AI disclosure on screen and in metadata/platform labels; keep the release with the cut. There is no Cameo button.</li>
+      <li><b>Effects and captions.</b> Cut on action, J/L cuts, motivated transitions; code-rendered titles and overlays; compositing, tracking, colour match; accurate, synced, readable captions; burned-in vs SRT; 16:9, 9:16 and 1:1.</li>
+      <li><b>The cut.</b> Rough → fine, 60–90s discipline, test screening, peer review, a timestamped <span class="mono">video_read</span> review of the actual cut, picture lock, delivery.</li>
+    </ol>
+    <div class="meta">
+      <div class="lab"><b>Demo · 20 min</b>A rough cut is assembled; a cameo composite is shown with its release; captions are corrected; Astra watches the cut with <span class="mono">video_read</span> and returns a timestamped fix list.</div>
+      <div class="lab"><b>Lab · 90 min</b>Cut v1 from Modules 4–6 assets; cameo pass or synthetic cast; three effects; captions and disclosure; peer review; start a fix list.</div>
+      <div class="lab"><b>Deliverable</b>60–90s rough cut v1, SRT, disclosure text, peer-review notes; v2 due at the start of Week 8.</div>
+      <div class="lab"><b>Gate</b>Cut plays; captions match; disclosure present; peer notes address story and sound.</div>
+    </div>
+    <div class="course-tag"><b>Tools:</b> DaVinci Resolve/CapCut/Premiere, FFmpeg, captioning, Astra with <span class="mono">video_read</span>. <b>Why:</b> timestamped review of the actual cut is a 6.3 capability; older models could not watch the film. Sora’s storyboard/remix/stitching features do not exist here, so the cut is yours. <b>Instructor:</b> enforce the deepfake test and caption accuracy; use the rubric in peer review; do not let effects or external clips overwhelm the story; test-screen on a phone and a monitor.</div>
+  </div>
+</div>
+<div class="week">
+  <div class="num">08<small>Week eight</small></div>
+  <div>
+    <h3>Persistent production &amp; capstone</h3>
+    <div class="thesis">Use persistent work for the last mile—then defend the film as a system, not a lucky take.</div>
+    <ol class="lessons">
+      <li><b>Persistent production.</b> Codex ∞ (off by default; can spend substantially more), Responses API persistent reasoning (beta, up to 24h, background, hosted <span class="mono">clock</span>, omit reasoning effort, not with multi-agent), and Codex Ultra subagents. When a long run is worth it; checkpoints, stop conditions and budgets; asset registry and versioning.</li>
+      <li><b>Capstone studio and defense.</b> Finish the cut, assemble the package, run a final <span class="mono">video_read</span> review, and rehearse a 3-minute presentation + 2-minute Q&amp;A on choices, failure, fix and cost.</li>
+    </ol>
+    <div class="meta">
+      <div class="lab"><b>Demo · 15 min</b>Launch a background persistent job with a written stop condition and budget; inspect its log. Dry-run a defense and show an exemplar package.</div>
+      <div class="lab"><b>Lab · 90 min</b>Capstone studio: fix list, final QA, package assembly, peer defense rehearsal, submission.</div>
+      <div class="lab"><b>Deliverable</b>60–90s film + production package + 5-minute defense.</div>
+      <div class="lab"><b>Gate</b>Package complete before defense: 1080p MP4, SRT, storyboard, shot list, character bible, scripts/prompts, source/project, render settings, consent/licence log, disclosure, cost ledger, three stills, README.</div>
+    </div>
+    <div class="course-tag"><b>Tools:</b> everything above; persistent modes; budget dashboard; version control. <b>Why:</b> persistent reasoning and multi-day work are new in 6.3; 6.2 had none. The 1.05M context can hold the package, and only 6.3 can review the final audio and video. <b>Instructor:</b> persistent mode spends fast—approve each job, require the cost log, verify the final file on a clean machine, collect releases for the showcase, and grade the defense against evidence, not adjectives.</div>
+  </div>
+</div>
+<p class="tiny"><b>Final checkpoint:</b> film, 9:16 cutdown, captions, disclosure, package, cost ledger and defense. Pass = gates plus capstone ≥70 with no “Not yet”; Distinction ≥85 with all rows at Proficient or better. Finish the package before rehearsing; test the final file on a clean machine and a phone; back up the master and project.</p>
+
+<div class="page-foot"><span>GPT-6.3 Astra · Story Mode</span><span class="mid"></span><span class="page-num">16</span></div>
+</section><section class="page " id="p17">
+<div class="page-head"><div class="kicker">Part IV · The curriculum</div><div class="right">Capstone · 17</div></div>
+<h1>The capstone: a film, a package, a defense</h1>
+
+
+<p class="lede">The final is a 60–90s film for a real audience—plus the evidence that you can do it again.</p>
+<div class="grid2">
+  <div class="cap-card">
+    <div class="tag">Option A · code-led</div>
+    <h4>World Without People</h4>
+    <p>60–90s camera tour of an imagined place—a city, a ship, a house, a landscape—with VO, music, SFX and captions. No human likeness.</p>
+    <p class="why">Best for: 3D/world-building; Blender/Cycles or Three.js; image-generated textures; proof of “re-shootable world.”</p>
+  </div>
+  <div class="cap-card">
+    <div class="tag">Option B · hybrid</div>
+    <h4>Object Story</h4>
+    <p>45–60s product or architecture film: one 3D object, generated textures or plates, titles, VO, one deep-dive detail.</p>
+    <p class="why">Best for: product/architecture; code + image generation; brand-safe typography; an object that must stay consistent.</p>
+  </div>
+  <div class="cap-card">
+    <div class="tag">Option C · editing</div>
+    <h4>The Recut</h4>
+    <p>60–90s recut of supplied interview/b-roll: find the story, cut it, add motion graphics, captions and a mix. No generated footage required.</p>
+    <p class="why">Best for: editors and journalists; Astra as analyst and rough-cut assistant; code-rendered titles/data; rights-cleared footage.</p>
+  </div>
+  <div class="cap-card">
+    <div class="tag">Option D · consent-led</div>
+    <h4>Consented Cameo</h4>
+    <p>45–60s short starring a consenting person as a stylised 3D avatar or an external reference-based shot; release, consenter review, disclosure and an alternate cut.</p>
+    <p class="why">Best for: the likeness module; a clearly non-photoreal avatar or a released external clip; no public figures, no voice cloning.</p>
+  </div>
+</div>
+<div class="grid2 mt3">
+  <div>
+    <div class="minihead">Required in every film</div>
+    <ul class="checks">
+      <li>At least one code-rendered shot (Blender/Three.js/FFmpeg title or data sequence counts).</li>
+      <li>At least one hybrid shot: a generated still/plate with a code or live-action element, a code element in a generated shot, or code VFX/titles over live action.</li>
+      <li>VO or on-screen text, music, SFX, captions and AI disclosure.</li>
+      <li>A signed release for any real face or voice; otherwise a synthetic cast.</li>
+      <li>A 1080p master, a 9:16 cutdown, and the production package.</li>
+    </ul>
+  </div>
+  <div>
+    <div class="minihead t">The package</div>
+    <p class="small">1080p MP4 · SRT · storyboard · shot list with status · character bible · scripts and prompts · source/project files · render settings · consent/licence log · disclosure text · cost ledger · three stills · README. A stranger should be able to rebuild the film and see what was generated, code-rendered or real.</p>
+  </div>
+</div>
+<div class="callout teal mt2">
+  <div class="label">Assessment</div>
+  <p><b>Weekly gates:</b> eight pass/fail deliverables; one resubmission; pass all, or one instructor waiver. <b>Peer review:</b> M5 shot set, M7 rough cut, M8 screening. <b>Capstone:</b> 100 points; pass ≥70 with no “Not yet”; Distinction ≥85 with all rows at Proficient or better. <b>Course pass:</b> gates plus capstone ≥70. <b>Defense:</b> 3 minutes + 2 minutes Q&amp;A; evidence, not adjectives.</p>
+</div>
+<div class="grid2 mt2">
+  <div class="card">
+    <div class="kicker">4-week intensive</div>
+    <p class="small">4 × 2 × 3-hour sessions (24 contact hours) + 8–10 hours/week. W1 M1–2; W2 M3–4; W3 M5–6; W4 M7–8 and defenses. Capstone 45–60s, 3–5 shots, one external vendor maximum, 3-minute defense, same rubric. Prebuild templates, TTS, cleared assets and confirmed lab/cloud access; two TAs recommended.</p>
+  </div>
+  <div class="card">
+    <div class="kicker">What the defense must show</div>
+    <ul class="tight">
+      <li>What Astra did vs what other tools did; one routing decision and why.</li>
+      <li>One failure, the fix, and the evidence it worked.</li>
+      <li>Cost per usable second; what you would change next time.</li>
+      <li>What you would never delegate to Astra.</li>
+    </ul>
+  </div>
+</div>
+
+<div class="page-foot"><span>GPT-6.3 Astra · Story Mode</span><span class="mid"></span><span class="page-num">17</span></div>
+</section><section class="page " id="p18">
+<div class="page-head"><div class="kicker">Part IV · The curriculum · Assessment</div><div class="right">Rubric · 18</div></div>
+<h1>The 100-point rubric</h1>
+
+
+<p class="lede">Grade the film, the system and the honesty. A beautiful film with no provenance is not a pass.</p>
+<table class="table rubric">
+  <thead><tr><th style="width:18%">Criterion (points)</th><th>Excellent · 100%</th><th>Proficient · 85%</th><th>Developing · 70%</th><th>Not yet · ≤50%</th></tr></thead>
+  <tbody>
+    <tr>
+      <td>Story &amp; structure<br>(15)</td>
+      <td>Premise lands in the first 5 seconds; clear turn; satisfying end; every shot earns its place.</td>
+      <td>Clear story; one soft beat or ending.</td>
+      <td>Premise or turn unclear; scenes drift.</td>
+      <td>No story; board and film unrelated.</td>
+    </tr>
+    <tr>
+      <td>Craft &amp; visual execution<br>(20)</td>
+      <td>Intentional composition, light, motion and consistency; no artifacts; legible titles; clean 1080p.</td>
+      <td>Mostly polished; minor continuity or artifact issues.</td>
+      <td>Visible drift, artifacts or legibility problems; uneven pacing.</td>
+      <td>Broken frames, unreadable titles or unplayable file.</td>
+    </tr>
+    <tr>
+      <td>Audio &amp; accessibility<br>(15)</td>
+      <td>Clear, well-paced VO; supporting music/SFX; clean mix; accurate, synced, readable captions.</td>
+      <td>Solid mix; small level, sync or caption slips.</td>
+      <td>VO buried, abrupt cuts, incomplete or unsynced captions.</td>
+      <td>Broken audio or no usable captions.</td>
+    </tr>
+    <tr>
+      <td>Pipeline, routing &amp; reproducibility<br>(15)</td>
+      <td>Every shot routed for a reason; code, external and hybrid separated; source, settings and build reproducible; board-to-film traceable.</td>
+      <td>Clear routing; minor gaps in logs or sources.</td>
+      <td>Routing unexplained or assets not reproducible.</td>
+      <td>Can’t tell what made what; source missing.</td>
+    </tr>
+    <tr>
+      <td>Rights, consent, disclosure &amp; honesty<br>(15)</td>
+      <td>All assets licensed; signed releases for likeness and voice; consistent AI disclosure; accurate claims about Astra and tools; no impersonation.</td>
+      <td>Minor documentation gaps; disclosure present and accurate.</td>
+      <td>Missing licence or consent detail, or vague disclosure.</td>
+      <td>Unlicensed asset, no consent, deceptive disclosure or a false native-generation claim.</td>
+    </tr>
+    <tr>
+      <td>Package &amp; cost discipline<br>(10)</td>
+      <td>Complete package; cost ledger within cap; README lets a stranger rebuild; cost per usable second reported.</td>
+      <td>Complete enough; minor cost or README gaps.</td>
+      <td>Missing package elements; cost unclear.</td>
+      <td>Package unusable or missing; budget ignored.</td>
+    </tr>
+    <tr>
+      <td>Process defense<br>(10)</td>
+      <td>Explains choices, failures, fixes and cost with evidence; answers questions; clear what Astra versus tools did.</td>
+      <td>Explains the process; some evidence gaps.</td>
+      <td>Recounts steps but can’t defend choices.</td>
+      <td>Can’t explain the film or their own role.</td>
+    </tr>
+  </tbody>
+</table>
+<p class="tiny" style="margin-top:-1mm"><b>Levels:</b> Excellent = 100% of the criterion; Proficient = 85%; Developing = 70%; Not yet = ≤50% and fails the row. <b>Pass</b> = ≥70 with no “Not yet.” <b>Distinction</b> = ≥85 with all rows at Proficient or better. The instructor plus one guest or peer-trained reviewer scores; disagreements discuss evidence, not taste alone.</p>
+<div class="grid2 mt3">
+  <div>
+    <div class="minihead">The quality bar</div>
+    <ul class="checks">
+      <li><b>Story:</b> premise in the first 5 seconds, a turn, an ending; 60–90 seconds.</li>
+      <li><b>Picture:</b> no broken frames or artifacts; consistent character, wardrobe and world; intentional light; legible titles.</li>
+      <li><b>Motion:</b> motivated cuts; deliberate pacing; no dead air; board-to-film traceable.</li>
+      <li><b>Sound:</b> intelligible VO; music under voice; motivated SFX; no clipping; sync; suitable loudness.</li>
+      <li><b>Text:</b> accurate, synced, readable captions; AI disclosure on screen and in the description.</li>
+      <li><b>Rights:</b> every asset licensed; releases for real likeness or voice; no copyrighted characters; no impersonation.</li>
+      <li><b>Pipeline:</b> routing rationale; source archived; render settings and cost ledger; accurate claims about Astra.</li>
+      <li><b>Delivery:</b> 1080p MP4 (H.264/AAC), SRT, thumbnail, README, backup.</li>
+    </ul>
+  </div>
+  <div>
+    <div class="minihead t">How to review</div>
+    <p class="small"><b>Peer review (M5, M7, M8):</b> each reviewer gives three things that work, two that confuse and one must-fix against the rubric; authors include the notes in the package. Completion and specificity are pass/fail studio participation.</p>
+    <div class="callout teal" style="margin-top:2.5mm">
+      <div class="label">The evidence rule</div>
+      <p>“It looks good” is not a defense. Show the board, the shot, the setting, the cost, the failure and the fix. The rubric rewards what can be traced—not what can be claimed.</p>
+    </div>
+    <div class="callout" style="margin-top:2.5mm">
+      <div class="label">Common failure modes</div>
+      <p>“Astra made my video” · whole film from one prompt · hunting for Story mode/Cameo/Sora · photoreal humans from code · character drift · context/cost shock · final render before preview · audio as afterthought · rights debt · vendor dependency · scope creep through tools.</p>
+    </div>
+    <p class="tiny">A wholly external film with no provenance or student direction fails the honesty row. Using AI is expected; hiding it is not.</p>
+  </div>
+</div>
+
+<div class="page-foot"><span>GPT-6.3 Astra · Story Mode</span><span class="mid"></span><span class="page-num">18</span></div>
+</section><section class="page " id="p19">
+<div class="page-head"><div class="kicker">Appendices · Working documents</div><div class="right">Prompts I · 19</div></div>
+<h1>Prompts that hold the pipeline</h1>
+
+
+<p class="lede">Copy, replace the brackets, and keep the brackets honest. Good prompts produce decisions and artifacts—not vibes.</p>
+<div class="grid2">
+  <div>
+    <div class="minihead">T1 · Greenlight &amp; routing</div>
+    <pre class="prompt">Producer hat. Brief: [one paragraph].
+Audience: [who]. Platform: [where]. Runtime: [seconds].
+Budget: [cap]. Constraints: [red lines].
+Return: logline; three concept options; must-hit beats;
+red lines; consent flags; and a per-scene route
+(code / external MCP image-video / real footage / hybrid)
+with rationale and a cost driver. Flag any shot that
+needs a photoreal human or a real person's likeness.
+Generate nothing yet.</pre>
+    <div class="minihead t mt3">T2 · Board &amp; shot list</div>
+    <pre class="prompt">Convert the approved beat sheet into beats.json, then
+shots.json conforming to shot-list.schema.json. Give
+every shot framing, movement, lens, characters,
+continuity, audio, route and an acceptance test. Total
+runtime [seconds] ±5%. Every beat maps to at least one
+shot. Then write one panel prompt per shot: 16:9,
+style refs/[style].png, subject + action + setting +
+camera, no legible text or logos. List shots you judge
+hard to produce and a cheaper route for each.</pre>
+  </div>
+  <div>
+    <div class="minihead">T3 · Character lock</div>
+    <pre class="prompt">Build the reference pack for [NAME] from
+character-bible.md: full-body front, three-quarter,
+side and back on flat grey in neutral light; expression
+sheet (neutral, joy, anger, fear); hands, signature
+prop, wardrobe detail. Keep proportions, costume and
+palette identical in every panel; leave label space.
+State seed, model/version and deviations. This pack is
+the single reference authority; add nothing that
+contradicts the bible.</pre>
+    <div class="callout teal mt3">
+      <div class="label">Stable prefix, changing task</div>
+      <p>Put the system/developer instructions, bible, style guide, shot schema and tool definitions <b>first</b>; put the per-shot request <b>last</b>. That is what prompt caching can reuse, and it keeps the context cheap. Keep the stage under 272k input tokens; summarize instead of carrying the whole film.</p>
+    </div>
+    <div class="callout" style="margin-top:2.5mm">
+      <div class="label">The prompt is not the film</div>
+      <p>A prompt can ask for a contract. It cannot make taste, rights or a cut. Use prompts to generate options and artifacts; use gates and your own eyes to decide.</p>
+    </div>
+    <p class="tiny">T1–T3 are adapted from the workflow research; the full prompt set and JSON Schema live in <span class="mono">research/workflow.md</span>.</p>
+  </div>
+</div>
+<div class="grid2 mt4">
+  <div class="card">
+    <div class="kicker">Anatomy of a production prompt</div>
+    <ul class="tight">
+      <li><b>Role:</b> “Producer hat,” “director hat,” “technical director hat,” “reviewer hat.”</li>
+      <li><b>Brief:</b> audience, platform, runtime, story, visual world.</li>
+      <li><b>Constraints:</b> tools, allowed routes, budget, rights, red lines.</li>
+      <li><b>Artifact:</b> a JSON shot list, a panel, a build, an animatic, a cut—not “a video.”</li>
+      <li><b>Acceptance:</b> duration ±, framing, identity, sync, legibility, provenance.</li>
+      <li><b>Gate:</b> “Generate nothing until I approve”; “quote first”; “stop and report.”</li>
+    </ul>
+  </div>
+  <div class="card">
+    <div class="kicker">Anti-patterns</div>
+    <ul class="tight">
+      <li>“Make it viral.” No audience, no platform, no runtime; no way to judge success.</li>
+      <li>Two camera moves and three actions in one shot.</li>
+      <li>Asking Astra for photoreal humans from code; asking Sora for cameos; asking for native voice.</li>
+      <li>No budget or rights; no release; “use my photo” without scope.</li>
+      <li>One prompt for every shot; no references; no acceptance test.</li>
+      <li>Asking for a final video instead of a plan, a board, a build or a cut.</li>
+    </ul>
+  </div>
+</div>
+
+<div class="page-foot"><span>GPT-6.3 Astra · Story Mode</span><span class="mid"></span><span class="page-num">19</span></div>
+</section><section class="page " id="p20">
+<div class="page-head"><div class="kicker">Appendices · Working documents</div><div class="right">Prompts II · 20</div></div>
+<h1>Prompts that hold the pipeline, II</h1>
+
+
+<p class="lede">The render loop, the external shot, and the review that actually looks at the cut.</p>
+<div class="grid2">
+  <div>
+    <div class="minihead">T4 · Animatic &amp; look-dev</div>
+    <pre class="prompt">Using Blender headless (Cycles + AgX) via bpy, build
+[scene] from [spec]; keep generated assets and .blend
+backups in [path]. Pass 1: every shot at 720p / 32
+samples with temp VO and draft materials; render the
+animatic only. Pass 2: 2–3 stills per shot (1080p,
+64–128 samples) for lighting, material and continuity;
+do not re-render the sequence. Report and stop. Pass 3
+only after approval: [final spec]. Check camera clipping
+and geometry; log samples, render time and paths. No
+frame interpolation.</pre>
+    <div class="minihead t mt3">T5 · External shot through MCP</div>
+    <pre class="prompt">Use [MCP server] and model [vendor/model] to generate
+shot [id]: [action]; camera [framing/move]; [duration]s,
+[aspect], [fps]. References: [approved refs, within
+vendor limit]. Match the character sheet, style frame,
+costume and palette. Exclude [artifacts]. Quote first;
+cap [N] credits per attempt and three attempts. Return
+clip, quote, seed, model version and a one-line variance
+note. If the quote exceeds the cap, stop and report.</pre>
+  </div>
+  <div>
+    <div class="minihead">T6 · Cut &amp; video_read QC</div>
+    <pre class="prompt">Assemble the cut per shots.json and cue_sheet.md;
+deterministic titles, captions and transitions only;
+target [loudness]; export [spec]. Then review the export
+with video_read: (a) does each shot's action and camera
+match its panel, (b) where does narration desync from
+picture, (c) any garbled text, morphing, clipping or
+flashing? Give timestamped issues and one fix each.
+State which frame and audio ranges were actually read; if
+coverage is incomplete, say so.</pre>
+    <div class="callout teal mt3">
+      <div class="label">The review contract</div>
+      <p>Ask for <b>timestamps, one fix per issue, and coverage evidence</b>. A review that says “looks good” without saying what was read is not evidence. Pair every finding with a time range and a concrete change; then fix the smallest thing that works.</p>
+    </div>
+    <div class="callout" style="margin-top:2.5mm">
+      <div class="label">Review limits to remember</div>
+      <p>Video understanding may return only frames or only audio, may inspect only parts, and may misread timestamps. Audio is capped at 20 min / 100 MiB per recording, with 64 MiB decoded per request. When in doubt, send a smaller segment and ask again—or watch it yourself.</p>
+    </div>
+    <p class="tiny">T4–T6 are adapted from the workflow research; the full prompt set is in <span class="mono">research/workflow.md</span>.</p>
+  </div>
+</div>
+<div class="grid2 mt4">
+  <div>
+    <div class="minihead">Bonus · Audio cue sheet</div>
+    <pre class="prompt">Build a cue sheet for [shots.json]: VO lines, music cues,
+SFX and ambience with timecodes; source and licence for
+each; loudness target; stems to deliver. Then review
+[rough_mix.wav] for intelligibility, pronunciation,
+sync drift and music masking the voice. Return
+timestamped fixes and a caption draft. Do not generate
+speech or clone a voice.</pre>
+  </div>
+  <div>
+    <div class="minihead t">Bonus · Likeness pass</div>
+    <pre class="prompt">Plan a likeness pass for [person]: confirm the signed
+release scope; build or lock the reference pack / 3D
+avatar; list the shots; write identity-locked prompts;
+check no public-figure or voice-clone use; prescribe
+disclosure text and an alternate cut without the cameo.
+Generate nothing until the release is on file and the
+consenter has approved the references.</pre>
+  </div>
+</div>
+
+<div class="page-foot"><span>GPT-6.3 Astra · Story Mode</span><span class="mid"></span><span class="page-num">20</span></div>
+</section><section class="page " id="p21">
+<div class="page-head"><div class="kicker">Appendices · Working documents</div><div class="right">Contracts · 21</div></div>
+<h1>Contracts & evidence</h1>
+
+
+<p class="lede">A shot list, a character bible and a likeness release are not bureaucracy. They are how a film survives a re-render, a new collaborator and a legal review.</p>
+<div class="minihead">Minimum shot list</div>
+    <pre>{
+  "project": "Night Market",
+  "version": "0.3",
+  "format": {"width": 1920, "height": 1080, "fps": 24},
+  "shots": [{
+    "shot_id": "S03_01",
+    "scene": "The empty stall",
+    "beat": "the empty stall",
+    "order": 3,
+    "duration_sec": 4,
+    "action": "camera drifts past a closed stall; one lamp flickers twice, then dies",
+    "camera": {"framing": "wide", "movement": "slow dolly left", "lens_mm": 28, "height_m": 1.6},
+    "characters": [],
+    "continuity": {"wardrobe": "n/a", "props": ["lamp", "stall"], "lighting": "cold blue, one warm practical"},
+    "audio": {"vo": "Every night, the same light.", "music_cue": "low drone", "sfx": ["lamp buzz", "traffic"]},
+    "route": "code_3d",
+    "tool": "Blender/Cycles",
+    "references": ["refs/street/style_v2.png"],
+    "seed": null,
+    "asset_version": "street_v03",
+    "status": "animatic",
+    "retries": 0,
+    "cost": {"credits": 0, "usd": 0},
+    "acceptance": ["lamp flicker reads", "no camera clipping", "matches panel 3", "4.0s ±0.2"]
+  }]
+}</pre>
+    <p class="tiny">The full JSON Schema (including route enums, prompt refs, statuses and cost fields) lives in <span class="mono">research/workflow.md</span>. The point is not the schema; it is that every shot has an owner, a route, a reference, a cost and a test.</p>
+<div class="grid2 mt3">
+  <div>
+    <div class="minihead t">Character bible (template)</div>
+    <pre class="prompt"># Character Bible — [NAME] (role, vNN)
+Story: want / fear / arc. Pronouns, age band, species.
+Look: build, face, skin, eyes, hair, marks; three hex palette.
+Wardrobe A/B: pieces, materials, wear; signature props.
+Motion & voice: posture, walk, gestures, accent, pace; TTS ID or actor.
+References: refs/[NAME]/{front,side,3q,back,expr_*,wardrobe_*,prop_*}.png, palette.png.
+Lock: seed(s), model + version, approved hashes, prompt_ref, 3D asset path.
+Never change: face shape, hair, eye colour, silhouette, palette.
+Risks: profile drift, hair length, logos, lighting shifts.
+Rights: real person? release file, scope, expiry, voice licence, disclosure text.</pre>
+  </div>
+  <div>
+    <div class="minihead t">Cameo release checklist</div>
+    <ul class="checks">
+      <li>Signed release: purpose, media, territory, term, editing, AI processing, publication.</li>
+      <li>Consenter reviews the final likeness; approval recorded.</li>
+      <li>Voice is a separate release; no cloning or soundalike.</li>
+      <li>AI disclosure on screen and in description/platform labels.</li>
+      <li>Alternate cut without the cameo; withdrawal plan if feasible.</li>
+      <li>Reference images and release stored securely; deleted at project end.</li>
+    </ul>
+    <div class="callout" style="margin-top:2.5mm">
+      <div class="label">No release, no cameo</div>
+      <p>If the release is not in the folder, the likeness is not cleared. A verbal “it’s fine” is not a release; a public figure’s openness is not consent; a minor needs a guardian. When in doubt, recast synthetic.</p>
+    </div>
+  </div>
+</div>
+
+<div class="page-foot"><span>GPT-6.3 Astra · Story Mode</span><span class="mid"></span><span class="page-num">21</span></div>
+</section><section class="page " id="p22">
+<div class="page-head"><div class="kicker">Appendices · Working documents</div><div class="right">Delivery kit · 22</div></div>
+<h1>The delivery kit</h1>
+
+
+<p class="lede">The last page of the workbook: the checks, the archive and the money. If it is not here, it did not happen.</p>
+<div class="grid2">
+  <div>
+    <div class="minihead">QA checklist</div>
+    <ul class="checks">
+      <li><b>Story:</b> hook in the first 5 seconds, every beat present, ending lands, claims sourced.</li>
+      <li><b>Picture:</b> shots match panels; no clipping or morphing; consistent grade; no visible seams.</li>
+      <li><b>Characters:</b> identity and costume match refs; cameo consented and labelled; no unauthorised real people.</li>
+      <li><b>Audio:</b> VO intelligible; music under VO; target loudness; no clipping; sync checked; licences logged.</li>
+      <li><b>Text:</b> titles/captions legible at phone size, inside safe areas, spelling checked, captions accurate and timed.</li>
+      <li><b>Technical:</b> resolution/fps/codec/colour specs; runtime; audio channels; caption sidecars; no black or frozen frames.</li>
+      <li><b>Rights:</b> releases, licences, AI disclosure, platform policy, model terms; no public-figure impersonation; voice consent.</li>
+      <li><b>Review evidence:</b> <span class="mono">video_read</span> coverage confirmed for every reviewed segment.</li>
+    </ul>
+    <div class="callout teal mt2">
+      <div class="label">Cost per usable second</div>
+      <p><b>(tokens + compute + credits + human hours) ÷ finished seconds.</b> Report it in the README and the defense. A film that costs less per usable second—because it reused a world, a character or a render—is a better production, not just a cheaper one.</p>
+    </div>
+  </div>
+  <div>
+    <div class="minihead t">Folder &amp; versioning tree</div>
+    <pre style="font-size:6.45pt;line-height:1.33">film-[slug]/
+  00_greenlight/  brief.md, greenlight.md, budget.csv
+  01_story/       beats.json, script_v1.md, vo_timing.csv
+  02_storyboard/  shots.json, panels/, contact_sheet.png
+  03_characters/  character_bible.md, refs/, 3d/
+  04_lookdev/     animatic_v1.mp4, stills/, notes.md
+  05_shots/       [shot]/v01/, v02/, manifest.csv
+  06_audio/       vo/, music/, sfx/, mix/, cue_sheet.md
+  07_cameo/       release.pdf, refs/, inserts/
+  08_edit/        project.otio, titles/, captions/, cut_v01.mp4
+  09_delivery/    master_1080p.mp4, platform/, captions/, qc.md
+  _archive/       superseded versions, changelog</pre>
+    <p class="tiny">Increment <span class="mono">vNN</span>; never overwrite; name cuts <span class="mono">cut_vNN</span>; store prompt/seed/model refs in the shot manifest; delivery contains only hashed, approved files.</p>
+  </div>
+</div>
+<div class="minihead mt3">Budget guardrails</div>
+<table class="table tight zebra">
+  <thead><tr><th style="width:19%">Guardrail</th><th style="width:53%">Setting</th><th>Enforced at</th></tr></thead>
+  <tbody>
+    <tr><td><b>Film cap</b></td><td>Total tokens + compute + credits, approved before production.</td><td>S1</td></tr>
+    <tr><td><b>Stage cap</b></td><td>Per-stage share; re-approve on overrun.</td><td>Each gate</td></tr>
+    <tr><td><b>Per-shot cap</b></td><td>Credits and retries (max 3).</td><td>S6</td></tr>
+    <tr><td><b>Approval threshold</b></td><td>Written OK above a set credit/token amount.</td><td>Before external calls</td></tr>
+    <tr><td><b>Quote-first</b></td><td>No generation without a quote.</td><td>S5/S6</td></tr>
+    <tr><td><b>Contingency</b></td><td>20% reserve.</td><td>S1, S10</td></tr>
+    <tr><td><b>Stop rule</b></td><td>Three failed attempts or cost per finished second over X → change route.</td><td>S6</td></tr>
+    <tr><td><b>Logging</b></td><td>Model, prompt hash, seed, credits, timestamp for every generation.</td><td>Every call</td></tr>
+  </tbody>
+</table>
+<div class="callout teal mt3">
+  <div class="label">The handover test</div>
+  <p>A stranger can open the folder, read the README, rebuild the film, see what was generated, code-rendered or real, and find every release, licence and cost. If they cannot, the package is not finished.</p>
+</div>
+
+<div class="page-foot"><span>GPT-6.3 Astra · Story Mode</span><span class="mid"></span><span class="page-num">22</span></div>
+</section><section class="page " id="p23">
+<div class="page-head"><div class="kicker">Appendices · Method</div><div class="right">Sources · 23</div></div>
+<h1>Sources & method</h1>
+
+
+<p class="lede">This handbook is a synthesis, not a substitute for checking current terms. Every claim is dated; the strongest claims come from primary docs.</p>
+<div class="source-list">
+  <div class="source"><span class="id">S1</span><span class="cite">OpenAI Learn, “GPT-6.3 Astra” (11 Dec 2026).</span><span class="url">learn.chatgpt.com/docs/whats-new/gpt-63-astra</span></div>
+  <div class="source"><span class="id">S2</span><span class="cite">OpenAI API, “GPT-6.3 Astra” model page.</span><span class="url">developers.openai.com/api/docs/models/gpt-6.3-astra</span></div>
+  <div class="source"><span class="id">S3</span><span class="cite">OpenAI API, “Video understanding” guide.</span><span class="url">developers.openai.com/api/docs/guides/tools-video-understanding</span></div>
+  <div class="source"><span class="id">S4</span><span class="cite">OpenAI API, “Audio understanding” guide.</span><span class="url">developers.openai.com/api/docs/guides/audio-understanding</span></div>
+  <div class="source"><span class="id">S5</span><span class="cite">OpenAI API, “Persistent reasoning” guide (beta).</span><span class="url">developers.openai.com/api/docs/guides/persistent-reasoning</span></div>
+  <div class="source"><span class="id">S6</span><span class="cite">OpenAI Learn, “Long-running work” (Persistent mode).</span><span class="url">learn.chatgpt.com/docs/long-running-work</span></div>
+  <div class="source"><span class="id">S7</span><span class="cite">OpenAI Learn, “Models” (Astra/Sol/Terra/Luna; context).</span><span class="url">learn.chatgpt.com/docs/models</span></div>
+  <div class="source"><span class="id">S8</span><span class="cite">OpenAI Help Center, “Model Release Notes” (11 Dec 2026; 17 Nov 2026).</span><span class="url">help.openai.com/en/articles/9624314-model-release-notes</span></div>
+  <div class="source"><span class="id">S9</span><span class="cite">OpenAI Help Center, “Agentic tools in ChatGPT” (surfaces, 3× usage, persistent mode).</span><span class="url">help.openai.com/en/articles/20001275-agentic-tools-in-chatgpt</span></div>
+  <div class="source"><span class="id">S10</span><span class="cite">OpenAI Help Center, “What to know about the Sora discontinuation.”</span><span class="url">help.openai.com/en/articles/20001152-what-to-know-about-the-sora-discontinuation</span></div>
+  <div class="source"><span class="id">S11</span><span class="cite">OpenAI, “Sora 2 is here” (30 Sep 2025).</span><span class="url">openai.com/index/sora-2/</span></div>
+  <div class="source"><span class="id">S12</span><span class="cite">Engadget, “OpenAI’s character cameos will let you put pets and original personas in Sora videos” (30 Oct 2025).</span><span class="url">engadget.com/ai/openais-character-cameos-will-let-you-put-pets-and-original-personas-in-sora-videos-123043189.html</span></div>
+  <div class="source"><span class="id">S13</span><span class="cite">OpenAI Learn, “Architectural visualization with Astra” (undated; Astra-era Solace project, not 6.3-specific).</span><span class="url">learn.chatgpt.com/blog/architectural-visualization-with-astra</span></div>
+  <div class="source"><span class="id">S14</span><span class="cite">Simon Willison, “GPT-6.3 Astra is a beast at video creation and 3D modeling” (13 Dec 2026).</span><span class="url">simonwillison.net/2026/Dec/13/astra-is-a-beast/</span></div>
+  <div class="source"><span class="id">S15</span><span class="cite">36kr, “GPT-6.3 Astra… LLM is eating video models” (14 Dec 2026).</span><span class="url">eu.36kr.com/en/p/4111869452637833</span></div>
+  <div class="source"><span class="id">S16</span><span class="cite">Huawei Cloud community, “GPT-6.3 Astra video production guide” (16 Dec 2026; community, not official).</span><span class="url">bbs.huaweicloud.com/blogs/564742</span></div>
+  <div class="source"><span class="id">S17</span><span class="cite">Picsart, “GPT-6.3 Astra is now in Picsart MCP” (15 Dec 2026; vendor).</span><span class="url">picsart.com/blog/gpt-6-3-astra-in-picsart/</span></div>
+  <div class="source"><span class="id">S18</span><span class="cite">Shotstack, “Can ChatGPT make videos? What works now that Sora is gone” (Nov 2026; vendor, GPT-6 tests).</span><span class="url">shotstack.io/learn/can-chatgpt-make-videos/</span></div>
+  <div class="source"><span class="id">S19</span><span class="cite">OpenAI API, “MCP” guide (risks, approvals, third-party status).</span><span class="url">developers.openai.com/api/docs/mcp</span></div>
+  <div class="source"><span class="id">S20</span><span class="cite">OpenAI API, “GPT-6.2 Astra” and “GPT-6 Astra” model pages.</span><span class="url">developers.openai.com/api/docs/models/gpt-6.2-astra · /gpt-6-astra</span></div>
+</div>
+<div class="grid2 mt4">
+  <div class="callout" style="margin-top:0">
+    <div class="label">Method &amp; confidence</div>
+    <p>Primary sources are OpenAI docs and Help Center pages. Reporting, vendor posts and community guides are labeled and used for practice, not as product proof. Negative claims (“no Story mode,” “no Cameo,” “no native video generation”) are based on the docs reviewed as of 18 Dec 2026—not a universal proof of absence. No hands-on model tests were run for this handbook.</p>
+  </div>
+  <div class="callout teal" style="margin-top:0">
+    <div class="label">What to re-check before each cohort</div>
+    <p>Model availability and price; API long-context and cache rates; video/audio limits; ChatGPT vs Codex surfaces; persistent-mode availability; MCP terms and vendor prices; video-model availability and duration caps; platform AI-disclosure and likeness rules. The Solace case study is Astra-era, not a 6.3 benchmark; the reported “53-minute video” was a 53-minute build, not one-shot output.</p>
+  </div>
+</div>
+<p class="tiny mt3">Not legal advice. Consent, publicity and synthetic-media rules vary by jurisdiction and platform; have counsel review a commercial release. “GPT,” “ChatGPT,” “Codex” and “Sora” are OpenAI marks; this independent curriculum is not affiliated with or endorsed by OpenAI. Version 1.0 · 18 December 2026.</p>
+
+<div class="page-foot"><span>GPT-6.3 Astra · Story Mode</span><span class="mid"></span><span class="page-num">23</span></div>
+</section><section class="page dark back" id="p24">
+<div class="page-head"><div class="kicker">Story Mode · Field notes</div><div class="right"></div></div>
+<h1>The 12 rules of Story Mode</h1>
+
+
+<div class="grid2" style="margin-top:2mm">
+  <div class="rule-list">
+    <div class="r"><div class="n">01</div><div class="t"><b>Story before pixels.</b> A board you can defend beats a render you can’t explain.</div></div>
+    <div class="r"><div class="n">02</div><div class="t"><b>Gate before generate.</b> No expensive pixels before story, board and look are approved.</div></div>
+    <div class="r"><div class="n">03</div><div class="t"><b>Code the world; buy the human; shoot the truth.</b> Route by the shot, not by the hype.</div></div>
+    <div class="r"><div class="n">04</div><div class="t"><b>One camera move, one action per shot.</b> Countable beats; style up front.</div></div>
+    <div class="r"><div class="n">05</div><div class="t"><b>Lock the board, the look, the cut.</b> Change one variable at a time.</div></div>
+    <div class="r"><div class="n">06</div><div class="t"><b>Preview cheap; final once.</b> Animatic, stills, then the master.</div></div>
+  </div>
+  <div class="rule-list">
+    <div class="r"><div class="n">07</div><div class="t"><b>Reuse the world; don’t re-render it.</b> One scene, many cameras; one asset, many shots.</div></div>
+    <div class="r"><div class="n">08</div><div class="t"><b>Keep context lean; cache the stable; batch the boring.</b> 272k is a price cliff, not a challenge.</div></div>
+    <div class="r"><div class="n">09</div><div class="t"><b>Log the cost; cap the run; define done.</b> Persistent mode without a finish line is a donation.</div></div>
+    <div class="r"><div class="n">10</div><div class="t"><b>Listen with your own ears; watch with Astra’s eyes.</b> The reviewer is not the director.</div></div>
+    <div class="r"><div class="n">11</div><div class="t"><b>Consent first; label clearly; keep the receipts.</b> No release, no cameo.</div></div>
+    <div class="r"><div class="n">12</div><div class="t"><b>Cut to the beat; ship the package.</b> The film is the argument; the package is the proof.</div></div>
+  </div>
+</div>
+<div class="quote-box" style="color:var(--white); font-size:27pt; margin-top:12mm">Direct the system.<br><em>Keep the receipts.</em><br>Ship the film.</div>
+<p class="small" style="max-width:130mm; margin-top:6mm">The camera is external. The judgment is yours. Every tool in this handbook will change; the gates, the story, the consent and the cut will not.</p>
+<p class="tiny" style="margin-top:40mm; color:rgba(255,253,247,.45)">Story Mode · An 8-week curriculum &amp; studio playbook for GPT-6.3 Astra · Version 1.0 · 18 December 2026<br>Independent curriculum · Not affiliated with or endorsed by OpenAI</p>
+
+<div class="page-foot"><span>GPT-6.3 Astra · Story Mode</span><span class="mid"></span><span class="page-num">24</span></div>
+</section>
+<script>
+const q = new URLSearchParams(location.search).get('page');
+if (q) {
+  document.querySelectorAll('.page').forEach((el,i)=>{ el.style.display = (i+1===+q) ? 'block' : 'none'; });
+  document.documentElement.style.background = '#fff';
+  document.body.style.background = '#fff';
+}
+</script>
+</body></html>

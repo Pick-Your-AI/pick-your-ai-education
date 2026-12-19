@@ -33,3 +33,5 @@ These documents propose vocabulary and review steps; pilot selection remains
 under [issue #2](https://github.com/Pick-Your-AI/pick-your-ai-education/issues/2).
 
 [First education pilot: options and worked exercise](pilots/ces-2027/first-education-pilot.md)
+
+[Proposed GPT-6.3 Astra Story Mode video curriculum](curricula/astra-video-story-mode/README.md)
