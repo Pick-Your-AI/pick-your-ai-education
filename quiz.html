@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Knowledge Placement Quiz</title>
+  <style>
+    :root {
+      /* Pick-Your-AI-inspired deep navy / mint identity */
+      --bg: #0a1a2b;
+      --bg-panel: #0f2438;
+      --text: #ffffff;
+      --muted: #9ab4cc;
+      --accent: #6ff5c9;
+      --accent-dim: #3c8f7a;
+      --danger: #ff6b6b;
+      --border: #1e3a4f;
+      --font-body: 'DM Sans', system-ui, sans-serif;
+      --font-display: 'Space Grotesk', 'Segoe UI', sans-serif;
+      --font-mono: 'IBM Plex Mono', monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-body);
+      font-size: 9pt;          /* “text size 9” — compact base size */
+      line-height: 1.5;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 8px;
+    }
+
+    .quiz-shell {
+      width: min(720px, 100%);
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 14px 16px 18px;
+      box-shadow: 0 8px 24px rgba(0,0,0,.35);
+    }
+
+    header {
+      margin-bottom: 10px;
+    }
+    h1 {
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      font-weight: 600;
+      letter-spacing: .3px;
+      color: var(--accent);
+      margin-bottom: 2px;
+    }
+    .subtitle {
+      color: var(--muted);
+      font-size: 9pt;
+    }
+
+    .tier-badge {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 8pt;
+      letter-spacing: .4px;
+      text-transform: uppercase;
+      color: var(--accent);
+      border: 1px solid var(--accent-dim);
+      padding: 1px 8px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+
+    .question-text {
+      font-size: 9.5pt;
+      font-weight: 500;
+      margin-bottom: 10px;
+      color: var(--text);
+    }
+
+    .options {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      text-align: left;
+      margin-bottom: 12px;
+    }
+
+    .option {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      background: rgba(255,255,255,.03);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 6px 8px;
+      cursor: pointer;
+      transition: border-color .15s, background .15s;
+      font-size: 9pt;
+    }
+    .option:hover {
+      border-color: var(--accent-dim);
+      background: rgba(111,245,201,.06);
+    }
+    .option input[type="checkbox"] {
+      accent-color: var(--accent);
+      margin-top: 2px;
+      flex-shrink: 0;
+      width: 13px;
+      height: 13px;
+      cursor: pointer;
+    }
+    .option.selected {
+      border-color: var(--accent);
+      background: rgba(111,245,201,.1);
+    }
+
+    .actions {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 4px;
+    }
+
+    button {
+      font-family: var(--font-display);
+      font-size: 9pt;
+      font-weight: 600;
+      letter-spacing: .3px;
+      padding: 7px 22px;
+      border-radius: 4px;
+      border: none;
+      cursor: pointer;
+      transition: background .15s, opacity .15s;
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: #06121c;
+    }
+    .btn-primary:hover { background: #8fffd8; }
+    .btn-primary:disabled {
+      opacity: .35;
+      cursor: not-allowed;
+    }
+    .btn-ghost {
+      background: transparent;
+      color: var(--muted);
+      border: 1px solid var(--border);
+    }
+    .btn-ghost:hover {
+      border-color: var(--accent-dim);
+      color: var(--text);
+    }
+
+    .feedback {
+      margin-top: 10px;
+      font-size: 9pt;
+      min-height: 20px;
+    }
+    .feedback.correct { color: var(--accent); }
+    .feedback.incorrect { color: var(--danger); }
+
+    .progress {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      font-family: var(--font-mono);
+      font-size: 8pt;
+      color: var(--muted);
+      margin-top: 10px;
+      border-top: 1px solid var(--border);
+      padding-top: 8px;
+    }
+    .progress span strong { color: var(--text); }
+
+    .result {
+      margin-top: 8px;
+    }
+    .result h2 {
+      font-family: var(--font-display);
+      font-size: 1.1rem;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+    .result .label {
+      font-family: var(--font-mono);
+      font-size: 10pt;
+      letter-spacing: .5px;
+      text-transform: uppercase;
+      color: var(--text);
+      border: 1px solid var(--accent-dim);
+      display: inline-block;
+      padding: 4px 18px;
+      border-radius: 999px;
+      margin-top: 6px;
+    }
+    .result p {
+      color: var(--muted);
+      font-size: 9pt;
+      margin-top: 6px;
+    }
+
+    .hidden { display: none; }
+
+    @media (max-width: 480px) {
+      .quiz-shell { padding: 10px; }
+      .option { padding: 5px 6px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="quiz-shell">
+    <header>
+      <h1>AI Knowledge Placement</h1>
+      <div class="subtitle">Adaptive tiered quiz · 10 questions per tier</div>
+    </header>
+
+    <div id="quiz-area">
+      <div id="tier-badge" class="tier-badge">Beginner</div>
+      <div id="question-text" class="question-text"></div>
+      <div id="options" class="options"></div>
+      <div class="actions">
+        <button id="submit-btn" class="btn-primary" disabled>Submit</button>
+      </div>
+      <div id="feedback" class="feedback"></div>
+      <div class="progress">
+        <span>Correct: <strong id="correct-count">0</strong></span>
+        <span>Wrong: <strong id="wrong-count">0</strong></span>
+        <span>Question: <strong id="question-index">1</strong>/10</span>
+      </div>
+    </div>
+
+    <div id="result-area" class="result hidden">
+      <h2>Your AI Knowledge Level</h2>
+      <div id="final-label" class="label"></div>
+      <p id="final-detail"></p>
+      <div class="actions" style="margin-top:14px;">
+        <button id="restart-btn" class="btn-ghost">Restart Quiz</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const TIER_NAMES = ["Beginner", "Amateur", "Semi-professional", "Advanced", "Professional", "Expert"];
+    const QUESTIONS_PER_TIER = 10;
+    const ADVANCE_CORRECT = 4;
+    const STOP_WRONG = 5;
+
+    let allTiers = [];
+    let currentTierIndex = 0;
+    let currentQuestions = [];
+    let currentQuestionIndex = 0;
+    let correctCount = 0;
+    let wrongCount = 0;
+    let answered = false;
+
+    const quizArea = document.getElementById('quiz-area');
+    const resultArea = document.getElementById('result-area');
+    const tierBadge = document.getElementById('tier-badge');
+    const questionText = document.getElementById('question-text');
+    const optionsContainer = document.getElementById('options');
+    const submitBtn = document.getElementById('submit-btn');
+    const feedback = document.getElementById('feedback');
+    const correctCountEl = document.getElementById('correct-count');
+    const wrongCountEl = document.getElementById('wrong-count');
+    const questionIndexEl = document.getElementById('question-index');
+
+    // ---------- helpers ----------
+    function shuffle(arr) {
+      const a = [...arr];
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function pickQuestions(tier, count) {
+      const pool = shuffle(tier.questions);
+      return pool.slice(0, count);
+    }
+
+    // ---------- quiz flow ----------
+    async function loadData() {
+      const res = await fetch('questions.json');
+      const data = await res.json();
+      allTiers = data.tiers;
+      startTier(0);
+    }
+
+    function startTier(tierIndex) {
+      currentTierIndex = tierIndex;
+      currentQuestions = pickQuestions(allTiers[tierIndex], QUESTIONS_PER_TIER);
+      currentQuestionIndex = 0;
+      correctCount = 0;
+      wrongCount = 0;
+      quizArea.classList.remove('hidden');
+      resultArea.classList.add('hidden');
+      renderQuestion();
+    }
+
+    function renderQuestion() {
+      answered = false;
+      const q = currentQuestions[currentQuestionIndex];
+      const tierName = allTiers[currentTierIndex].name;
+
+      tierBadge.textContent = tierName;
+      questionText.textContent = q.text;
+      feedback.textContent = '';
+      feedback.className = 'feedback';
+      submitBtn.disabled = true;
+
+      optionsContainer.innerHTML = '';
+      q.options.forEach((opt, i) => {
+        const label = document.createElement('label');
+        label.className = 'option';
+        const cb = document.createElement('input');
+        cb.type = 'checkbox';
+        cb.value = i;
+        cb.addEventListener('change', () => {
+          label.classList.toggle('selected', cb.checked);
+          const anyChecked = optionsContainer.querySelectorAll('input:checked').length > 0;
+          submitBtn.disabled = !anyChecked;
+        });
+        const span = document.createElement('span');
+        span.textContent = opt;
+        label.appendChild(cb);
+        label.appendChild(span);
+        optionsContainer.appendChild(label);
+      });
+
+      correctCountEl.textContent = correctCount;
+      wrongCountEl.textContent = wrongCount;
+      questionIndexEl.textContent = currentQuestionIndex + 1;
+    }
+
+    function collectSelected() {
+      return [...optionsContainer.querySelectorAll('input:checked')]
+        .map(cb => Number(cb.value))
+        .sort((a,b) => a-b);
+    }
+
+    function arraysEqual(a, b) {
+      return a.length === b.length && a.every((v, i) => v === b[i]);
+    }
+
+    function submitAnswer() {
+      if (answered) return;
+      answered = true;
+
+      const q = currentQuestions[currentQuestionIndex];
+      const selected = collectSelected();
+      const isCorrect = arraysEqual(selected, [...q.correct].sort((a,b)=>a-b));
+
+      if (isCorrect) {
+        correctCount++;
+        feedback.textContent = '✔ Correct';
+        feedback.className = 'feedback correct';
+      } else {
+        wrongCount++;
+        feedback.textContent = '✘ Incorrect';
+        feedback.className = 'feedback incorrect';
+      }
+
+      correctCountEl.textContent = correctCount;
+      wrongCountEl.textContent = wrongCount;
+      submitBtn.disabled = true;
+
+      // lock checkboxes
+      optionsContainer.querySelectorAll('input').forEach(cb => cb.disabled = true);
+
+      // decision after a short delay so the user sees feedback
+      setTimeout(() => {
+        if (wrongCount >= STOP_WRONG) {
+          finishQuiz(currentTierIndex);
+        } else if (correctCount >= ADVANCE_CORRECT) {
+          if (currentTierIndex < allTiers.length - 1) {
+            startTier(currentTierIndex + 1);
+          } else {
+            finishQuiz(currentTierIndex);
+          }
+        } else if (currentQuestionIndex < currentQuestions.length - 1) {
+          currentQuestionIndex++;
+          renderQuestion();
+        } else {
+          // exhausted 10 questions without hitting thresholds (should not happen)
+          finishQuiz(currentTierIndex);
+        }
+      }, 700);
+    }
+
+    function finishQuiz(labelIndex) {
+      const label = TIER_NAMES[labelIndex];
+      quizArea.classList.add('hidden');
+      resultArea.classList.remove('hidden');
+      document.getElementById('final-label').textContent = label;
+      document.getElementById('final-detail').textContent =
+        `Based on your answers, you are placed in the ${label} tier.`;
+    }
+
+    // ---------- events ----------
+    submitBtn.addEventListener('click', submitAnswer);
+    document.getElementById('restart-btn').addEventListener('click', () => {
+      if (allTiers.length) startTier(0);
+    });
+
+    // ---------- boot ----------
+    loadData().catch(err => {
+      questionText.textContent = 'Could not load questions.json. Serve this file from a web server and try again.';
+      console.error(err);
+    });
+  </script>
+</body>
+</html>

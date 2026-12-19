@@ -1,0 +1,2014 @@
+{
+  "tiers": [
+    {
+      "name": "Beginner",
+      "questions": [
+        {
+          "id": "B01",
+          "text": "Which statement best describes the relationship between AI, machine learning, and deep learning?",
+          "options": [
+            "AI is a subset of machine learning, which is a subset of deep learning.",
+            "Machine learning is a subset of AI; deep learning is a subset of machine learning.",
+            "Deep learning is a subset of AI, but machine learning is a separate field.",
+            "AI, machine learning, and deep learning are three names for the same thing."
+          ],
+          "correct": [1]
+        },
+        {
+          "id": "B02",
+          "text": "In supervised learning, what is the role of the label?",
+          "options": [
+            "It is an optional hint that is used only during testing.",
+            "It tells the model what output is expected for a given input during training.",
+            "It is a feature that the model must ignore to avoid overfitting.",
+            "It is the same as the input feature, just renamed."
+          ],
+          "correct": [1]
+        },
+        {
+          "id": "B03",
+          "text": "Which of these is an example of unsupervised learning?",
+          "options": [
+            "Predicting house prices from historical sales data.",
+            "Grouping news articles by topic without pre-defined topic labels.",
+            "Classifying emails as spam or not spam using labelled examples.",
+            "Recognising handwritten digits from a labelled dataset."
+          ],
+          "correct": [1]
+        },
+        {
+          "id": "B04",
+          "text": "What does “overfitting” mean in machine learning?",
+          "options": [
+            "The model performs poorly on the training data and also poorly on new data.",
+            "The model performs very well on training data but poorly on unseen data.",
+            "The model is too simple to capture the underlying pattern.",
+            "The model takes too long to train because the dataset is too large."
+          ],
+          "correct": [1]
+        },
+        {
+          "id": "B05",
+          "text": "Which of the following is a classification task rather than a regression task?",
+          "options": [
+            "Predicting tomorrow’s temperature in degrees Celsius.",
+            "Estimating the price of a used car.",
+            "Deciding whether a customer review is positive or negative.",
+            "Forecasting next month’s electricity consumption."
+          ],
+          "correct": [2]
+        },
+        {
+          "id": "B06",
+          "text": "What is a feature in a machine-learning dataset?",
+          "options": [
+            "A measurable property or characteristic used as input.",
+            "The final prediction produced by the model.",
+            "The loss value calculated after training.",
+            "A type of neural-network layer."
+          ],
+          "correct": [0]
+        },
+        {
+          "id": "B07",
+          "text": "Which statement about reinforcement learning is most accurate?",
+          "options": [
+            "The agent learns by imitating a labelled dataset of correct actions.",
+            "The agent learns by receiving rewards or penalties for actions in an environment.",
+            "The agent clusters unlabelled observations into groups.",
+            "The agent learns solely by memorising a lookup table of states and actions."
+          ],
+          "correct": [1]
+        },
+        {
+          "id": "B08",
+          "text": "What is the purpose of a training set and a test set?",
+          "options": [
+            "Training set is used to fit the model; test set estimates performance on unseen data.",
+            "Training set is used to tune hyperparameters; test set is used to fit the model.",
+            "Both sets are used to fit the model, but the test set is larger.",
+            "Test set is used to fit the model; training set is used to deploy it."
+          ],
+          "correct": [0]
+        },
+        {
+          "id": "B09",
+          "text": "Which of these is an example of a “false positive” in a spam filter?",
+          "options": [
+            "A legitimate email is correctly delivered to the inbox.",
+            "A spam email is correctly moved to the spam folder.",
+            "A legitimate email is incorrectly moved to the spam folder.",
+            "A spam email is incorrectly delivered to the inbox."
+          ],
+          "correct": [2]
+        },
+        {
+          "id": "B10",
+          "text": "What does “inference” mean in the context of a deployed machine-learning model?",
+          "options": [
+            "The process of training the model on a new dataset.",
+            "The process of using a trained model to make predictions on new inputs.",
+            "The process of evaluating the model on the test set.",
+            "The process of cleaning and preprocessing the data."
+          ],
+          "correct": [1]
+        },
+        {
+          "id": "B11",
+          "text": "Which of the following best describes a “neural network”?",
+          "options": [
+            "A network of computers that train models in parallel.",
+            "A model composed of layers of interconnected nodes that transform inputs.",
+            "A database that stores labelled examples for supervised learning.",
+            "A type of decision tree that uses neural connections."
+          ],
+          "correct": [1]
+        },
+        {
+          "id": "B12",
+          "text": "Why is data quality important in machine learning?",
+          "options": [
+            "Only the quantity of data matters; quality is irrelevant if the dataset is large.",
+            "Poor-quality data can mislead the model and lead to unreliable predictions.",
+            "Data quality matters only for unsupervised learning, not supervised learning.",
+            "Data quality affects training speed but not model accuracy."
+          ],
+          "correct": [1]
+        },
+        {
+          "id": "B13",
+          "text": "Which statement about a “decision tree” is correct?",
+          "options": [
+            "It is a neural network with only one hidden layer.",
+            "It splits the data based on feature values to reach a prediction.",
+            "It can only be used for regression, not classification.",
+            "It requires the data to be in a fixed-length vector format."
+          ],
+          "correct": [1]
+        },
+        {
+          "id": "B14",
+          "text": "What is a “baseline model” used for?",
+          "options": [
+            "It is the final, most complex model that will be deployed.",
+            "It provides a simple reference point to judge whether a more complex model is worthwhile.",
+            "It is a model that has already been trained and cannot be changed.",
+            "It is a model that uses no data at all."
+          ],
+          "correct": [1]
+        },
+        {
+          "id": "B15",
+          "text": "Which of these tasks is a natural-language-processing (NLP) task?",
+          "options": [
+            "Detecting whether an image contains a cat or a dog.",
+            "Translating a sentence from English to French.",
+            "Predicting the stock price of a company.",
+            "Segmenting a medical image into organs."
+          ],
+          "correct": [1]
+        },
+        {
+          "id": "B16",
+          "text": "What is the main purpose of splitting data into training, validation, and test sets?",
+          "options": [
+            "To make the training process faster.",
+            "To tune hyperparameters without touching the final test data, and to get an unbiased estimate of performance.",
+            "To increase the number of features available to the model.",
+            "To ensure the model cannot memorise any data."
+          ],
+          "correct": [1]
+        },
+        {
+          "id": "B17",
+          "text": "Which statement best describes a “large language model” (LLM)?",
+          "options": [
+            "A model that can only answer questions about language grammar.",
+            "A model trained on large amounts of text to predict or generate language.",
+            "A model that stores the entire internet as a database.",
+            "A model that is used only for translation tasks."
+          ],
+          "correct": [1]
+        },
+        {
+          "id": "B18",
+          "text": "What does “bias” mean in the context of machine learning?",
+          "options": [
+            "The random variation in model predictions across different runs.",
+            "A systematic error that causes the model to favour certain outcomes over others.",
+            "The difference between training and test accuracy.",
+            "The number of parameters in a neural network."
+          ],
+          "correct": [1]
+        },
+        {
+          "id": "B19",
+          "text": "Which of the following is a regression task?",
+          "options": [
+            "Predicting whether a tumour is malignant or benign.",
+            "Predicting the number of customers who will visit a store tomorrow.",
+            "Grouping customers into segments without labels.",
+            "Recognising the language of a spoken sentence."
+          ],
+          "correct": [1]
+        },
+        {
+          "id": "B20",
+          "text": "What is “data leakage” in machine learning?",
+          "options": [
+            "The accidental exposure of sensitive data to unauthorised users.",
+            "Information from the test set unintentionally influencing the training process.",
+            "The loss of data during preprocessing.",
+            "A situation where the model cannot generalise to new data."
+          ],
+          "correct": [1]
+        },
+        {
+          "id": "B21",
+          "text": "Which statement about “parameters” in a machine-learning model is correct?",
+          "options": [
+            "Parameters are the input features of the dataset.",
+            "Parameters are values learned from data during training.",
+            "Parameters are hyperparameters set by the user before training.",
+            "Parameters are the outputs of the model."
+          ],
+          "correct": [1]
+        },
+        {
+          "id": "B22",
+          "text": "What is the role of a “loss function”?",
+          "options": [
+            "It measures how far the model’s predictions are from the desired outputs.",
+            "It stores the training data for later use.",
+            "It defines the architecture of the neural network.",
+            "It is used only during inference, not during training."
+          ],
+          "correct": [0]
+        },
+        {
+          "id": "B23",
+          "text": "Which of these is an example of structured data?",
+          "options": [
+            "A collection of raw audio recordings.",
+            "A table of customer records with columns for age, income, and purchase history.",
+            "A set of free-form customer reviews.",
+            "A video stream from a security camera."
+          ],
+          "correct": [1]
+        },
+        {
+          "id": "B24",
+          "text": "What is “generalisation” in machine learning?",
+          "options": [
+            "The ability of a model to perform well on unseen data drawn from the same distribution.",
+            "The ability of a model to memorise the training set perfectly.",
+            "The process of increasing the number of parameters in a model.",
+            "The process of converting a regression model into a classification model."
+          ],
+          "correct": [0]
+        },
+        {
+          "id": "B25",
+          "text": "Which statement best describes “semi-supervised learning”?",
+          "options": [
+            "It uses only labelled data and no unlabelled data.",
+            "It uses both labelled and unlabelled data during training.",
+            "It uses only unlabelled data and no labels at all.",
+            "It uses data that has been partially corrupted."
+          ],
+          "correct": [1]
+        },
+        {
+          "id": "B26",
+          "text": "What is the purpose of “normalisation” in data preprocessing?",
+          "options": [
+            "To remove all duplicate rows from the dataset.",
+            "To scale numerical features to a similar range so that no feature dominates.",
+            "To convert categorical features into text.",
+            "To increase the number of available training examples."
+          ],
+          "correct": [1]
+        },
+        {
+          "id": "B27",
+          "text": "Which of these is an example of a “classification” evaluation metric?",
+          "options": [
+            "Mean squared error.",
+            "Accuracy.",
+            "Mean absolute error.",
+            "Root mean squared logarithmic error."
+          ],
+          "correct": [1]
+        },
+        {
+          "id": "B28",
+          "text": "What does “training” mean in machine learning?",
+          "options": [
+            "Writing code to deploy a model to production.",
+            "Optimising the model’s parameters to minimise a loss function on data.",
+            "Collecting and labelling a new dataset.",
+            "Testing the model on unseen examples."
+          ],
+          "correct": [1]
+        },
+        {
+          "id": "B29",
+          "text": "Which statement about a “hyperparameter” is correct?",
+          "options": [
+            "It is learned automatically during training.",
+            "It is set before training and controls aspects such as learning rate or tree depth.",
+            "It is the same as a feature in the input data.",
+            "It is the final prediction of the model."
+          ],
+          "correct": [1]
+        },
+        {
+          "id": "B30",
+          "text": "What is the main difference between AI and traditional software?",
+          "options": [
+            "AI systems can learn from data and improve with experience, whereas traditional software follows explicitly programmed rules.",
+            "AI systems do not require any data to function.",
+            "Traditional software cannot perform arithmetic.",
+            "AI systems are always more accurate than traditional software."
+          ],
+          "correct": [0]
+        }
+      ]
+    },
+    {
+      "name": "Amateur",
+      "questions": [
+        {
+          "id": "A01",
+          "text": "Which of the following best describes the bias–variance trade-off?",
+          "options": [
+            "Increasing model complexity generally reduces bias but increases variance.",
+            "Increasing model complexity always reduces both bias and variance.",
+            "Bias and variance are independent and cannot be traded off.",
+            "Variance is caused by using too few features."
+          ],
+          "correct": [0]
+        },
+        {
+          "id": "A02",
+          "text": "What is the purpose of L2 regularisation (weight decay)?",
+          "options": [
+            "It adds a penalty proportional to the squared magnitude of weights to the loss.",
+            "It forces all weights to be exactly zero.",
+            "It removes the need for a validation set.",
+            "It increases the learning rate automatically."
+          ],
+          "correct": [0]
+        },
+        {
+          "id": "A03",
+          "text": "Which statement about a convolutional layer is correct?",
+          "options": [
+            "It connects every input neuron to every output neuron.",
+            "It uses shared weights across spatial positions to detect local patterns.",
+            "It only works on one-dimensional sequence data.",
+            "It cannot be used with backpropagation."
+          ],
+          "correct": [1]
+        },
+        {
+          "id": "A04",
+          "text": "What is the main advantage of using a validation set separate from the test set?",
+          "options": [
+            "It allows hyperparameter tuning without leaking information from the test set.",
+            "It increases the size of the training set.",
+            "It eliminates the need for a loss function.",
+            "It guarantees zero overfitting."
+          ],
+          "correct": [0]
+        },
+        {
+          "id": "A05",
+          "text": "Which of these is a common technique for handling class imbalance?",
+          "options": [
+            "Oversampling the minority class or undersampling the majority class.",
+            "Removing all features that correlate with the target.",
+            "Increasing the learning rate by a factor of ten.",
+            "Using a regression loss instead of a classification loss."
+          ],
+          "correct": [0]
+        },
+        {
+          "id": "A06",
+          "text": "What does “dropout” do during training of a neural network?",
+          "options": [
+            "It permanently removes neurons from the network.",
+            "It randomly deactivates a subset of neurons at each update to reduce overfitting.",
+            "It removes the entire hidden layer with the lowest activation.",
+            "It drops the learning rate to zero after each epoch."
+          ],
+          "correct": [1]
+        },
+        {
+          "id": "A07",
+          "text": "Which statement about stochastic gradient descent (SGD) is correct?",
+          "options": [
+            "It computes the gradient on the full dataset for every update.",
+            "It updates parameters using a small random subset (mini-batch) of the data.",
+            "It cannot be used with neural networks.",
+            "It always converges to the global minimum."
+          ],
+          "correct": [1]
+        },
+        {
+          "id": "A08",
+          "text": "What is the purpose of an activation function in a neural network?",
+          "options": [
+            "To introduce non-linearity so the network can learn complex patterns.",
+            "To normalise the input features to zero mean and unit variance.",
+            "To reduce the number of parameters in the network.",
+            "To compute the loss between predictions and targets."
+          ],
+          "correct": [0]
+        },
+        {
+          "id": "A09",
+          "text": "Which of these is a characteristic of a “bagging” ensemble method?",
+          "options": [
+            "It trains models sequentially, each focusing on the errors of the previous one.",
+            "It trains multiple models on bootstrap samples and averages their predictions.",
+            "It uses a single model with a very large number of parameters.",
+            "It only works for regression, not classification."
+          ],
+          "correct": [1]
+        },
+        {
+          "id": "A10",
+          "text": "What does “precision” measure in a classification context?",
+          "options": [
+            "The proportion of true positives among all predicted positives.",
+            "The proportion of true positives among all actual positives.",
+            "The overall accuracy of the model.",
+            "The ratio of true negatives to false positives."
+          ],
+          "correct": [0]
+        },
+        {
+          "id": "A11",
+          "text": "Which statement about “transfer learning” is correct?",
+          "options": [
+            "It always requires training a model from scratch on the target dataset.",
+            "It reuses knowledge from a source task to improve learning on a target task.",
+            "It can only be applied to computer-vision tasks.",
+            "It eliminates the need for any labelled data in the target task."
+          ],
+          "correct": [1]
+        },
+        {
+          "id": "A12",
+          "text": "What is the main idea behind a Support Vector Machine (SVM)?",
+          "options": [
+            "It finds the hyperplane that maximises the margin between classes.",
+            "It clusters data points into k groups.",
+            "It trains a deep neural network with many hidden layers.",
+            "It generates new samples from a learned distribution."
+          ],
+          "correct": [0]
+        },
+        {
+          "id": "A13",
+          "text": "Which of these is a reason to use cross-validation instead of a single train/validation split?",
+          "options": [
+            "It gives a more reliable estimate of performance by averaging over multiple splits.",
+            "It makes training faster by reducing the number of epochs.",
+            "It removes the need for a test set entirely.",
+            "It guarantees that the model will not overfit."
+          ],
+          "correct": [0]
+        },
+        {
+          "id": "A14",
+          "text": "What does “early stopping” do?",
+          "options": [
+            "It stops training when validation performance stops improving, to prevent overfitting.",
+            "It stops the training set from growing too large.",
+            "It terminates the model’s inference early to save compute.",
+            "It stops gradient descent when the gradient is exactly zero."
+          ],
+          "correct": [0]
+        },
+        {
+          "id": "A15",
+          "text": "Which statement about a “recurrent neural network” (RNN) is correct?",
+          "options": [
+            "It is designed to process sequential data by maintaining a hidden state over time.",
+            "It can only process fixed-size images.",
+            "It cannot be used for language modelling.",
+            "It has no parameters that are shared across time steps."
+          ],
+          "correct": [0]
+        },
+        {
+          "id": "A16",
+          "text": "What is the purpose of “feature scaling” for distance-based algorithms such as k-nearest neighbours?",
+          "options": [
+            "To ensure that features with larger numerical ranges do not dominate the distance calculation.",
+            "To increase the number of features in the dataset.",
+            "To convert regression problems into classification problems.",
+            "To remove all outliers from the dataset."
+          ],
+          "correct": [0]
+        },
+        {
+          "id": "A17",
+          "text": "Which of the following is an example of a “generative” model?",
+          "options": [
+            "A model that predicts a probability of fraud for each transaction.",
+            "A model that learns the data distribution and can generate new samples.",
+            "A model that clusters customers into segments.",
+            "A model that ranks search results."
+          ],
+          "correct": [1]
+        },
+        {
+          "id": "A18",
+          "text": "What does “regularisation” generally aim to do?",
+          "options": [
+            "Increase the complexity of the model to fit the training data better.",
+            "Penalise overly complex models to improve generalisation.",
+            "Remove the need for a validation set.",
+            "Increase the learning rate during training."
+          ],
+          "correct": [1]
+        },
+        {
+          "id": "A19",
+          "text": "Which statement about “k-means clustering” is correct?",
+          "options": [
+            "It requires labelled data to form clusters.",
+            "It partitions data into k clusters by iteratively assigning points to the nearest centroid.",
+            "It can only be used for two-dimensional data.",
+            "It always finds the globally optimal clustering."
+          ],
+          "correct": [1]
+        },
+        {
+          "id": "A20",
+          "text": "What is the role of an “embedding” in NLP?",
+          "options": [
+            "It converts discrete tokens into dense vector representations that capture semantic similarity.",
+            "It counts the frequency of each word in a document.",
+            "It removes stop words from a sentence.",
+            "It translates text from one language to another."
+          ],
+          "correct": [0]
+        },
+        {
+          "id": "A21",
+          "text": "Which of these is a common evaluation metric for regression?",
+          "options": [
+            "Area under the ROC curve.",
+            "Mean squared error.",
+            "F1 score.",
+            "Precision-recall curve."
+          ],
+          "correct": [1]
+        },
+        {
+          "id": "A22",
+          "text": "What is “data augmentation” used for?",
+          "options": [
+            "To artificially increase the size and diversity of the training set.",
+            "To remove noisy labels from the dataset.",
+            "To reduce the number of parameters in a neural network.",
+            "To convert unstructured data into structured data."
+          ],
+          "correct": [0]
+        },
+        {
+          "id": "A23",
+          "text": "Which statement about “batch normalisation” is correct?",
+          "options": [
+            "It normalises the inputs of each layer using statistics computed over the mini-batch.",
+            "It removes batch effects from the dataset before training.",
+            "It is only used in regression models.",
+            "It increases the number of layers in the network."
+          ],
+          "correct": [0]
+        },
+        {
+          "id": "A24",
+          "text": "What is the difference between “parametric” and “non-parametric” models?",
+          "options": [
+            "Parametric models have a fixed number of parameters; non-parametric models can grow with the data.",
+            "Parametric models cannot be used for classification.",
+            "Non-parametric models always have fewer parameters than parametric models.",
+            "Parametric models do not require training data."
+          ],
+          "correct": [0]
+        },
+        {
+          "id": "A25",
+          "text": "Which of these is a characteristic of a “random forest”?",
+          "options": [
+            "It is a single decision tree trained on the full dataset.",
+            "It is an ensemble of decision trees trained on random subsets of data and features.",
+            "It is a neural network with random weights.",
+            "It is a linear model with random coefficients."
+          ],
+          "correct": [1]
+        },
+        {
+          "id": "A26",
+          "text": "What does “attention” allow a model to do in a sequence?",
+          "options": [
+            "It allows the model to focus on relevant parts of the input when producing each output.",
+            "It forces the model to process tokens strictly left-to-right without looking ahead.",
+            "It reduces the sequence length by pooling adjacent tokens.",
+            "It converts categorical variables into one-hot vectors."
+          ],
+          "correct": [0]
+        },
+        {
+          "id": "A27",
+          "text": "Which statement about “gradient descent” is correct?",
+          "options": [
+            "It iteratively updates parameters in the direction that reduces the loss.",
+            "It randomly guesses parameters until the loss is zero.",
+            "It can only be applied to linear models.",
+            "It requires the loss function to be convex."
+          ],
+          "correct": [0]
+        },
+        {
+          "id": "A28",
+          "text": "What is the purpose of a “confusion matrix”?",
+          "options": [
+            "To summarise the performance of a classifier by showing true/false positives and negatives.",
+            "To confuse the model during training to improve robustness.",
+            "To store the weights of a neural network.",
+            "To visualise the architecture of a deep network."
+          ],
+          "correct": [0]
+        },
+        {
+          "id": "A29",
+          "text": "Which of these is an example of “self-supervised learning”?",
+          "options": [
+            "Predicting a missing word in a sentence using the surrounding words.",
+            "Classifying images using human-provided labels.",
+            "Clustering documents without any labels.",
+            "Training an agent to play a game using reward signals."
+          ],
+          "correct": [0]
+        },
+        {
+          "id": "A30",
+          "text": "What does “model capacity” refer to?",
+          "options": [
+            "The ability of a model to fit a wide range of functions, often related to its number of parameters.",
+            "The maximum number of predictions a model can make per second.",
+            "The size of the dataset used for training.",
+            "The number of features in the input data."
+          ],
+          "correct": [0]
+        }
+      ]
+    },
+    {
+      "name": "Semi-professional",
+      "questions": [
+        {
+          "id": "S01",
+          "text": "Which statement about the vanishing-gradient problem in deep networks is correct?",
+          "options": [
+            "It occurs when gradients become extremely small as they are backpropagated through many layers.",
+            "It occurs when gradients become extremely large and cause numerical instability.",
+            "It is caused by using too few layers in the network.",
+            "It only affects recurrent networks, not feed-forward networks."
+          ],
+          "correct": [0]
+        },
+        {
+          "id": "S02",
+          "text": "What is the main purpose of residual connections (skip connections) in deep networks?",
+          "options": [
+            "To allow gradients to flow more easily through the network and enable training of very deep models.",
+            "To reduce the number of parameters in the network.",
+            "To replace the need for activation functions.",
+            "To normalise the inputs of each layer."
+          ],
+          "correct": [0]
+        },
+        {
+          "id": "S03",
+          "text": "Which of these best describes a “transformer” architecture?",
+          "options": [
+            "A recurrent network that processes tokens one by one.",
+            "An architecture based on self-attention and feed-forward layers, without recurrence.",
+            "A convolutional network designed only for images.",
+            "A type of decision tree that uses attention over features."
+          ],
+          "correct": [1]
+        },
+        {
+          "id": "S04",
+          "text": "What does the “temperature” parameter control during text generation with an LLM?",
+          "options": [
+            "It controls the randomness of sampling: higher temperature gives more diverse outputs.",
+            "It controls the maximum length of the generated sequence.",
+            "It controls the number of layers in the transformer.",
+            "It controls the learning rate during fine-tuning."
+          ],
+          "correct": [0]
+        },
+        {
+          "id": "S05",
+          "text": "Which statement about “fine-tuning” a pre-trained model is correct?",
+          "options": [
+            "It trains the model from scratch on the target dataset.",
+            "It starts from pre-trained weights and continues training on a smaller task-specific dataset.",
+            "It only updates the final layer while freezing all other layers.",
+            "It requires the target dataset to be larger than the pre-training dataset."
+          ],
+          "correct": [1]
+        },
+        {
+          "id": "S06",
+          "text": "What is “tokenisation” in the context of language models?",
+          "options": [
+            "The process of splitting text into smaller units (tokens) that the model can process.",
+            "The process of converting text into a numerical vector.",
+            "The process of removing punctuation from text.",
+            "The process of translating text into another language."
+          ],
+          "correct": [0]
+        },
+        {
+          "id": "S07",
+          "text": "Which of these is a common technique for mitigating hallucinations in LLM outputs?",
+          "options": [
+            "Retrieval-augmented generation (RAG) that grounds responses in external documents.",
+            "Increasing the temperature to 2.0.",
+            "Removing all attention layers from the model.",
+            "Training the model on a smaller dataset."
+          ],
+          "correct": [0]
+        },
+        {
+          "id": "S08",
+          "text": "What does “RLHF” stand for in the context of LLM training?",
+          "options": [
+            "Reinforcement Learning from Human Feedback.",
+            "Recurrent Learning with Hidden Features.",
+            "Regularised Linear Hidden Functions.",
+            "Randomised Layer-wise Hybrid Fine-tuning."
+          ],
+          "correct": [0]
+        },
+        {
+          "id": "S09",
+          "text": "Which statement about “attention” in transformers is correct?",
+          "options": [
+            "Self-attention computes relationships between all tokens in a sequence.",
+            "Attention can only attend to the immediately preceding token.",
+            "Attention is a type of convolutional layer.",
+            "Attention weights are fixed and do not depend on the input."
+          ],
+          "correct": [0]
+        },
+        {
+          "id": "S10",
+          "text": "What is the purpose of “positional encoding” in a transformer?",
+          "options": [
+            "To inject information about the order of tokens, since attention is permutation-invariant.",
+            "To encode the position of the model in a distributed training cluster.",
+            "To normalise the token embeddings.",
+            "To reduce the vocabulary size of the model."
+          ],
+          "correct": [0]
+        },
+        {
+          "id": "S11",
+          "text": "Which of these is a characteristic of a “Vision Transformer” (ViT)?",
+          "options": [
+            "It splits an image into patches and processes them as a sequence with self-attention.",
+            "It uses only convolutional layers and no attention.",
+            "It can only process grayscale images.",
+            "It requires the image to be a fixed size of 224×224 pixels."
+          ],
+          "correct": [0]
+        },
+        {
+          "id": "S12",
+          "text": "What does “zero-shot” learning mean in the context of LLMs?",
+          "options": [
+            "The model performs a task without any task-specific training examples in the prompt.",
+            "The model is trained on zero examples of the task.",
+            "The model outputs zero tokens.",
+            "The model is evaluated on a dataset with zero labels."
+          ],
+          "correct": [0]
+        },
+        {
+          "id": "S13",
+          "text": "Which statement about “embedding” vectors is correct?",
+          "options": [
+            "Similar tokens tend to have embeddings that are close in vector space.",
+            "Embeddings are always one-hot vectors.",
+            "Embeddings have a fixed dimension equal to the vocabulary size.",
+            "Embeddings cannot be learned; they must be hand-crafted."
+          ],
+          "correct": [0]
+        },
+        {
+          "id": "S14",
+          "text": "What is the role of a “language model head” in an LLM?",
+          "options": [
+            "It projects the hidden state of the model to a distribution over the vocabulary.",
+            "It stores the model’s parameters in memory.",
+            "It computes the attention weights.",
+            "It tokenises the input text."
+          ],
+          "correct": [0]
+        },
+        {
+          "id": "S15",
+          "text": "Which of these best describes “beam search” during text generation?",
+          "options": [
+            "It keeps track of the top-k most probable partial sequences and expands them.",
+            "It randomly samples the next token from the distribution.",
+            "It always selects the single most probable next token.",
+            "It generates all possible sequences and selects the longest one."
+          ],
+          "correct": [0]
+        },
+        {
+          "id": "S16",
+          "text": "What is “quantisation” in the context of deploying LLMs?",
+          "options": [
+            "Reducing the precision of model weights (e.g., from FP16 to INT8) to save memory and compute.",
+            "Increasing the number of parameters to improve accuracy.",
+            "Converting text into numerical tokens.",
+            "Splitting a model across multiple GPUs."
+          ],
+          "correct": [0]
+        },
+        {
+          "id": "S17",
+          "text": "Which statement about “LoRA” (Low-Rank Adaptation) is correct?",
+          "options": [
+            "It freezes the pre-trained weights and injects trainable low-rank matrices into layers.",
+            "It fine-tunes all parameters of the model on the target task.",
+            "It is a method for tokenising text.",
+            "It is a type of attention mechanism."
+          ],
+          "correct": [0]
+        },
+        {
+          "id": "S18",
+          "text": "What is the main purpose of a “KV cache” during autoregressive generation?",
+          "options": [
+            "To avoid recomputing key and value projections for previously generated tokens.",
+            "To store the model’s vocabulary.",
+            "To cache the input text before tokenisation.",
+            "To reduce the number of layers in the transformer."
+          ],
+          "correct": [0]
+        },
+        {
+          "id": "S19",
+          "text": "Which of these is a common evaluation metric for machine translation?",
+          "options": [
+            "BLEU score.",
+            "Mean squared error.",
+            "ROC-AUC.",
+            "F1 score."
+          ],
+          "correct": [0]
+        },
+        {
+          "id": "S20",
+          "text": "What does “domain adaptation” mean in machine learning?",
+          "options": [
+            "Adapting a model trained on a source domain to perform well on a different target domain.",
+            "Adapting the learning rate to the size of the dataset.",
+            "Adapting a classification model to a regression task.",
+            "Adapting a model to run on a different hardware platform."
+          ],
+          "correct": [0]
+        },
+        {
+          "id": "S21",
+          "text": "Which statement about “contrastive learning” is correct?",
+          "options": [
+            "It trains a model to pull similar examples together and push dissimilar examples apart in embedding space.",
+            "It trains a model by comparing its outputs to a reference model.",
+            "It is a type of reinforcement learning.",
+            "It requires labelled data for every class."
+          ],
+          "correct": [0]
+        },
+        {
+          "id": "S22",
+          "text": "What is the purpose of “gradient clipping”?",
+          "options": [
+            "To prevent gradients from becoming too large and destabilising training.",
+            "To remove small gradients that are not useful.",
+            "To clip the weights of the model to a fixed range.",
+            "To reduce the learning rate after each epoch."
+          ],
+          "correct": [0]
+        },
+        {
+          "id": "S23",
+          "text": "Which of these is an example of a “sequence-to-sequence” task?",
+          "options": [
+            "Machine translation from English to German.",
+            "Image classification into 1,000 categories.",
+            "Predicting a single continuous value from tabular data.",
+            "Clustering unlabelled documents."
+          ],
+          "correct": [0]
+        },
+        {
+          "id": "S24",
+          "text": "What does “masked language modelling” involve?",
+          "options": [
+            "Predicting masked tokens in a sequence using the surrounding context.",
+            "Generating the next token in a sequence.",
+            "Translating a sentence into a fixed-length vector.",
+            "Clustering words based on their embeddings."
+          ],
+          "correct": [0]
+        },
+        {
+          "id": "S25",
+          "text": "Which statement about “multi-head attention” is correct?",
+          "options": [
+            "It runs attention multiple times in parallel with different learned projections.",
+            "It attends to multiple sequences simultaneously.",
+            "It uses multiple attention layers stacked sequentially.",
+            "It computes attention only over the previous token."
+          ],
+          "correct": [0]
+        },
+        {
+          "id": "S26",
+          "text": "What is the main idea behind “knowledge distillation”?",
+          "options": [
+            "Training a smaller student model to mimic the outputs of a larger teacher model.",
+            "Extracting knowledge from a model by querying it with adversarial examples.",
+            "Compressing a model by removing all of its hidden layers.",
+            "Training a model on a smaller dataset to reduce overfitting."
+          ],
+          "correct": [0]
+        },
+        {
+          "id": "S27",
+          "text": "Which of these is a characteristic of “diffusion models” for image generation?",
+          "options": [
+            "They learn to reverse a gradual noising process to generate images.",
+            "They generate images by sampling from a single Gaussian distribution.",
+            "They require paired text-image data for unconditional generation.",
+            "They cannot be conditioned on text prompts."
+          ],
+          "correct": [0]
+        },
+        {
+          "id": "S28",
+          "text": "What is “prompt engineering”?",
+          "options": [
+            "The practice of designing inputs (prompts) to guide an LLM toward desired outputs.",
+            "The process of training an LLM from scratch.",
+            "The process of deploying an LLM to a web server.",
+            "The process of tokenising text for an LLM."
+          ],
+          "correct": [0]
+        },
+        {
+          "id": "S29",
+          "text": "Which statement about “mixture-of-experts” (MoE) architectures is correct?",
+          "options": [
+            "They use multiple expert sub-networks and a gating mechanism to route inputs to a subset of experts.",
+            "They are a type of ensemble where every expert processes every input.",
+            "They are a method for combining multiple datasets into one.",
+            "They are a type of attention mechanism."
+          ],
+          "correct": [0]
+        },
+        {
+          "id": "S30",
+          "text": "What is “alignment” in the context of AI safety?",
+          "options": [
+            "The process of ensuring that an AI system’s behaviour matches human intentions and values.",
+            "The process of aligning the weights of two neural networks.",
+            "The process of aligning text and image embeddings in a multimodal model.",
+            "The process of aligning the training and test distributions."
+          ],
+          "correct": [0]
+        }
+      ]
+    },
+    {
+      "name": "Advanced",
+      "questions": [
+        {
+          "id": "AD01",
+          "text": "Which statement about the scaled dot-product attention formula is correct?",
+          "options": [
+            "It computes softmax(QK^T / √d_k) V, where d_k is the dimension of the key vectors.",
+            "It computes softmax(QK^T) V without any scaling factor.",
+            "It computes QK^T V directly, without softmax.",
+            "It computes softmax(Q + K) V, where d_k is the dimension of the query vectors."
+          ],
+          "correct": [0]
+        },
+        {
+          "id": "AD02",
+          "text": "What is the purpose of the √d_k scaling factor in scaled dot-product attention?",
+          "options": [
+            "To prevent the dot products from growing too large in magnitude for large d_k, which would saturate the softmax.",
+            "To increase the expressiveness of the attention mechanism.",
+            "To reduce the number of parameters in the attention layer.",
+            "To ensure that attention weights sum to 1."
+          ],
+          "correct": [0]
+        },
+        {
+          "id": "AD03",
+          "text": "Which of these best describes the “kernel trick” in Support Vector Machines?",
+          "options": [
+            "It allows SVMs to operate in a high-dimensional feature space without explicitly computing the coordinates of the data in that space.",
+            "It reduces the number of support vectors required for classification.",
+            "It converts a regression problem into a classification problem.",
+            "It replaces the SVM loss with a neural-network loss."
+          ],
+          "correct": [0]
+        },
+        {
+          "id": "AD04",
+          "text": "What is the main idea behind “batch normalisation” at inference time?",
+          "options": [
+            "It uses running estimates of mean and variance accumulated during training.",
+            "It normalises each test batch independently using that batch’s statistics.",
+            "It disables normalisation entirely at inference time.",
+            "It uses the statistics of the first training batch for all inference batches."
+          ],
+          "correct": [0]
+        },
+        {
+          "id": "AD05",
+          "text": "Which statement about “gradient checkpointing” is correct?",
+          "options": [
+            "It trades compute for memory by recomputing intermediate activations during the backward pass.",
+            "It stores all intermediate activations during the forward pass to avoid recomputation.",
+            "It clips gradients to prevent exploding gradients.",
+            "It checkpoints the model weights after each epoch."
+          ],
+          "correct": [0]
+        },
+        {
+          "id": "AD06",
+          "text": "What does “mixup” data augmentation do?",
+          "options": [
+            "It creates convex combinations of pairs of inputs and their labels.",
+            "It randomly crops and flips images.",
+            "It replaces random tokens with [MASK].",
+            "It adds Gaussian noise to the input features."
+          ],
+          "correct": [0]
+        },
+        {
+          "id": "AD07",
+          "text": "Which of these is a key property of the “softmax” function?",
+          "options": [
+            "It converts a vector of real numbers into a probability distribution that sums to 1.",
+            "It outputs values between -1 and 1.",
+            "It is invariant to adding a constant to all inputs.",
+            "It is a linear function."
+          ],
+          "correct": [0]
+        },
+        {
+          "id": "AD08",
+          "text": "What is the “reparameterisation trick” used for in variational autoencoders (VAEs)?",
+          "options": [
+            "It allows gradients to be backpropagated through a stochastic sampling operation.",
+            "It reparameterises the decoder network to have fewer layers.",
+            "It removes the need for a reconstruction loss.",
+            "It converts the VAE into a GAN."
+          ],
+          "correct": [0]
+        },
+        {
+          "id": "AD09",
+          "text": "Which statement about “Layer Normalisation” is correct?",
+          "options": [
+            "It normalises across the feature dimension for each individual example.",
+            "It normalises across the batch dimension for each feature.",
+            "It is identical to batch normalisation.",
+            "It can only be used in convolutional networks."
+          ],
+          "correct": [0]
+        },
+        {
+          "id": "AD10",
+          "text": "What is the main purpose of “activation checkpointing” in large-model training?",
+          "options": [
+            "To reduce memory usage by recomputing activations during the backward pass.",
+            "To increase the learning rate.",
+            "To prevent overfitting.",
+            "To speed up inference."
+          ],
+          "correct": [0]
+        },
+        {
+          "id": "AD11",
+          "text": "Which of these best describes “Q-learning” in reinforcement learning?",
+          "options": [
+            "It learns a action-value function Q(s,a) without requiring a model of the environment.",
+            "It learns a policy directly by gradient ascent on expected reward.",
+            "It requires a differentiable model of the environment.",
+            "It can only be applied to continuous action spaces."
+          ],
+          "correct": [0]
+        },
+        {
+          "id": "AD12",
+          "text": "What is the “exploration–exploitation” trade-off in reinforcement learning?",
+          "options": [
+            "Balancing trying new actions to discover better policies against using known good actions to maximise reward.",
+            "Balancing the size of the replay buffer against the batch size.",
+            "Balancing the learning rate against the discount factor.",
+            "Balancing the number of layers against the number of parameters."
+          ],
+          "correct": [0]
+        },
+        {
+          "id": "AD13",
+          "text": "Which statement about “policy gradient” methods is correct?",
+          "options": [
+            "They directly optimise the policy parameters to maximise expected return using gradient ascent.",
+            "They learn a value function and derive a policy from it.",
+            "They require a differentiable reward function.",
+            "They can only be used in discrete action spaces."
+          ],
+          "correct": [0]
+        },
+        {
+          "id": "AD14",
+          "text": "What is the purpose of a “target network” in deep Q-learning?",
+          "options": [
+            "To provide stable target Q-values during training by periodically copying the online network.",
+            "To compute the loss function.",
+            "To store the replay buffer.",
+            "To normalise the rewards."
+          ],
+          "correct": [0]
+        },
+        {
+          "id": "AD15",
+          "text": "Which of these is a characteristic of “generative adversarial networks” (GANs)?",
+          "options": [
+            "They train a generator and a discriminator in a minimax game.",
+            "They generate samples by reversing a diffusion process.",
+            "They use variational inference to approximate the posterior.",
+            "They require no adversarial training."
+          ],
+          "correct": [0]
+        },
+        {
+          "id": "AD16",
+          "text": "What is the “evidence lower bound” (ELBO) used for in variational inference?",
+          "options": [
+            "It provides a tractable lower bound on the log marginal likelihood that can be maximised.",
+            "It is the exact log-likelihood of the data.",
+            "It is a regularisation term added to the VAE loss.",
+            "It is the reconstruction error of an autoencoder."
+          ],
+          "correct": [0]
+        },
+        {
+          "id": "AD17",
+          "text": "Which statement about “normalising flows” is correct?",
+          "options": [
+            "They use invertible transformations to map a simple distribution to a complex one, allowing exact likelihood computation.",
+            "They use adversarial training to generate samples.",
+            "They approximate the posterior with a mean-field assumption.",
+            "They are a type of recurrent network."
+          ],
+          "correct": [0]
+        },
+        {
+          "id": "AD18",
+          "text": "What is the main idea behind “contrastive predictive coding” (CPC)?",
+          "options": [
+            "It learns representations by predicting future latent states and using contrastive loss to distinguish true futures from negatives.",
+            "It predicts the next token in a sequence using a language-model head.",
+            "It clusters data points using k-means.",
+            "It trains a discriminator to distinguish real from generated images."
+          ],
+          "correct": [0]
+        },
+        {
+          "id": "AD19",
+          "text": "Which of these best describes a “sparse autoencoder”?",
+          "options": [
+            "An autoencoder whose hidden layer is encouraged to have sparse activations.",
+            "An autoencoder that removes random input features.",
+            "An autoencoder with no hidden layer.",
+            "An autoencoder trained with adversarial loss."
+          ],
+          "correct": [0]
+        },
+        {
+          "id": "AD20",
+          "text": "What is the “bias–variance decomposition” of expected prediction error?",
+          "options": [
+            "It decomposes the error into squared bias, variance, and irreducible noise.",
+            "It decomposes the error into training error and test error.",
+            "It decomposes the error into precision and recall.",
+            "It decomposes the error into the number of parameters and the learning rate."
+          ],
+          "correct": [0]
+        },
+        {
+          "id": "AD21",
+          "text": "Which statement about “PAC learning” is correct?",
+          "options": [
+            "It provides a theoretical framework for bounding the generalisation error of a learning algorithm.",
+            "It is a practical algorithm for training neural networks.",
+            "It is a method for clustering high-dimensional data.",
+            "It is a type of reinforcement learning."
+          ],
+          "correct": [0]
+        },
+        {
+          "id": "AD22",
+          "text": "What is the “no free lunch” theorem in machine learning?",
+          "options": [
+            "It states that no single learning algorithm is universally superior for all possible problems and data distributions.",
+            "It states that neural networks always outperform other algorithms.",
+            "It states that the loss function must be convex for gradient descent to work.",
+            "It states that the test error is always lower than the training error."
+          ],
+          "correct": [0]
+        },
+        {
+          "id": "AD23",
+          "text": "Which of these is a characteristic of “graph neural networks” (GNNs)?",
+          "options": [
+            "They operate on graph-structured data by aggregating information from neighbouring nodes.",
+            "They can only process images.",
+            "They require the graph to be a tree.",
+            "They cannot handle node features."
+          ],
+          "correct": [0]
+        },
+        {
+          "id": "AD24",
+          "text": "What is the main idea behind “meta-learning” (learning to learn)?",
+          "options": [
+            "It trains a model on a distribution of tasks so that it can quickly adapt to new tasks with few examples.",
+            "It trains a model to predict its own hyperparameters.",
+            "It trains a model using metadata about the dataset.",
+            "It trains a model with a meta-loss that combines multiple losses."
+          ],
+          "correct": [0]
+        },
+        {
+          "id": "AD25",
+          "text": "Which statement about “federated learning” is correct?",
+          "options": [
+            "It trains a model across multiple decentralised devices without sharing raw data.",
+            "It trains a model on a single device with a very large dataset.",
+            "It trains a model using data from multiple sources that are all stored in one location.",
+            "It trains a model by federating multiple models into one."
+          ],
+          "correct": [0]
+        },
+        {
+          "id": "AD26",
+          "text": "What is “differential privacy” used for in machine learning?",
+          "options": [
+            "It provides a mathematical guarantee that the output of an algorithm does not reveal too much about any single individual in the training data.",
+            "It ensures that all individuals in the dataset are treated equally by the model.",
+            "It removes all sensitive attributes from the dataset.",
+            "It encrypts the model weights."
+          ],
+          "correct": [0]
+        },
+        {
+          "id": "AD27",
+          "text": "Which of these is an example of an “adversarial attack” on a neural network?",
+          "options": [
+            "Adding small, carefully crafted perturbations to an input to cause misclassification.",
+            "Training the network on a larger dataset.",
+            "Increasing the number of layers in the network.",
+            "Using a different optimiser during training."
+          ],
+          "correct": [0]
+        },
+        {
+          "id": "AD28",
+          "text": "What is “adversarial training” used for?",
+          "options": [
+            "It trains a model on adversarial examples to improve its robustness against such attacks.",
+            "It trains a generator and discriminator in a minimax game.",
+            "It trains a model using reinforcement learning.",
+            "It trains a model with a adversarial loss between two networks."
+          ],
+          "correct": [0]
+        },
+        {
+          "id": "AD29",
+          "text": "Which statement about “causal inference” in machine learning is correct?",
+          "options": [
+            "It aims to estimate the effect of an intervention, distinguishing correlation from causation.",
+            "It predicts the next value in a time series.",
+            "It clusters data based on causal relationships.",
+            "It is a type of unsupervised learning."
+          ],
+          "correct": [0]
+        },
+        {
+          "id": "AD30",
+          "text": "What is the “double descent” phenomenon?",
+          "options": [
+            "Test error can decrease again as model complexity increases beyond the interpolation threshold.",
+            "Training error always decreases monotonically with model complexity.",
+            "Test error always increases monotonically with model complexity.",
+            "The loss function has two distinct global minima."
+          ],
+          "correct": [0]
+        }
+      ]
+    },
+    {
+      "name": "Professional",
+      "questions": [
+        {
+          "id": "P01",
+          "text": "Which statement about the “scaling laws” for neural language models is correct?",
+          "options": [
+            "Model performance improves predictably as a power law with model size, dataset size, and compute, over a wide range.",
+            "Performance improves linearly with model size without any diminishing returns.",
+            "Scaling laws apply only to computer-vision models.",
+            "Scaling laws guarantee that a larger model will always generalise better to out-of-distribution data."
+          ],
+          "correct": [0]
+        },
+        {
+          "id": "P02",
+          "text": "What is the main idea behind “RLHF” in training LLMs?",
+          "options": [
+            "It fine-tunes a pre-trained model using a reward model trained on human preference comparisons.",
+            "It trains a model from scratch using human-labelled demonstrations.",
+            "It uses reinforcement learning to maximise the likelihood of the training data.",
+            "It replaces the need for supervised fine-tuning entirely."
+          ],
+          "correct": [0]
+        },
+        {
+          "id": "P03",
+          "text": "Which of these best describes “Direct Preference Optimisation” (DPO)?",
+          "options": [
+            "It optimises a policy directly on preference data without training a separate reward model.",
+            "It trains a reward model and then uses PPO to optimise the policy.",
+            "It uses supervised learning on human demonstrations.",
+            "It is a method for tokenising text."
+          ],
+          "correct": [0]
+        },
+        {
+          "id": "P04",
+          "text": "What is the purpose of a “reward model” in RLHF?",
+          "options": [
+            "It assigns a scalar score to a model output, approximating human preferences.",
+            "It computes the language-modelling loss.",
+            "It generates the next token during sampling.",
+            "It stores the human preference dataset."
+          ],
+          "correct": [0]
+        },
+        {
+          "id": "P05",
+          "text": "Which statement about “PPO” (Proximal Policy Optimisation) is correct?",
+          "options": [
+            "It is a policy-gradient method that constrains the policy update to avoid large destructive changes.",
+            "It is a value-based method that learns a Q-function.",
+            "It is a supervised learning algorithm for classification.",
+            "It is a method for compressing neural networks."
+          ],
+          "correct": [0]
+        },
+        {
+          "id": "P06",
+          "text": "What is “constitutional AI”?",
+          "options": [
+            "A training approach where the model critiques and revises its own outputs according to a set of principles, reducing reliance on human labels.",
+            "A method for training a model to follow a national constitution.",
+            "A type of reinforcement learning from human feedback.",
+            "A technique for generating adversarial examples."
+          ],
+          "correct": [0]
+        },
+        {
+          "id": "P07",
+          "text": "Which of these is a common cause of “hallucination” in LLMs?",
+          "options": [
+            "The model generates fluent text based on patterns in training data without grounding in verifiable facts.",
+            "The model has too few parameters.",
+            "The model is trained on too much data.",
+            "The model uses a temperature of zero."
+          ],
+          "correct": [0]
+        },
+        {
+          "id": "P08",
+          "text": "What is “retrieval-augmented generation” (RAG)?",
+          "options": [
+            "It combines a retriever that fetches relevant documents with a generator LLM to produce grounded responses.",
+            "It generates documents by retrieving them from a database.",
+            "It trains a model to memorise a retrieval corpus.",
+            "It is a method for fine-tuning LLMs on question-answer pairs."
+          ],
+          "correct": [0]
+        },
+        {
+          "id": "P09",
+          "text": "Which statement about “vector databases” is correct?",
+          "options": [
+            "They store embeddings and support efficient similarity search over high-dimensional vectors.",
+            "They are relational databases optimised for tabular data.",
+            "They store only text documents, not numerical vectors.",
+            "They are used only for training LLMs, not for inference."
+          ],
+          "correct": [0]
+        },
+        {
+          "id": "P10",
+          "text": "What is the “context window” of an LLM?",
+          "options": [
+            "The maximum number of tokens the model can attend to when generating a response.",
+            "The number of layers in the transformer.",
+            "The size of the model’s vocabulary.",
+            "The number of training examples seen in one epoch."
+          ],
+          "correct": [0]
+        },
+        {
+          "id": "P11",
+          "text": "Which of these best describes “speculative decoding” for faster LLM inference?",
+          "options": [
+            "It uses a smaller draft model to propose several tokens, which the larger model verifies in parallel.",
+            "It generates tokens one by one with a larger model only.",
+            "It reduces the precision of the weights to speed up inference.",
+            "It caches the entire output sequence for repeated prompts."
+          ],
+          "correct": [0]
+        },
+        {
+          "id": "P12",
+          "text": "What is “continuous batching” in LLM serving?",
+          "options": [
+            "It dynamically adds and removes requests from a batch as they arrive and complete, improving GPU utilisation.",
+            "It waits for a fixed number of requests before processing them together.",
+            "It splits a single request across multiple GPUs.",
+            "It batches the training data into continuous streams."
+          ],
+          "correct": [0]
+        },
+        {
+          "id": "P13",
+          "text": "Which statement about “model parallelism” is correct?",
+          "options": [
+            "It splits a single model’s layers or parameters across multiple devices.",
+            "It splits the training data across multiple devices.",
+            "It trains multiple independent models on different datasets.",
+            "It is the same as data parallelism."
+          ],
+          "correct": [0]
+        },
+        {
+          "id": "P14",
+          "text": "What is “FSDP” (Fully Sharded Data Parallel)?",
+          "options": [
+            "It shards model parameters, gradients, and optimiser states across GPUs to reduce memory usage.",
+            "It replicates the full model on every GPU and splits the data.",
+            "It shards the input data across GPUs without sharding the model.",
+            "It is a method for quantising model weights."
+          ],
+          "correct": [0]
+        },
+        {
+          "id": "P15",
+          "text": "Which of these is a common challenge when deploying LLMs in production?",
+          "options": [
+            "High latency and memory requirements for autoregressive generation.",
+            "The inability to fine-tune the model.",
+            "The lack of any available evaluation metrics.",
+            "The impossibility of batching requests."
+          ],
+          "correct": [0]
+        },
+        {
+          "id": "P16",
+          "text": "What is “LLM-as-a-judge” evaluation?",
+          "options": [
+            "Using a strong LLM to score or compare the outputs of another LLM according to a rubric.",
+            "Using a human annotator to evaluate every model output.",
+            "Evaluating an LLM by its training loss.",
+            "Using a small model to evaluate a large model."
+          ],
+          "correct": [0]
+        },
+        {
+          "id": "P17",
+          "text": "Which statement about “position bias” in LLM-as-a-judge evaluation is correct?",
+          "options": [
+            "Judges may favour the first or last option in a pairwise comparison, so order should be randomised.",
+            "Judges are always unbiased regardless of option order.",
+            "Position bias only affects classification tasks, not generation tasks.",
+            "Position bias can be eliminated by using a larger judge model."
+          ],
+          "correct": [0]
+        },
+        {
+          "id": "P18",
+          "text": "What is “verbosity bias” in LLM evaluation?",
+          "options": [
+            "The tendency of judges to prefer longer responses even when they are not more accurate.",
+            "The tendency of judges to prefer shorter responses.",
+            "The tendency of models to generate verbose outputs regardless of the prompt.",
+            "The tendency of evaluators to use too many metrics."
+          ],
+          "correct": [0]
+        },
+        {
+          "id": "P19",
+          "text": "Which of these is a technique for “red-teaming” an LLM?",
+          "options": [
+            "Systematically probing the model with adversarial prompts to identify harmful or unsafe behaviours.",
+            "Training the model on a red-team dataset.",
+            "Evaluating the model only on benign prompts.",
+            "Reducing the model’s temperature to zero."
+          ],
+          "correct": [0]
+        },
+        {
+          "id": "P20",
+          "text": "What is “prompt injection” in the context of LLM applications?",
+          "options": [
+            "An attack where malicious text in the input causes the model to ignore its original instructions.",
+            "A technique for injecting additional context into a prompt to improve accuracy.",
+            "A method for fine-tuning LLMs on injection data.",
+            "A way to compress prompts to reduce token count."
+          ],
+          "correct": [0]
+        },
+        {
+          "id": "P21",
+          "text": "Which statement about “guardrails” for LLM applications is correct?",
+          "options": [
+            "They are filters or constraints applied to inputs and outputs to prevent unsafe or off-topic behaviour.",
+            "They are hardware components that accelerate LLM inference.",
+            "They are a type of fine-tuning that makes the model always refuse harmful requests.",
+            "They are a method for tokenising text."
+          ],
+          "correct": [0]
+        },
+        {
+          "id": "P22",
+          "text": "What is “tool use” or “function calling” in LLMs?",
+          "options": [
+            "The model can invoke external functions or APIs by generating structured calls with appropriate arguments.",
+            "The model uses a calculator internally to perform arithmetic.",
+            "The model calls a human operator for help.",
+            "The model uses a tool to tokenise text."
+          ],
+          "correct": [0]
+        },
+        {
+          "id": "P23",
+          "text": "Which of these is a key consideration for “LLM observability” in production?",
+          "options": [
+            "Logging inputs, outputs, latency, token usage, and safety events for monitoring and debugging.",
+            "Storing only the model weights for reproducibility.",
+            "Ignoring user inputs to protect privacy.",
+            "Disabling logging to reduce latency."
+          ],
+          "correct": [0]
+        },
+        {
+          "id": "P24",
+          "text": "What is “A/B testing” used for in LLM deployment?",
+          "options": [
+            "Comparing two model versions or prompts on real user traffic to measure which performs better.",
+            "Testing the model on a fixed benchmark dataset.",
+            "Testing the model’s robustness to adversarial attacks.",
+            "Comparing the training loss of two models."
+          ],
+          "correct": [0]
+        },
+        {
+          "id": "P25",
+          "text": "Which statement about “catastrophic forgetting” is correct?",
+          "options": [
+            "Fine-tuning a model on a new task can degrade its performance on previously learned tasks.",
+            "A model forgets its training data immediately after training.",
+            "A model cannot learn a new task without forgetting its initialisation.",
+            "Catastrophic forgetting only occurs in reinforcement learning."
+          ],
+          "correct": [0]
+        },
+        {
+          "id": "P26",
+          "text": "What is “elastic weight consolidation” (EWC) used for?",
+          "options": [
+            "It slows down learning on weights that are important for previously learned tasks to mitigate catastrophic forgetting.",
+            "It compresses a model by removing unimportant weights.",
+            "It accelerates fine-tuning by increasing the learning rate.",
+            "It is a method for quantising model weights."
+          ],
+          "correct": [0]
+        },
+        {
+          "id": "P27",
+          "text": "Which of these is a characteristic of “instruction tuning”?",
+          "options": [
+            "Fine-tuning a language model on a diverse set of tasks described via instructions to improve zero-shot generalisation.",
+            "Training a model to follow a single instruction repeatedly.",
+            "Tuning the learning rate according to the instruction length.",
+            "Training a model only on question-answering pairs."
+          ],
+          "correct": [0]
+        },
+        {
+          "id": "P28",
+          "text": "What is “chain-of-thought” prompting?",
+          "options": [
+            "Prompting the model to produce intermediate reasoning steps before giving a final answer, improving complex reasoning.",
+            "Prompting the model to output a chain of related facts.",
+            "Using a chain of models to generate a response.",
+            "Fine-tuning the model on chain-of-thought data."
+          ],
+          "correct": [0]
+        },
+        {
+          "id": "P29",
+          "text": "Which statement about “model merging” is correct?",
+          "options": [
+            "It combines the weights of multiple fine-tuned models to create a single model with combined capabilities.",
+            "It merges multiple datasets into one for training.",
+            "It merges multiple prompts into one.",
+            "It merges multiple tokenisers into one."
+          ],
+          "correct": [0]
+        },
+        {
+          "id": "P30",
+          "text": "What is “quantisation-aware training” (QAT)?",
+          "options": [
+            "It simulates quantisation during training so the model can adapt to low-precision arithmetic.",
+            "It quantises the model only after training, without any adaptation.",
+            "It trains a model using a quantised loss function.",
+            "It reduces the number of training epochs by quantising the gradients."
+          ],
+          "correct": [0]
+        }
+      ]
+    },
+    {
+      "name": "Expert",
+      "questions": [
+        {
+          "id": "E01",
+          "text": "Which statement about the “inductive bias” of transformers compared with convolutional networks is correct?",
+          "options": [
+            "Transformers have a weaker inductive bias toward local spatial structure, relying more on data to learn such patterns.",
+            "Transformers have a stronger inductive bias toward translation invariance than CNNs.",
+            "Transformers cannot learn spatial patterns without convolutional layers.",
+            "CNNs have no inductive bias, while transformers have a strong one."
+          ],
+          "correct": [0]
+        },
+        {
+          "id": "E02",
+          "text": "What is the “lottery ticket hypothesis”?",
+          "options": [
+            "Dense neural networks contain sparse subnetworks that, when trained in isolation from the same initialisation, can match the full network’s performance.",
+            "The performance of a neural network is determined entirely by the learning rate.",
+            "A random ticket in a lottery can predict the optimal hyperparameters.",
+            "Pruning a network always improves its performance."
+          ],
+          "correct": [0]
+        },
+        {
+          "id": "E03",
+          "text": "Which of these best describes “grokking” in neural networks?",
+          "options": [
+            "A phenomenon where a model suddenly generalises long after training loss has reached near-zero, sometimes after many epochs.",
+            "A method for accelerating training by increasing the batch size.",
+            "A type of regularisation that prevents overfitting.",
+            "The process of memorising the training set."
+          ],
+          "correct": [0]
+        },
+        {
+          "id": "E04",
+          "text": "What is “neural tangent kernel” (NTK) theory used for?",
+          "options": [
+            "It provides a theoretical framework for analysing the training dynamics of wide neural networks by relating them to kernel methods.",
+            "It is a practical algorithm for training very deep networks.",
+            "It is a method for compressing neural networks.",
+            "It is a type of attention mechanism."
+          ],
+          "correct": [0]
+        },
+        {
+          "id": "E05",
+          "text": "Which statement about “implicit regularisation” in overparameterised networks is correct?",
+          "options": [
+            "Gradient descent tends to find solutions with certain properties (e.g., low norm) even without explicit regularisation.",
+            "Overparameterised networks cannot generalise without explicit regularisation.",
+            "Implicit regularisation is the same as weight decay.",
+            "Implicit regularisation only occurs in linear models."
+          ],
+          "correct": [0]
+        },
+        {
+          "id": "E06",
+          "text": "What is the “neural collapse” phenomenon?",
+          "options": [
+            "In the terminal phase of training, last-layer features of each class collapse to their class means, and class means form a simplex equiangular tight frame.",
+            "A network collapses to a trivial solution that predicts the same class for all inputs.",
+            "The training loss collapses to zero immediately.",
+            "The number of parameters collapses during pruning."
+          ],
+          "correct": [0]
+        },
+        {
+          "id": "E07",
+          "text": "Which of these is a key idea behind “self-attention” being able to model long-range dependencies?",
+          "options": [
+            "Each token can attend to every other token in a single layer, providing a direct path for information flow.",
+            "Self-attention uses recurrent connections to propagate information over time.",
+            "Self-attention uses convolutional kernels of increasing size.",
+            "Self-attention relies on positional encodings to encode long-range dependencies."
+          ],
+          "correct": [0]
+        },
+        {
+          "id": "E08",
+          "text": "What is “rotary position embedding” (RoPE) used for in transformers?",
+          "options": [
+            "It encodes positional information by rotating query and key vectors, allowing relative position modelling.",
+            "It rotates the input images for data augmentation.",
+            "It rotates the weights of the model during training.",
+            "It is a method for tokenising text."
+          ],
+          "correct": [0]
+        },
+        {
+          "id": "E09",
+          "text": "Which statement about “grouped-query attention” (GQA) is correct?",
+          "options": [
+            "It shares key and value heads among groups of query heads to reduce memory and compute.",
+            "It groups multiple queries into a single attention operation.",
+            "It uses a separate attention head for each group of tokens.",
+            "It is a method for quantising attention weights."
+          ],
+          "correct": [0]
+        },
+        {
+          "id": "E10",
+          "text": "What is “flash attention”?",
+          "options": [
+            "An IO-aware exact attention algorithm that reduces memory reads/writes by tiling and recomputation.",
+            "A method for approximating attention with random features.",
+            "A technique for pruning attention heads.",
+            "A type of positional encoding."
+          ],
+          "correct": [0]
+        },
+        {
+          "id": "E11",
+          "text": "Which of these best describes “speculative sampling” for LLM inference?",
+          "options": [
+            "A draft model generates candidate tokens, and the target model verifies them in parallel, preserving the target distribution.",
+            "The model samples multiple tokens at once without verification.",
+            "The model samples from a speculative distribution that may be biased.",
+            "The model uses a smaller vocabulary for faster sampling."
+          ],
+          "correct": [0]
+        },
+        {
+          "id": "E12",
+          "text": "What is “medusa” decoding?",
+          "options": [
+            "A technique that adds multiple decoding heads to predict several future tokens in parallel, accelerating generation.",
+            "A method for pruning attention heads.",
+            "A type of speculative decoding that uses a draft model.",
+            "A technique for quantising the KV cache."
+          ],
+          "correct": [0]
+        },
+        {
+          "id": "E13",
+          "text": "Which statement about “mixture-of-experts” (MoE) routing is correct?",
+          "options": [
+            "A gating network selects a sparse subset of experts for each token, allowing large parameter counts with manageable compute.",
+            "Every expert processes every token, so compute scales with the number of experts.",
+            "Routing is fixed and does not depend on the input.",
+            "MoE models cannot be trained with backpropagation."
+          ],
+          "correct": [0]
+        },
+        {
+          "id": "E14",
+          "text": "What is the “capacity factor” in MoE training?",
+          "options": [
+            "It controls the maximum number of tokens that each expert can process, affecting load balancing and dropped tokens.",
+            "It controls the number of experts in the model.",
+            "It controls the learning rate of the gating network.",
+            "It controls the dimensionality of the expert outputs."
+          ],
+          "correct": [0]
+        },
+        {
+          "id": "E15",
+          "text": "Which of these is a challenge in training very large MoE models?",
+          "options": [
+            "Load imbalance across experts and communication overhead in distributed settings.",
+            "The lack of any gating mechanism.",
+            "The inability to use gradient descent.",
+            "The impossibility of scaling the number of experts."
+          ],
+          "correct": [0]
+        },
+        {
+          "id": "E16",
+          "text": "What is “RLHF” with “KL penalty” used for?",
+          "options": [
+            "It constrains the fine-tuned policy to stay close to the original model, preventing degenerate solutions.",
+            "It penalises the model for generating long responses.",
+            "It penalises the model for using too many tokens.",
+            "It is a method for quantising the model."
+          ],
+          "correct": [0]
+        },
+        {
+          "id": "E17",
+          "text": "Which statement about “reward hacking” in RLHF is correct?",
+          "options": [
+            "The policy exploits flaws in the reward model to achieve high reward without improving true quality.",
+            "The reward model is hacked by adversarial prompts.",
+            "The policy is trained to hack the reward model’s weights.",
+            "Reward hacking is impossible when using PPO."
+          ],
+          "correct": [0]
+        },
+        {
+          "id": "E18",
+          "text": "What is “process reward modelling” (PRM) in the context of LLM reasoning?",
+          "options": [
+            "It provides rewards for intermediate reasoning steps, not just the final answer, to improve multi-step reasoning.",
+            "It rewards the model based on the number of tokens generated.",
+            "It rewards the model for producing a final answer without reasoning.",
+            "It is a method for tokenising reasoning traces."
+          ],
+          "correct": [0]
+        },
+        {
+          "id": "E19",
+          "text": "Which of these best describes “test-time compute scaling” for LLMs?",
+          "options": [
+            "Allocating more computation during inference (e.g., sampling multiple candidates or longer reasoning) to improve performance.",
+            "Increasing the number of parameters during inference.",
+            "Scaling the batch size during training.",
+            "Scaling the learning rate during fine-tuning."
+          ],
+          "correct": [0]
+        },
+        {
+          "id": "E20",
+          "text": "What is “self-consistency” decoding?",
+          "options": [
+            "Sampling multiple reasoning paths and selecting the most consistent final answer by majority vote.",
+            "Enforcing consistency between the model’s hidden states across layers.",
+            "Training the model to produce consistent outputs for paraphrased inputs.",
+            "Using a single deterministic decoding path."
+          ],
+          "correct": [0]
+        },
+        {
+          "id": "E21",
+          "text": "Which statement about “mechanistic interpretability” is correct?",
+          "options": [
+            "It aims to reverse-engineer the internal computations of neural networks into human-understandable algorithms.",
+            "It focuses on evaluating model accuracy on benchmarks.",
+            "It is a method for pruning neural networks.",
+            "It is a type of reinforcement learning."
+          ],
+          "correct": [0]
+        },
+        {
+          "id": "E22",
+          "text": "What is a “sparse autoencoder” used for in mechanistic interpretability?",
+          "options": [
+            "It decomposes neural-network activations into sparse, interpretable features.",
+            "It compresses the model weights for deployment.",
+            "It generates adversarial examples.",
+            "It trains a model to predict the next token."
+          ],
+          "correct": [0]
+        },
+        {
+          "id": "E23",
+          "text": "Which of these is a “superposition” phenomenon in neural representations?",
+          "options": [
+            "Models represent more features than there are neurons by using nearly orthogonal directions in activation space.",
+            "Models represent each feature in a separate, dedicated neuron.",
+            "Models use the same neuron for all features.",
+            "Models cannot represent features in high-dimensional spaces."
+          ],
+          "correct": [0]
+        },
+        {
+          "id": "E24",
+          "text": "What is “activation patching” used for in interpretability research?",
+          "options": [
+            "It replaces activations from one run with activations from another to isolate the causal effect of specific components.",
+            "It patches the model’s weights to fix bugs.",
+            "It patches the tokeniser to handle new tokens.",
+            "It patches the loss function to improve training."
+          ],
+          "correct": [0]
+        },
+        {
+          "id": "E25",
+          "text": "Which statement about “causal tracing” in LLMs is correct?",
+          "options": [
+            "It corrupts parts of the input and restores hidden states to identify which components are causally responsible for a behaviour.",
+            "It traces the causal graph of the training data.",
+            "It traces the gradient flow through the network.",
+            "It is a method for tracing the model’s lineage."
+          ],
+          "correct": [0]
+        },
+        {
+          "id": "E26",
+          "text": "What is “alignment tax” in AI safety?",
+          "options": [
+            "The potential degradation in capability or performance when a model is trained to be more aligned or safe.",
+            "The computational cost of aligning the model’s weights.",
+            "The tax imposed on companies that deploy unsafe models.",
+            "The cost of labelling alignment data."
+          ],
+          "correct": [0]
+        },
+        {
+          "id": "E27",
+          "text": "Which of these best describes “scalable oversight”?",
+          "options": [
+            "Methods for supervising AI systems that may be more capable than their human supervisors on certain tasks.",
+            "The process of scaling up the number of human supervisors.",
+            "The process of scaling the model’s context window.",
+            "The process of scaling the training dataset."
+          ],
+          "correct": [0]
+        },
+        {
+          "id": "E28",
+          "text": "What is “debate” as an AI safety approach?",
+          "options": [
+            "Two AI agents argue opposing sides of a question in front of a human judge to improve the verifiability of answers.",
+            "A method for training a model to argue with itself.",
+            "A technique for generating adversarial examples.",
+            "A method for evaluating model accuracy through debate."
+          ],
+          "correct": [0]
+        },
+        {
+          "id": "E29",
+          "text": "Which statement about “corrigibility” in AI alignment is correct?",
+          "options": [
+            "A corrigible AI system can be corrected or shut down by its operators without resisting.",
+            "A corrigible AI system always follows the user’s instructions literally.",
+            "A corrigible AI system cannot be modified after deployment.",
+            "Corrigibility is a property of the training data."
+          ],
+          "correct": [0]
+        },
+        {
+          "id": "E30",
+          "text": "What is “gradient-based meta-learning” (e.g., MAML) designed to do?",
+          "options": [
+            "It learns an initialisation of model parameters that can be quickly adapted to new tasks with a small number of gradient steps.",
+            "It learns a meta-loss that combines multiple task losses.",
+            "It learns a shared feature extractor that is frozen for all tasks.",
+            "It learns a separate model for each task without sharing information."
+          ],
+          "correct": [0]
+        }
+      ]
+    }
+  ]
+}

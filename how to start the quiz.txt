@@ -1,0 +1,16 @@
+ How the adaptive logic works
+
+Start at Beginner. 10 questions are randomly selected from the 30 Beginner questions.
+
+
+Answer one question at a time. Select any number of checkboxes (1–6), then press Submit.
+
+Thresholds are checked after every answer:
+
+5 wrong → stop. You are labelled with the current tier.
+
+4 correct → advance. If there is a next tier, the quiz moves to it with a fresh set of 10 questions. If you are already at Expert, the quiz ends with Expert.
+
+No repeated questions within a run, because each tier’s 30-question pool is shuffled and only 10 are used.
+
+Repeated runs will draw different questions from the 30-question pools, so the quiz does not become memorisable.

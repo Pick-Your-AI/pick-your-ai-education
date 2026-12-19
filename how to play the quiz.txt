@@ -1,0 +1,8 @@
+How to run
+Save the JSON as questions.json.
+
+Save the HTML as quiz.html in the same folder.
+
+Serve the folder with any static server (e.g. python -m http.server), then open http://localhost:8000/quiz.html.
+
+(The quiz uses fetch(), so opening the HTML file directly via file:// may be blocked by browser security.)
