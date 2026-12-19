@@ -16,6 +16,7 @@ API or hosted education site. The scope labels in the README describe intended w
 | [.github/CODEOWNERS](.github/CODEOWNERS) | Proposed lead review ownership for this local foundation. Branch rules determine enforcement. |
 | [.brand-check.yml](.brand-check.yml) | Brand-kit check configuration enabling all six checks. |
 | [.github/workflows/brand-check.yml](.github/workflows/brand-check.yml) | Reusable Pick Your AI brand-kit check workflow (warn mode). |
+| [.github/workflows/docs-check.yml](.github/workflows/docs-check.yml), [scripts/check_docs.py](scripts/check_docs.py) | CI check on every pull request: relative and own-repository links resolve, heading anchors exist, no trailing whitespace or conflict markers. It does not fetch external links or judge content. |
 | [.github/workflows/pullfrog.yml](.github/workflows/pullfrog.yml) | Manually dispatched agent consumer; forwards the operator's prompt to Pullfrog. |
 | [pilots/ces-2027/first-education-pilot.md](pilots/ces-2027/first-education-pilot.md) | Proposed first-pilot options and a worked self-check exercise for [issue #2](https://github.com/Pick-Your-AI/pick-your-ai-education/issues/2). A proposal, not an approved pilot. |
 | [pilots/ces-2027/learner-case-a.md](pilots/ces-2027/learner-case-a.md), [learner-case-b.md](pilots/ces-2027/learner-case-b.md) | Fictional learner exercise cases used by the pilot memo. Not verified catalog records. |
