@@ -49,6 +49,34 @@ class CheckDocsTests(unittest.TestCase):
         self.assertEqual(check_docs.check(root, REPO),
                          ["README.md:1: missing link target: later.md"])
 
+    def test_unstaged_asset_deletion_breaks_relative_and_own_links(self):
+        url = f"https://github.com/{REPO}/blob/main/docs/images/banner.png"
+        tmp, root = make_repo({
+            "README.md": '<img src="docs/images/banner.png">\n',
+            "llms.txt": f"[Banner]({url})\n",
+            "docs/images/banner.png": "banner",
+        })
+        self.addCleanup(tmp.cleanup)
+        self.assertEqual(check_docs.check(root, REPO), [])
+        (root / "docs/images/banner.png").unlink()
+        self.assertEqual(check_docs.check(root, REPO), [
+            "README.md:1: missing link target: docs/images/banner.png",
+            f"llms.txt:1: missing link target: {url}",
+        ])
+
+    def test_folder_link_needs_a_tracked_file_still_on_disk(self):
+        tmp, root = make_repo({
+            "README.md": "[Docs](docs/)\n",
+            "docs/images/banner.png": "banner",
+            "docs/images/card.svg": "card",
+        })
+        self.addCleanup(tmp.cleanup)
+        (root / "docs/images/banner.png").unlink()
+        self.assertEqual(check_docs.check(root, REPO), [])
+        (root / "docs/preview.txt").write_text("local preview", encoding="utf-8")
+        (root / "docs/images/card.svg").unlink()
+        self.assertEqual(check_docs.check(root, REPO), ["README.md:1: missing link target: docs/"])
+
     def test_missing_heading_anchor_fails(self):
         errors = self.run_check({
             "README.md": "[x](guide.md#old-name)\n",
