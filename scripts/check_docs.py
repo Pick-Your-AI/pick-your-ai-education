@@ -443,12 +443,13 @@ def check(root: Path, repo: str) -> list[str]:
     cache: dict[Path, set[str] | None] = {}
 
     def exists(target: Path) -> bool:
-        rel = target.relative_to(root).as_posix() if target != root else ""
-        return (
-            rel == ""
-            or rel in tracked
-            or any(f.startswith(rel.rstrip("/") + "/") for f in files)
-        )
+        if target == root:
+            return True
+        rel = target.relative_to(root).as_posix()
+        # git ls-files still lists paths deleted from the working tree until staged.
+        if rel in tracked:
+            return target.is_file()
+        return any(f.startswith(rel + "/") and (root / f).is_file() for f in files)
 
     for name in files:
         if not (name.endswith(".md") or name == "llms.txt"):
