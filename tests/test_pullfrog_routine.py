@@ -141,10 +141,10 @@ class RoutineReviewTests(unittest.TestCase):
             ):
                 routine.route()
                 self.assertEqual(outputs["role_" + slot], "tests")
-                self.assertEqual(outputs["model_" + slot], "anthropic/claude-sonnet")
+                self.assertEqual(outputs["model_" + slot], "openai-compatible/ollama-cloud")
                 self.assertEqual(outputs["fallback_" + slot], "deepseek/deepseek-flash")
         pattern = routine.ROLES["tests"][1]
-        self.assertRegex("anthropic/claude-sonnet-5-5", f"^{pattern}$")
+        self.assertRegex("openai-compatible/glm-4.7", f"^{pattern}$")
         self.assertNotRegex("openai-compatible/ollama-cloud", f"^{pattern}$")
 
     def prepare_lead(self, **slots):

@@ -13,11 +13,11 @@ DEEPSEEK = ("deepseek/deepseek-flash", r"deepseek/deepseek-flash")
 SONNET = ("anthropic/claude-sonnet", r"anthropic/claude-sonnet-[0-9]+(?:-[0-9]+)*")
 
 ROLES = {
-    "behavior": (*SONNET,
+    "behavior": ("openai/gpt-luna", r"openai/gpt-[0-9]+(?:\.[0-9]+)*-luna",
                  "Which changed execution path produces an incorrect result, and what input demonstrates it?"),
     "contracts": (*SONNET,
                   "Does the changed interface or permission contract break an existing caller? Trace one affected caller."),
-    "tests": (*SONNET,
+    "tests": ("openai-compatible/ollama-cloud", r"openai-compatible/(?!ollama-cloud$|byok$)[^\s]+",
               "Which existing test exercises the changed behavior, and what concrete regression case is missing?"),
     "compatibility": ("openrouter/gemini-flash", r"openrouter/google/gemini-[0-9]+(?:\.[0-9]+)*-flash",
                       "Where do the client and server disagree about the changed protocol or serialization?"),
