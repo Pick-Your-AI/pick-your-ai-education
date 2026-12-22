@@ -1,6 +1,6 @@
 # First education pilot: can a learner tell an estimate from a quote?
 
-**Branded copies:** [PDF, Word and web page](https://github.com/Pick-Your-AI/Knowledge-Base/tree/main/documents/events/ces-2027-education-pilot)
+**Branded copies:** Temporarily unlinked while the PDF, Word, and web copies are updated to remove the old Case B answer key (tracked in [Knowledge-Base #68](https://github.com/Pick-Your-AI/pick-your-ai-knowledge-base/issues/68)).
 
 Decision requested in [Education #2](https://github.com/Pick-Your-AI/pick-your-ai-education/issues/2): trial a vendor-neutral, offline stack guide before scheduling a workshop. No participant recruitment, spending or delivery is approved by this memo.
 
