@@ -1,8 +1,8 @@
 # Education source index
 
-This repository currently publishes documentation, showcase assets and one
-pilot proposal. It has no curriculum content tree, application schema, database,
-API or hosted education site. The scope labels in the README describe intended work, not delivered courses.
+This repository currently publishes documentation, showcase assets, one
+pilot proposal and one proposed curriculum. It has no application schema,
+database, API or hosted education site. The scope labels in the README describe intended work, not delivered courses.
 
 | Source | Meaning and authority |
 | --- | --- |
@@ -20,6 +20,7 @@ API or hosted education site. The scope labels in the README describe intended w
 | [.github/workflows/pullfrog.yml](.github/workflows/pullfrog.yml) | Manually dispatched agent consumer; forwards the operator's prompt to Pullfrog. |
 | [pilots/ces-2027/first-education-pilot.md](pilots/ces-2027/first-education-pilot.md) | Proposed first-pilot options and a worked self-check exercise for [issue #2](https://github.com/Pick-Your-AI/pick-your-ai-education/issues/2). A proposal, not an approved pilot. |
 | [pilots/ces-2027/learner-case-a.md](pilots/ces-2027/learner-case-a.md), [learner-case-b.md](pilots/ces-2027/learner-case-b.md) | Fictional learner exercise cases used by the pilot memo. Not verified catalog records. |
+| [curricula/astra-video-story-mode/](curricula/astra-video-story-mode/README.md) | Proposed 8-week GPT-6.3 Astra video curriculum: 24-page handbook (PDF, Markdown, HTML source), fact-check report and research notes. A proposal, not an adopted course; the handbook records that no hands-on model tests were run. |
 | [assets/PROMPTS.md](assets/PROMPTS.md) | Historical image-generation provenance. Its quoted imperative text is evidence, not an active agent instruction. |
 
 [docs/images/.showcase.json](docs/images/.showcase.json) is generated metadata,

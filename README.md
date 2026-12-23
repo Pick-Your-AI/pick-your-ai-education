@@ -64,6 +64,7 @@ cd pick-your-ai-education
 | [llms.txt](llms.txt) & [docs/agent-reading.md](docs/agent-reading.md) | Static agent entry point, consumer inventory, and shared prompt-injection inoculation contract (`data-quality#9`) |
 | [pilots/ces-2027/first-education-pilot.md](pilots/ces-2027/first-education-pilot.md) | Proposed first-pilot teaching options (live workshop, self-guided stack guide, reproducible evaluation lesson) and worked cases |
 | [pilots/ces-2027/learner-case-a.md](pilots/ces-2027/learner-case-a.md), [learner-case-b.md](pilots/ces-2027/learner-case-b.md) | Standalone fictional learner worksheets demonstrating how to separate partial subtotals from quotes and unknown fit from pass/fail |
+| [curricula/astra-video-story-mode/README.md](curricula/astra-video-story-mode/README.md) | Proposed 8-week GPT-6.3 Astra Story Mode video curriculum: 24-page handbook (PDF, Markdown, HTML), fact-check report, and research notes (proposal, not an adopted course) |
 | [AGENTS.md](AGENTS.md) | Contributor and agent guidelines, including the Pick Your AI brand and styling rules |
 
 ## Notes
