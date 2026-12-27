@@ -362,6 +362,54 @@ class CheckDocsTests(unittest.TestCase):
         self.assertEqual(out_ok.getvalue(), "")
         self.assertEqual(err_ok.getvalue().strip(), "0 problem(s)")
 
+    def test_only_links_that_github_renders_are_checked(self):
+        for name, text, expected in (
+            ("closing fence indented too far",
+             "```\n    ```\n[a](no.md)\n   ```\n[b](yes.md)\n", [(5, "yes.md")]),
+            ("closing fence indented in a list item",
+             "- x\n\n  ```\n      ```\n  [a](no.md)\n     ```\n  [b](yes.md)\n", [(7, "yes.md")]),
+            ("fence that ends with its quote", "> ```\n> [a](no.md)\n\n[b](yes.md)\n", [(4, "yes.md")]),
+            ("code spans in table cells",
+             "| a | b |\n| - | - |\n| ` | [a](yes.md) ` |\n| `x \\| [b](no.md)` | y |\n", [(3, "yes.md")]),
+            ("item 2 cannot interrupt a paragraph", "a `x\n2. [b](no.md)`\n", []),
+            ("item 2 below a quote starts a list", "> a `x\n2. [b](yes.md)`\n", [(2, "yes.md")]),
+            ("HTML in a block and in a paragraph",
+             'x\n\n<p>\n<img src="yes.svg">\n</p>\n\ny\n<a href="yes.md">z</a>\n',
+             [(4, "yes.svg"), (8, "yes.md")]),
+            ("wrapped links", "[a\nb](yes.md) [c](\nyes.md)\n", [(2, "yes.md"), (3, "yes.md")]),
+            ("reference definition, not a footnote",
+             "[a][b] [^1]\n\n[b]: yes.md 'title'\n\n[^1]: no\n", [(3, "yes.md")]),
+            ("backslashes in a title in parentheses",
+             "[a](yes.md (C:\\temp)) [b](yes.md (c\\(d\\)))\n", [(1, "yes.md"), (1, "yes.md")]),
+            ("link that is never closed",
+             "[a](docs/guide-to-the-first-steps.md and [b](yes.md)\n", [(1, "yes.md")]),
+            ("parentheses in parentheses, up to 32 deep",
+             f"[a](yes{'(1' * 32}{')' * 32}.md) [b](no{'(1' * 33}{')' * 33}.md)\n",
+             [(1, f"yes{'(1' * 32}{')' * 32}.md")]),
+        ):
+            with self.subTest(name):
+                self.assertEqual(list(check_docs.link_targets(text)), expected)
+
+    def test_only_anchors_that_github_renders_are_found(self):
+        for name, text, found, missing in (
+            ("upper case", '<a id="CES-2027"></a> <A class="x" NAME=Second></A>\n',
+             ["CES-2027", "ces-2027", "second"], []),
+            ("tag over two lines", '<a\n  id="split"></a>\n', ["split"], []),
+            ("closing > read as a quote", '<a\n  id="split"\n></a>\n', [], ["split"]),
+            ("other attributes and tags, code and comments",
+             '<a data-id="a" href="?id=\'b\'"></a> <b id="c"></b> \\<a id="d"></a> `<a id="e"></a>`\n\n'
+             '    <a id="f"></a>\n\n```\n<a id="g"></a>\n## H\n```\n<!-- <a id="i"></a> -->\n',
+             [], ["a", "b", "c", "d", "e", "f", "g", "h", "i"]),
+            ("anchor in a heading", '## <a id="X"></a>One\n\n<a id="Y"></a>Two\n---\n',
+             ["x", "one", "y", "two"], []),
+            ("markup in a heading",
+             "## [A](g.md) `x_1` _y_ &amp; ![no](g.md)z\n", ["a-x_1-y--z"], []),
+        ):
+            with self.subTest(name):
+                links = "".join(f"[x](g.md#{anchor})\n" for anchor in found + missing)
+                errors = self.run_check({"README.md": links, "g.md": text})
+                self.assertEqual([error.rpartition("#")[2] for error in errors], missing)
+
 
 if __name__ == "__main__":
     unittest.main()
