@@ -362,6 +362,116 @@ class CheckDocsTests(unittest.TestCase):
         self.assertEqual(out_ok.getvalue(), "")
         self.assertEqual(err_ok.getvalue().strip(), "0 problem(s)")
 
+    def test_html_anchor_case_insensitive_lookup_and_tag_variants(self):
+        errors = self.run_check({
+            "README.md": (
+                '<a id="Section-A"></a>\n'
+                '<a name="Overview"></a>\n'
+                '<A ID="Upper-Tag"></A>\n'
+                "<a Name='Single-Quote'></a>\n"
+                '<a class="anchor" data-id="Wrong-Attr" id = "Extra-Attr"></a>\n'
+                '<a title="1 > 0" id="After-Gt" name="Dual-Name"></a>\n'
+                '\\\\<a id="After-Backslash"></a>\n\n'
+                "[exact](#Section-A) [lower](#section-a) [upper](#OVERVIEW) "
+                "[tag](#Upper-Tag) [single](#Single-Quote) [extra](#Extra-Attr) "
+                "[gt](#After-Gt) [dual](#Dual-Name) [bs](#After-Backslash) "
+                "[cross](guide.md#Guide-Part)\n"
+                "[bad-attr](#Wrong-Attr)\n"
+            ),
+            "guide.md": '<a id="Guide-Part"></a>\n',
+        })
+        self.assertEqual(errors, ["README.md:10: missing heading anchor: #Wrong-Attr"])
+
+    def test_multiline_html_anchors_and_scoping_boundaries(self):
+        errors = self.run_check({
+            "README.md": (
+                "<a\n"
+                '  id="Multiline-ID"></a>\n\n'
+                "<A\n"
+                '  class="anchor"\n'
+                '  NAME="Multiline-Upper"></A>\n\n'
+                "> <a\n"
+                '>   id="Quoted-Multiline"></a>\n\n'
+                "- <a\n"
+                '    id="List-Multiline"></a>\n\n'
+                "<p><a\n"
+                '  id="In-P-Tag"></a></p>\n\n'
+                '## <a id="Heading-Anchor"></a>Section Heading\n\n'
+                "<a\n"
+                '  id="Above-Rule"></a>\n'
+                "---\n\n"
+                '<a href="https://example.com">Link Heading</a>\n'
+                "===\n\n"
+                "[m1](#Multiline-ID) [m2](#multiline-upper) "
+                "[m3](#Quoted-Multiline) [m4](#List-Multiline) [m5](#In-P-Tag) "
+                "[m6](#Heading-Anchor) [m7](#section-heading) "
+                "[m8](#Above-Rule) [m9](#link-heading)\n"
+            ),
+        })
+        self.assertEqual(errors, [])
+        self.assertEqual(
+            check_docs.anchors_from_text('<a\n  id="Above-Rule"></a>\n---\n'),
+            {"above-rule"},
+        )
+
+    def test_html_anchors_in_code_comments_or_split_across_fences_are_ignored(self):
+        errors = self.run_check({
+            "README.md": (
+                "```html\n"
+                '<a id="Fenced-Backtick"></a>\n'
+                "```\n\n"
+                "~~~html\n"
+                "<a\n"
+                '  id="Fenced-Tilde"></a>\n'
+                "~~~\n\n"
+                '    <a id="Indented-Code"></a>\n\n'
+                "<a\n"
+                "```\n"
+                "code\n"
+                "```\n"
+                'id="Split-Fence"></a>\n\n'
+                "<a\n\n"
+                'id="Split-Blank"></a>\n\n'
+                '`<a id="Inline-Code"></a>`\n\n'
+                "`<a\n"
+                '  id="Multiline-Inline"></a>`\n\n'
+                '<!-- <a id="Commented-Inline"></a> -->\n\n'
+                "<!--\n"
+                "<a\n"
+                '  id="Commented-Multiline"></a>\n'
+                "-->\n\n"
+                '\\<a id="Escaped-Tag"></a>\n\n'
+                '<aside id="Not-Anchor"></aside>\n'
+                '<a broken <div id="Stolen-Id"></div>\n\n'
+                "[b1](#Fenced-Backtick)\n"
+                "[b2](#Fenced-Tilde)\n"
+                "[b3](#Indented-Code)\n"
+                "[b4](#Split-Fence)\n"
+                "[b5](#Split-Blank)\n"
+                "[b6](#Inline-Code)\n"
+                "[b7](#Multiline-Inline)\n"
+                "[b8](#Commented-Inline)\n"
+                "[b9](#Commented-Multiline)\n"
+                "[b10](#Escaped-Tag)\n"
+                "[b11](#Not-Anchor)\n"
+                "[b12](#Stolen-Id)\n"
+            ),
+        })
+        self.assertEqual(errors, [
+            "README.md:39: missing heading anchor: #Fenced-Backtick",
+            "README.md:40: missing heading anchor: #Fenced-Tilde",
+            "README.md:41: missing heading anchor: #Indented-Code",
+            "README.md:42: missing heading anchor: #Split-Fence",
+            "README.md:43: missing heading anchor: #Split-Blank",
+            "README.md:44: missing heading anchor: #Inline-Code",
+            "README.md:45: missing heading anchor: #Multiline-Inline",
+            "README.md:46: missing heading anchor: #Commented-Inline",
+            "README.md:47: missing heading anchor: #Commented-Multiline",
+            "README.md:48: missing heading anchor: #Escaped-Tag",
+            "README.md:49: missing heading anchor: #Not-Anchor",
+            "README.md:50: missing heading anchor: #Stolen-Id",
+        ])
+
 
 if __name__ == "__main__":
     unittest.main()

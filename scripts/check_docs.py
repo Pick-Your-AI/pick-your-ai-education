@@ -31,7 +31,13 @@ REF_DEF_DEST = re.compile(
     r"^\s*(?:<([^<>\n]+)>|(\S+))(?:\s+(?:\"[^\"]*\"|'[^']*'|\([^)]*\)))?\s*$"
 )
 HREF = re.compile(r"""(?:href|src)=["']([^"']+)["']""")
-HTML_ANCHOR = re.compile(r"""<a\s+(?:name|id)=["']([^"']+)["']""")
+HTML_ANCHOR_TAG = re.compile(
+    r"""<a(?:\s+[a-zA-Z_:][a-zA-Z0-9_.:-]*(?:\s*=\s*(?:"[^"]*"|'[^']*'|[^\s"'=<>`]+))?)+\s*/?>""",
+    re.I,
+)
+HTML_ATTR = re.compile(
+    r"""\s+([a-zA-Z_:][a-zA-Z0-9_.:-]*)(?:\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'=<>`]+)))?"""
+)
 SKIP = re.compile(r"^(?:[a-z][a-z0-9+.-]*:|//)", re.I)
 LINE_ANCHOR = re.compile(r"^L\d+(?:C\d+)?(?:-L\d+(?:C\d+)?)?$")
 CONTAINER_PREFIX = re.compile(r"^(?:\s*(?:>\s*|[-+*]\s+|\d+[.)]\s+))+")
@@ -351,8 +357,104 @@ def _iter_inline_links(line: str) -> Iterator[str]:
         i += 1
 
 
+def _is_backslash_escaped(text: str, pos: int) -> bool:
+    backslashes = 0
+    i = pos - 1
+    while i >= 0 and text[i] == "\\":
+        backslashes += 1
+        i -= 1
+    return backslashes % 2 == 1
+
+
+def _html_anchors_in_chunk(chunk: list[tuple[int, str]]) -> tuple[set[str], set[int]]:
+    anchors_found: set[str] = set()
+    anchor_lines: set[int] = set()
+    chunk_text = "\n".join(line for _, line in chunk)
+    for match in HTML_ANCHOR_TAG.finditer(chunk_text):
+        if _is_backslash_escaped(chunk_text, match.start()):
+            continue
+        tag_anchors: list[str] = []
+        for attr in HTML_ATTR.finditer(match.group(0)[2:-1]):
+            if attr.group(1).lower() not in ("id", "name"):
+                continue
+            value = (
+                attr.group(2)
+                if attr.group(2) is not None
+                else (attr.group(3) if attr.group(3) is not None else attr.group(4))
+            )
+            if value and value.strip():
+                tag_anchors.append(value.lower())
+        if tag_anchors:
+            anchors_found.update(tag_anchors)
+            start_idx = chunk_text.count("\n", 0, match.start())
+            end_idx = chunk_text.count("\n", 0, match.end())
+            for idx in range(start_idx, end_idx + 1):
+                anchor_lines.add(chunk[idx][0])
+    return anchors_found, anchor_lines
+
+
+def _extract_html_anchors(
+    lines: Iterable[tuple[int, str]],
+) -> tuple[set[str], set[int]]:
+    anchors_found: set[str] = set()
+    anchor_lines: set[int] = set()
+    chunk: list[tuple[int, str]] = []
+    prev_number: int | None = None
+    prev_quote_depth: int | None = None
+
+    def flush(items: list[tuple[int, str]]) -> None:
+        if not items:
+            return
+        found_chunk, lines_chunk = _html_anchors_in_chunk(items)
+        anchors_found.update(found_chunk)
+        anchor_lines.update(lines_chunk)
+
+    for number, line in lines:
+        if not line.strip():
+            flush(chunk)
+            chunk = []
+            prev_number = number
+            prev_quote_depth = None
+            continue
+        quote_depth, inner = _strip_quote_prefix(line)
+        if not inner.strip():
+            flush(chunk)
+            chunk = []
+            prev_number = number
+            prev_quote_depth = quote_depth
+            continue
+        gap = prev_number is not None and number != prev_number + 1
+        quote_entered = prev_quote_depth is not None and quote_depth > prev_quote_depth
+        is_standalone = bool(
+            HEADING.match(inner)
+            or SETEXT.match(inner)
+            or THEMATIC_BREAK.match(inner)
+        )
+        is_block_start = bool(
+            LIST_LINE.match(inner)
+            or REF_DEF.match(inner)
+            or REF_DEF_HEADER.match(inner)
+        )
+        if chunk and (gap or quote_entered or is_standalone or is_block_start):
+            flush(chunk)
+            chunk = []
+        if is_standalone:
+            flush([(number, inner)])
+            prev_number = number
+            prev_quote_depth = quote_depth
+            continue
+        chunk.append((number, inner))
+        prev_number = number
+        prev_quote_depth = quote_depth
+    flush(chunk)
+    return anchors_found, anchor_lines
+
+
 def anchors_from_text(text: str) -> set[str]:
-    found: set[str] = set()
+    unfenced = list(unfenced_lines(text))
+    found, anchor_lines = _extract_html_anchors(
+        strip_inline_code_and_comments(unfenced, strip_code=True)
+    )
     seen: dict[str, int] = {}
 
     def record(raw_heading: str) -> None:
@@ -362,9 +464,7 @@ def anchors_from_text(text: str) -> set[str]:
         found.add(base if n == 0 else f"{base}-{n}")
 
     prev: tuple[int, str] | None = None
-    for number, line in strip_inline_code_and_comments(unfenced_lines(text), strip_code=False):
-        for m in HTML_ANCHOR.finditer(line):
-            found.add(m.group(1))
+    for number, line in strip_inline_code_and_comments(unfenced, strip_code=False):
         candidate = CONTAINER_PREFIX.sub("", line)
         m = HEADING.match(candidate)
         if m:
@@ -379,7 +479,7 @@ def anchors_from_text(text: str) -> set[str]:
             candidate.strip()
             and not REF_DEF.match(candidate)
             and not REF_DEF_HEADER.match(candidate)
-            and not HTML_ANCHOR.search(candidate)
+            and number not in anchor_lines
         ):
             prev = (number, candidate.strip())
         else:
