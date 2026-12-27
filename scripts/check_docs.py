@@ -53,9 +53,12 @@ HTML_ENDS = {  # what starts each kind of HTML block, and what ends it
 }
 HTML_BLOCKS = [(re.compile(rf" {{0,3}}(?:{first})", re.A | re.I), re.compile(last, re.I))
                for first, last in HTML_ENDS.items()]
-# A link target: <in angle brackets>, or without spaces and with its parentheses in pairs.
-CHAR = r"\\\S|[^\s\\()]"
-DEST = rf"(?P<dest><(?:\\.|[^\\<>\n])*>|(?!<)(?:{CHAR}|\((?:{CHAR}|\((?:{CHAR})*\))*\))+)"
+# A link target: <in angle brackets>, or without spaces and with its parentheses in pairs. GitHub
+# reads pairs inside pairs up to 32 deep.
+CHAR = PAIRS = r"\\\S|[^\s\\()]"
+for _ in range(32):
+    PAIRS = rf"{CHAR}|\((?:{PAIRS})*\)"
+DEST = rf"(?P<dest><(?:\\.|[^\\<>\n])*>|(?!<)(?:{PAIRS})+)"
 TITLE = r"""(?:\s+(?:"(?:\\.|[^\\"])*"|'(?:\\.|[^\\'])*'|\((?:\\.|[^\\()])*\)))?"""
 LABEL = r"\[((?:\\.|[^\\\[\]])*)\]"
 TARGET = re.compile(rf"\(\s*(?:{DEST}{TITLE}\s*)?\)", re.A | re.S)

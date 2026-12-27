@@ -378,6 +378,9 @@ class CheckDocsTests(unittest.TestCase):
              "[a][b] [^1]\n\n[b]: yes.md 'title'\n\n[^1]: no\n", [(3, "yes.md")]),
             ("link that is never closed",
              "[a](docs/guide-to-the-first-steps.md and [b](yes.md)\n", [(1, "yes.md")]),
+            ("parentheses in parentheses, up to 32 deep",
+             f"[a](yes{'(1' * 32}{')' * 32}.md) [b](no{'(1' * 33}{')' * 33}.md)\n",
+             [(1, f"yes{'(1' * 32}{')' * 32}.md")]),
         ):
             with self.subTest(name):
                 self.assertEqual(list(check_docs.link_targets(text)), expected)
