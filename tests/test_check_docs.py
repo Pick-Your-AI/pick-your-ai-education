@@ -362,170 +362,45 @@ class CheckDocsTests(unittest.TestCase):
         self.assertEqual(out_ok.getvalue(), "")
         self.assertEqual(err_ok.getvalue().strip(), "0 problem(s)")
 
-    def test_html_anchor_case_insensitive_lookup_and_tag_variants(self):
-        errors = self.run_check({
-            "README.md": (
-                '<a id="Section-A"></a>\n'
-                '<a name="Overview"></a>\n'
-                '<A ID="Upper-Tag"></A>\n'
-                "<a Name='Single-Quote'></a>\n"
-                '<a class="anchor" data-id="Wrong-Attr" id = "Extra-Attr"></a>\n'
-                '<a title="1 > 0" id="After-Gt" name="Dual-Name"></a>\n'
-                r'\\<a id="After-Backslash"></a>' "\n\n"
-                "[exact](#Section-A) [lower](#section-a) [upper](#OVERVIEW) "
-                "[tag](#Upper-Tag) [single](#Single-Quote) [extra](#Extra-Attr) "
-                "[gt](#After-Gt) [dual](#Dual-Name) [bs](#After-Backslash) "
-                "[cross](guide.md#Guide-Part)\n"
-                "[bad-attr](#Wrong-Attr)\n"
-            ),
-            "guide.md": '<a id="Guide-Part"></a>\n',
-        })
-        self.assertEqual(errors, ["README.md:10: missing heading anchor: #Wrong-Attr"])
-        self.assertEqual(
-            check_docs.anchors_from_text(
-                r'\<a id="Odd-One"></a>' "\n"
-                r'\\<a id="Even-Two"></a>' "\n"
-                r'\\\<a id="Odd-Three"></a>' "\n"
-                r'\\\\<a id="Even-Four"></a>' "\n"
-            ),
-            {"even-two", "even-four"},
-        )
+    def test_only_links_that_github_renders_are_checked(self):
+        for name, text, expected in (
+            ("closing fence indented too far",
+             "```\n    ```\n[a](no.md)\n   ```\n[b](yes.md)\n", [(5, "yes.md")]),
+            ("closing fence indented in a list item",
+             "- x\n\n  ```\n      ```\n  [a](no.md)\n     ```\n  [b](yes.md)\n", [(7, "yes.md")]),
+            ("fence that ends with its quote", "> ```\n> [a](no.md)\n\n[b](yes.md)\n", [(4, "yes.md")]),
+            ("code spans in table cells",
+             "| a | b |\n| - | - |\n| ` | [a](yes.md) ` |\n| `x \\| [b](no.md)` | y |\n", [(3, "yes.md")]),
+            ("item 2 cannot interrupt a paragraph", "a `x\n2. [b](no.md)`\n", []),
+            ("item 2 below a quote starts a list", "> a `x\n2. [b](yes.md)`\n", [(2, "yes.md")]),
+            ("wrapped links", "[a\nb](yes.md) [c](\nyes.md)\n", [(2, "yes.md"), (3, "yes.md")]),
+            ("reference definition, not a footnote",
+             "[a][b] [^1]\n\n[b]: yes.md 'title'\n\n[^1]: no\n", [(3, "yes.md")]),
+            ("link that is never closed",
+             "[a](docs/guide-to-the-first-steps.md and [b](yes.md)\n", [(1, "yes.md")]),
+        ):
+            with self.subTest(name):
+                self.assertEqual(list(check_docs.link_targets(text)), expected)
 
-    def test_setext_headings_with_named_html_anchors(self):
-        errors = self.run_check({
-            "README.md": (
-                '<a class="anchor" id="x"></a>Section Title\n'
-                "===\n\n"
-                '<A ID="y"></A>Upper Title\n'
-                "---\n\n"
-                '<a title="1 > 0" id="gt"></a>Greater Title\n'
-                "===\n\n"
-                '<a id="code-head"></a>`pilot`\n'
-                "===\n\n"
-                "<a\n"
-                '  id="multi-setext"></a>Multiline Title\n'
-                "===\n\n"
-                '> <a id="quoted-setext"></a>Quoted Title\n'
-                "> ---\n\n"
-                '<a id="standalone"></a>\n'
-                "---\n\n"
-                "[a1](#x) [a2](#section-title) [a3](#y) [a4](#upper-title) "
-                "[a5](#gt) [a6](#greater-title) [a7](#code-head) [a8](#pilot) "
-                "[a9](#multi-setext) [a10](#multiline-title) "
-                "[a11](#quoted-setext) [a12](#quoted-title) [a13](#standalone)\n"
-            ),
-        })
-        self.assertEqual(errors, [])
-        self.assertEqual(
-            check_docs.anchors_from_text('<a class="anchor" id="x"></a>Section Title\n===\n'),
-            {"x", "section-title"},
-        )
-        self.assertEqual(
-            check_docs.anchors_from_text('<A ID="x"></A>Section Title\n---\n'),
-            {"x", "section-title"},
-        )
-        self.assertEqual(
-            check_docs.anchors_from_text('<a id="x"></a>\n---\n'),
-            {"x"},
-        )
-        self.assertEqual(
-            check_docs.anchors_from_text('<a id="x" />\n---\n'),
-            {"x"},
-        )
-        self.assertEqual(
-            check_docs.anchors_from_text('<a\n  id="Above-Rule"></a>\n---\n'),
-            {"above-rule"},
-        )
-
-    def test_multiline_html_anchors_and_scoping_boundaries(self):
-        errors = self.run_check({
-            "README.md": (
-                "<a\n"
-                '  id="Multiline-ID"></a>\n\n'
-                "<A\n"
-                '  class="anchor"\n'
-                '  NAME="Multiline-Upper"></A>\n\n'
-                "> <a\n"
-                '>   id="Quoted-Multiline"></a>\n\n'
-                "- <a\n"
-                '    id="List-Multiline"></a>\n\n'
-                "<p><a\n"
-                '  id="In-P-Tag"></a></p>\n\n'
-                '## <a id="Heading-Anchor"></a>Section Heading\n\n'
-                "<a\n"
-                '  id="Above-Rule"></a>\n'
-                "---\n\n"
-                '<a href="https://example.com">Link Heading</a>\n'
-                "===\n\n"
-                "[m1](#Multiline-ID) [m2](#multiline-upper) "
-                "[m3](#Quoted-Multiline) [m4](#List-Multiline) [m5](#In-P-Tag) "
-                "[m6](#Heading-Anchor) [m7](#section-heading) "
-                "[m8](#Above-Rule) [m9](#link-heading)\n"
-            ),
-        })
-        self.assertEqual(errors, [])
-        self.assertEqual(
-            check_docs.anchors_from_text('<a\n  id="Above-Rule"></a>\n---\n'),
-            {"above-rule"},
-        )
-
-    def test_html_anchors_in_code_comments_or_split_across_fences_are_ignored(self):
-        errors = self.run_check({
-            "README.md": (
-                "```html\n"
-                '<a id="Fenced-Backtick"></a>\n'
-                "```\n\n"
-                "~~~html\n"
-                "<a\n"
-                '  id="Fenced-Tilde"></a>\n'
-                "~~~\n\n"
-                '    <a id="Indented-Code"></a>\n\n'
-                "<a\n"
-                "```\n"
-                "code\n"
-                "```\n"
-                'id="Split-Fence"></a>\n\n'
-                "<a\n\n"
-                'id="Split-Blank"></a>\n\n'
-                '`<a id="Inline-Code"></a>`\n\n'
-                "`<a\n"
-                '  id="Multiline-Inline"></a>`\n\n'
-                '<!-- <a id="Commented-Inline"></a> -->\n\n'
-                "<!--\n"
-                "<a\n"
-                '  id="Commented-Multiline"></a>\n'
-                "-->\n\n"
-                r'\<a id="Escaped-Tag"></a>' "\n\n"
-                '<aside id="Not-Anchor"></aside>\n'
-                '<a broken <div id="Stolen-Id"></div>\n\n'
-                "[b1](#Fenced-Backtick)\n"
-                "[b2](#Fenced-Tilde)\n"
-                "[b3](#Indented-Code)\n"
-                "[b4](#Split-Fence)\n"
-                "[b5](#Split-Blank)\n"
-                "[b6](#Inline-Code)\n"
-                "[b7](#Multiline-Inline)\n"
-                "[b8](#Commented-Inline)\n"
-                "[b9](#Commented-Multiline)\n"
-                "[b10](#Escaped-Tag)\n"
-                "[b11](#Not-Anchor)\n"
-                "[b12](#Stolen-Id)\n"
-            ),
-        })
-        self.assertEqual(errors, [
-            "README.md:39: missing heading anchor: #Fenced-Backtick",
-            "README.md:40: missing heading anchor: #Fenced-Tilde",
-            "README.md:41: missing heading anchor: #Indented-Code",
-            "README.md:42: missing heading anchor: #Split-Fence",
-            "README.md:43: missing heading anchor: #Split-Blank",
-            "README.md:44: missing heading anchor: #Inline-Code",
-            "README.md:45: missing heading anchor: #Multiline-Inline",
-            "README.md:46: missing heading anchor: #Commented-Inline",
-            "README.md:47: missing heading anchor: #Commented-Multiline",
-            "README.md:48: missing heading anchor: #Escaped-Tag",
-            "README.md:49: missing heading anchor: #Not-Anchor",
-            "README.md:50: missing heading anchor: #Stolen-Id",
-        ])
+    def test_only_anchors_that_github_renders_are_found(self):
+        for name, text, found, missing in (
+            ("upper case", '<a id="CES-2027"></a> <A class="x" NAME=Second></A>\n',
+             ["CES-2027", "ces-2027", "second"], []),
+            ("tag over two lines", '<a\n  id="split"></a>\n', ["split"], []),
+            ("closing > read as a quote", '<a\n  id="split"\n></a>\n', [], ["split"]),
+            ("other attributes and tags, code and comments",
+             '<a data-id="a" href="?id=\'b\'"></a> <b id="c"></b> \\<a id="d"></a> `<a id="e"></a>`\n\n'
+             '    <a id="f"></a>\n\n```\n<a id="g"></a>\n## H\n```\n<!-- <a id="i"></a> -->\n',
+             [], ["a", "b", "c", "d", "e", "f", "g", "h", "i"]),
+            ("anchor in a heading", '## <a id="X"></a>One\n\n<a id="Y"></a>Two\n---\n',
+             ["x", "one", "y", "two"], []),
+            ("markup in a heading",
+             "## [A](g.md) `x_1` _y_ &amp; ![no](g.md)z\n", ["a-x_1-y--z"], []),
+        ):
+            with self.subTest(name):
+                links = "".join(f"[x](g.md#{anchor})\n" for anchor in found + missing)
+                errors = self.run_check({"README.md": links, "g.md": text})
+                self.assertEqual([error.rpartition("#")[2] for error in errors], missing)
 
 
 if __name__ == "__main__":
