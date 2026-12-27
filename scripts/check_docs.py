@@ -35,6 +35,7 @@ HTML_ANCHOR_TAG = re.compile(
     r"""<a(?:\s+[a-zA-Z_:][a-zA-Z0-9_.:-]*(?:\s*=\s*(?:"[^"]*"|'[^']*'|[^\s"'=<>`]+))?)+\s*/?>""",
     re.I,
 )
+HTML_ANCHOR_CLOSE = re.compile(r"</a\s*>", re.I)
 HTML_ATTR = re.compile(
     r"""\s+([a-zA-Z_:][a-zA-Z0-9_.:-]*)(?:\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'=<>`]+)))?"""
 )
@@ -197,7 +198,11 @@ def unfenced_lines(text: str) -> Iterator[tuple[int, str]]:
 
 
 def _strip_paragraph(
-    para: list[tuple[int, str]], *, in_comment: bool, strip_code: bool
+    para: list[tuple[int, str]],
+    *,
+    in_comment: bool,
+    strip_code: bool,
+    mask_code: bool = False,
 ) -> tuple[list[tuple[int, str]], bool]:
     text = "\n".join(line for _, line in para)
     out: list[str] = []
@@ -237,7 +242,12 @@ def _strip_paragraph(
             if close is not None:
                 span_end = j + close.end()
                 span = text[i:span_end]
-                out.append(span if not strip_code else "\n" * span.count("\n"))
+                if mask_code:
+                    out.append(re.sub(r"[^\n]", "`", span))
+                elif strip_code:
+                    out.append("\n" * span.count("\n"))
+                else:
+                    out.append(span)
                 i = span_end
                 continue
             out.append(text[i:j])
@@ -261,7 +271,10 @@ def _strip_quote_prefix(line: str) -> tuple[int, str]:
 
 
 def strip_inline_code_and_comments(
-    lines: Iterable[tuple[int, str]], *, strip_code: bool = True
+    lines: Iterable[tuple[int, str]],
+    *,
+    strip_code: bool = True,
+    mask_code: bool = False,
 ) -> Iterator[tuple[int, str]]:
     """Strip HTML comments and inline code spans (bounded by paragraphs and blocks)."""
     in_comment = False
@@ -272,7 +285,10 @@ def strip_inline_code_and_comments(
         if not line.strip():
             if para:
                 stripped, in_comment = _strip_paragraph(
-                    para, in_comment=in_comment, strip_code=strip_code
+                    para,
+                    in_comment=in_comment,
+                    strip_code=strip_code,
+                    mask_code=mask_code,
                 )
                 yield from stripped
                 para = []
@@ -284,12 +300,18 @@ def strip_inline_code_and_comments(
         if not inner.strip():
             if para:
                 stripped, in_comment = _strip_paragraph(
-                    para, in_comment=in_comment, strip_code=strip_code
+                    para,
+                    in_comment=in_comment,
+                    strip_code=strip_code,
+                    mask_code=mask_code,
                 )
                 yield from stripped
                 para = []
             stripped, in_comment = _strip_paragraph(
-                [(number, line)], in_comment=in_comment, strip_code=strip_code
+                [(number, line)],
+                in_comment=in_comment,
+                strip_code=strip_code,
+                mask_code=mask_code,
             )
             yield from stripped
             prev_number = number
@@ -308,13 +330,19 @@ def strip_inline_code_and_comments(
         )
         if para and (gap or quote_entered or is_standalone or is_block_start):
             stripped, in_comment = _strip_paragraph(
-                para, in_comment=in_comment, strip_code=strip_code
+                para,
+                in_comment=in_comment,
+                strip_code=strip_code,
+                mask_code=mask_code,
             )
             yield from stripped
             para = []
         if is_standalone:
             stripped, in_comment = _strip_paragraph(
-                [(number, line)], in_comment=in_comment, strip_code=strip_code
+                [(number, line)],
+                in_comment=in_comment,
+                strip_code=strip_code,
+                mask_code=mask_code,
             )
             yield from stripped
             prev_number = number
@@ -324,7 +352,12 @@ def strip_inline_code_and_comments(
         prev_number = number
         prev_quote_depth = quote_depth
     if para:
-        stripped, _ = _strip_paragraph(para, in_comment=in_comment, strip_code=strip_code)
+        stripped, _ = _strip_paragraph(
+            para,
+            in_comment=in_comment,
+            strip_code=strip_code,
+            mask_code=mask_code,
+        )
         yield from stripped
 
 
@@ -366,15 +399,42 @@ def _is_backslash_escaped(text: str, pos: int) -> bool:
     return backslashes % 2 == 1
 
 
-def _html_anchors_in_chunk(chunk: list[tuple[int, str]]) -> tuple[set[str], set[int]]:
+def _strip_spans(text: str, spans: list[tuple[int, int]], offset: int = 0) -> str:
+    if not spans:
+        return text
+    parts: list[str] = []
+    cursor = 0
+    limit = len(text)
+    for start, end in sorted(spans):
+        rel_start = max(0, min(limit, start - offset))
+        rel_end = max(0, min(limit, end - offset))
+        if rel_start > cursor:
+            parts.append(text[cursor:rel_start])
+        if rel_end > cursor:
+            cursor = rel_end
+    if cursor < limit:
+        parts.append(text[cursor:])
+    return "".join(parts)
+
+
+def _html_anchors_in_chunk(
+    chunk: list[tuple[int, int, str]],
+) -> tuple[set[str], dict[int, list[tuple[int, int]]]]:
     anchors_found: set[str] = set()
-    anchor_lines: set[int] = set()
-    chunk_text = "\n".join(line for _, line in chunk)
+    anchor_spans: dict[int, list[tuple[int, int]]] = {}
+    chunk_text = "\n".join(text for _, _, text in chunk)
+    line_starts: list[int] = []
+    offset = 0
+    for _, _, text in chunk:
+        line_starts.append(offset)
+        offset += len(text) + 1
     for match in HTML_ANCHOR_TAG.finditer(chunk_text):
         if _is_backslash_escaped(chunk_text, match.start()):
             continue
+        raw_tag = match.group(0)
+        attr_body = raw_tag[2:-2] if raw_tag.endswith("/>") else raw_tag[2:-1]
         tag_anchors: list[str] = []
-        for attr in HTML_ATTR.finditer(match.group(0)[2:-1]):
+        for attr in HTML_ATTR.finditer(attr_body):
             if attr.group(1).lower() not in ("id", "name"):
                 continue
             value = (
@@ -389,40 +449,50 @@ def _html_anchors_in_chunk(chunk: list[tuple[int, str]]) -> tuple[set[str], set[
             start_idx = chunk_text.count("\n", 0, match.start())
             end_idx = chunk_text.count("\n", 0, match.end())
             for idx in range(start_idx, end_idx + 1):
-                anchor_lines.add(chunk[idx][0])
-    return anchors_found, anchor_lines
+                number, prefix_len, line_text = chunk[idx]
+                line_start = line_starts[idx]
+                span_start = max(0, match.start() - line_start)
+                span_end = min(len(line_text), match.end() - line_start)
+                if span_start < span_end:
+                    anchor_spans.setdefault(number, []).append(
+                        (prefix_len + span_start, prefix_len + span_end)
+                    )
+    return anchors_found, anchor_spans
 
 
 def _extract_html_anchors(
-    lines: Iterable[tuple[int, str]],
-) -> tuple[set[str], set[int]]:
+    lines: Iterable[tuple[int, str, str]],
+) -> tuple[set[str], dict[int, list[tuple[int, int]]]]:
     anchors_found: set[str] = set()
-    anchor_lines: set[int] = set()
-    chunk: list[tuple[int, str]] = []
+    anchor_spans: dict[int, list[tuple[int, int]]] = {}
+    chunk: list[tuple[int, int, str]] = []
     prev_number: int | None = None
     prev_quote_depth: int | None = None
 
-    def flush(items: list[tuple[int, str]]) -> None:
+    def flush(items: list[tuple[int, int, str]]) -> None:
         if not items:
             return
-        found_chunk, lines_chunk = _html_anchors_in_chunk(items)
+        found_chunk, spans_chunk = _html_anchors_in_chunk(items)
         anchors_found.update(found_chunk)
-        anchor_lines.update(lines_chunk)
+        for line_num, spans in spans_chunk.items():
+            anchor_spans.setdefault(line_num, []).extend(spans)
 
-    for number, line in lines:
-        if not line.strip():
+    for number, raw_line, masked_line in lines:
+        if not raw_line.strip():
             flush(chunk)
             chunk = []
             prev_number = number
             prev_quote_depth = None
             continue
-        quote_depth, inner = _strip_quote_prefix(line)
+        quote_depth, inner = _strip_quote_prefix(raw_line)
         if not inner.strip():
             flush(chunk)
             chunk = []
             prev_number = number
             prev_quote_depth = quote_depth
             continue
+        prefix_len = len(raw_line) - len(inner)
+        masked_inner = masked_line[prefix_len:]
         gap = prev_number is not None and number != prev_number + 1
         quote_entered = prev_quote_depth is not None and quote_depth > prev_quote_depth
         is_standalone = bool(
@@ -439,36 +509,51 @@ def _extract_html_anchors(
             flush(chunk)
             chunk = []
         if is_standalone:
-            flush([(number, inner)])
+            flush([(number, prefix_len, masked_inner)])
             prev_number = number
             prev_quote_depth = quote_depth
             continue
-        chunk.append((number, inner))
+        chunk.append((number, prefix_len, masked_inner))
         prev_number = number
         prev_quote_depth = quote_depth
     flush(chunk)
-    return anchors_found, anchor_lines
+    return anchors_found, anchor_spans
 
 
 def anchors_from_text(text: str) -> set[str]:
     unfenced = list(unfenced_lines(text))
-    found, anchor_lines = _extract_html_anchors(
-        strip_inline_code_and_comments(unfenced, strip_code=True)
+    raw_lines = list(strip_inline_code_and_comments(unfenced, strip_code=False))
+    masked_lines = list(
+        strip_inline_code_and_comments(unfenced, strip_code=False, mask_code=True)
+    )
+    found, anchor_spans = _extract_html_anchors(
+        (number, raw_line, masked_line)
+        for (number, raw_line), (_, masked_line) in zip(raw_lines, masked_lines)
     )
     seen: dict[str, int] = {}
 
     def record(raw_heading: str) -> None:
         base = slug(raw_heading)
+        if not base:
+            return
         n = seen.get(base, 0)
         seen[base] = n + 1
         found.add(base if n == 0 else f"{base}-{n}")
 
     prev: tuple[int, str] | None = None
-    for number, line in strip_inline_code_and_comments(unfenced, strip_code=False):
-        candidate = CONTAINER_PREFIX.sub("", line)
+    for (number, line), (_, masked_line) in zip(raw_lines, masked_lines):
+        prefix_match = CONTAINER_PREFIX.match(line)
+        prefix_end = prefix_match.end() if prefix_match else 0
+        candidate = line[prefix_end:]
+        line_spans = anchor_spans.get(number)
         m = HEADING.match(candidate)
         if m:
-            record(m.group(2))
+            heading_text = m.group(2)
+            if line_spans:
+                heading_text = _strip_spans(
+                    heading_text, line_spans, offset=prefix_end + m.start(2)
+                )
+            record(heading_text)
             prev = None
             continue
         if prev is not None and prev[0] == number - 1 and SETEXT.match(candidate):
@@ -479,9 +564,20 @@ def anchors_from_text(text: str) -> set[str]:
             candidate.strip()
             and not REF_DEF.match(candidate)
             and not REF_DEF_HEADER.match(candidate)
-            and number not in anchor_lines
         ):
-            prev = (number, candidate.strip())
+            heading_candidate = candidate
+            if line_spans:
+                strip_ranges = list(line_spans)
+                for close_match in HTML_ANCHOR_CLOSE.finditer(masked_line):
+                    if not _is_backslash_escaped(masked_line, close_match.start()):
+                        strip_ranges.append((close_match.start(), close_match.end()))
+                heading_candidate = _strip_spans(
+                    candidate, strip_ranges, offset=prefix_end
+                )
+            if heading_candidate.strip():
+                prev = (number, heading_candidate.strip())
+            else:
+                prev = None
         else:
             prev = None
     return found

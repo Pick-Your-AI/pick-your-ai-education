@@ -371,7 +371,7 @@ class CheckDocsTests(unittest.TestCase):
                 "<a Name='Single-Quote'></a>\n"
                 '<a class="anchor" data-id="Wrong-Attr" id = "Extra-Attr"></a>\n'
                 '<a title="1 > 0" id="After-Gt" name="Dual-Name"></a>\n'
-                '\\\\<a id="After-Backslash"></a>\n\n'
+                r'\\<a id="After-Backslash"></a>' "\n\n"
                 "[exact](#Section-A) [lower](#section-a) [upper](#OVERVIEW) "
                 "[tag](#Upper-Tag) [single](#Single-Quote) [extra](#Extra-Attr) "
                 "[gt](#After-Gt) [dual](#Dual-Name) [bs](#After-Backslash) "
@@ -381,6 +381,61 @@ class CheckDocsTests(unittest.TestCase):
             "guide.md": '<a id="Guide-Part"></a>\n',
         })
         self.assertEqual(errors, ["README.md:10: missing heading anchor: #Wrong-Attr"])
+        self.assertEqual(
+            check_docs.anchors_from_text(
+                r'\<a id="Odd-One"></a>' "\n"
+                r'\\<a id="Even-Two"></a>' "\n"
+                r'\\\<a id="Odd-Three"></a>' "\n"
+                r'\\\\<a id="Even-Four"></a>' "\n"
+            ),
+            {"even-two", "even-four"},
+        )
+
+    def test_setext_headings_with_named_html_anchors(self):
+        errors = self.run_check({
+            "README.md": (
+                '<a class="anchor" id="x"></a>Section Title\n'
+                "===\n\n"
+                '<A ID="y"></A>Upper Title\n'
+                "---\n\n"
+                '<a title="1 > 0" id="gt"></a>Greater Title\n'
+                "===\n\n"
+                '<a id="code-head"></a>`pilot`\n'
+                "===\n\n"
+                "<a\n"
+                '  id="multi-setext"></a>Multiline Title\n'
+                "===\n\n"
+                '> <a id="quoted-setext"></a>Quoted Title\n'
+                "> ---\n\n"
+                '<a id="standalone"></a>\n'
+                "---\n\n"
+                "[a1](#x) [a2](#section-title) [a3](#y) [a4](#upper-title) "
+                "[a5](#gt) [a6](#greater-title) [a7](#code-head) [a8](#pilot) "
+                "[a9](#multi-setext) [a10](#multiline-title) "
+                "[a11](#quoted-setext) [a12](#quoted-title) [a13](#standalone)\n"
+            ),
+        })
+        self.assertEqual(errors, [])
+        self.assertEqual(
+            check_docs.anchors_from_text('<a class="anchor" id="x"></a>Section Title\n===\n'),
+            {"x", "section-title"},
+        )
+        self.assertEqual(
+            check_docs.anchors_from_text('<A ID="x"></A>Section Title\n---\n'),
+            {"x", "section-title"},
+        )
+        self.assertEqual(
+            check_docs.anchors_from_text('<a id="x"></a>\n---\n'),
+            {"x"},
+        )
+        self.assertEqual(
+            check_docs.anchors_from_text('<a id="x" />\n---\n'),
+            {"x"},
+        )
+        self.assertEqual(
+            check_docs.anchors_from_text('<a\n  id="Above-Rule"></a>\n---\n'),
+            {"above-rule"},
+        )
 
     def test_multiline_html_anchors_and_scoping_boundaries(self):
         errors = self.run_check({
@@ -440,7 +495,7 @@ class CheckDocsTests(unittest.TestCase):
                 "<a\n"
                 '  id="Commented-Multiline"></a>\n'
                 "-->\n\n"
-                '\\<a id="Escaped-Tag"></a>\n\n'
+                r'\<a id="Escaped-Tag"></a>' "\n\n"
                 '<aside id="Not-Anchor"></aside>\n'
                 '<a broken <div id="Stolen-Id"></div>\n\n'
                 "[b1](#Fenced-Backtick)\n"
